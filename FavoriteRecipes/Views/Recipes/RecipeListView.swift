@@ -40,7 +40,9 @@ struct RecipeListView: View {
                             systemImage: recipe.isFavorite ? "heart.slash" : "heart"
                         ) { recipe.isFavorite.toggle() }
                         Button(.cookingMode, systemImage: "frying.pan") { recipeToCook = recipe }
-                        Button(.addToShoppingList, systemImage: "cart.badge.plus") { shoppingStore.add(recipe.shoppingRecipe) }
+                        Button(.addToShoppingList, systemImage: "cart.badge.plus") {
+                            shoppingStore.add(recipe.shoppingRecipe)
+                        }
                         Button(.editRecipe, systemImage: "pencil") { recipeToEdit = recipe }
                         Button(.duplicate, systemImage: "plus.square.on.square") {
                             recipeToEdit = recipe.duplicate(in: modelContext)

@@ -27,7 +27,9 @@ struct ContentView: View {
         }
         .overlay { UndoDeleteBanner(model: undoDelete) }
         .overlay { ShoppingAddedBanner(store: shoppingStore) }
-        .sheet(isPresented: $navigation.isShowingOnboarding, onDismiss: { hasSeenOnboarding = true }) {
+        .sheet(isPresented: $navigation.isShowingOnboarding) {
+            hasSeenOnboarding = true
+        } content: {
             OnboardingView()
         }
         .task {

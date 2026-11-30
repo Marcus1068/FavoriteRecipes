@@ -16,7 +16,8 @@ struct CookingModeView: View {
         self.recipe = recipe
         _model = State(initialValue: CookingModel(recipe: recipe))
         // Recipes without ingredients text go straight to the steps.
-        _tab = State(initialValue: CookingParser.ingredients(from: recipe.ingredientsText).isEmpty ? .steps : .ingredients)
+        let hasIngredients = !CookingParser.ingredients(from: recipe.ingredientsText).isEmpty
+        _tab = State(initialValue: hasIngredients ? .ingredients : .steps)
     }
 
     var body: some View {

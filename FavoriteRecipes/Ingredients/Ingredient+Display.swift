@@ -40,7 +40,13 @@ extension Ingredient {
         case (.mass, _):
             base >= 453.592 ? (base / 453.592, .pound) : (base / 28.349_5, .ounce)
         case (.volume, _):
-            if base >= 59 { (base / 240, .cup) } else if base >= 14 { (base / 15, .tablespoon) } else { (base / 5, .teaspoon) }
+            if base >= 59 {
+                (base / 240, .cup)
+            } else if base >= 14 {
+                (base / 15, .tablespoon)
+            } else {
+                (base / 5, .teaspoon)
+            }
         }
     }
 
@@ -55,7 +61,8 @@ extension Ingredient {
         }
         if let unit {
             // Keep the written unit if it was not converted ("EL" stays "EL"), otherwise use the symbol.
-            parts.append(unitWord(for: unit, shownAmount: AmountFormat.shownValue(amount, unit: unit, adjusted: adjusted)))
+            let shown = AmountFormat.shownValue(amount, unit: unit, adjusted: adjusted)
+            parts.append(unitWord(for: unit, shownAmount: shown))
         } else if let otherUnit {
             parts.append(otherUnit)
         }
@@ -83,7 +90,8 @@ extension Ingredient {
 /// Formats amounts as people write them: "1½", "250", "2.5".
 enum AmountFormat {
     private static let fractions: [(value: Double, text: String)] = [
-        (0, ""), (0.125, "⅛"), (0.25, "¼"), (1.0 / 3, "⅓"), (0.5, "½"), (2.0 / 3, "⅔"), (0.75, "¾"), (0.875, "⅞"), (1, "")
+        (0, ""), (0.125, "⅛"), (0.25, "¼"), (1.0 / 3, "⅓"), (0.5, "½"),
+        (2.0 / 3, "⅔"), (0.75, "¾"), (0.875, "⅞"), (1, "")
     ]
 
     /// The number that `string` displays, after rounding to quarters or to cooking amounts.

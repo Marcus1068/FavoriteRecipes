@@ -46,7 +46,8 @@ nonisolated struct RecipeFile: Codable, Equatable, Sendable {
 
     /// Writes the file to a temporary location for the share sheet.
     func writeTemporaryFile() throws -> URL {
-        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        let directory = FileManager.default.temporaryDirectory
+            .appending(path: UUID().uuidString, directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let url = directory.appending(path: suggestedFileName).appendingPathExtension("favoriterecipe")
         try encoded().write(to: url, options: .atomic)

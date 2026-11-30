@@ -1,7 +1,8 @@
 import Foundation
 
 /// Merges the ingredients of several recipes into one shopping list:
-/// the same ingredient is added up when its amounts can be added (grams with ounces, millilitres with cups, counts with counts).
+/// the same ingredient is added up when its amounts can be added
+/// (grams with ounces, millilitres with cups, counts with counts).
 enum ShoppingListBuilder {
 
     static func items(from recipes: [ShoppingRecipe], locale: Locale = .current) -> [ShoppingItem] {
@@ -79,7 +80,9 @@ enum ShoppingListBuilder {
             if first.otherUnit != nil {
                 // One of something uses the shortest form ("clove"), more of it the longest ("cloves").
                 let isSingle = total == 1 && !hasRange
-                result.otherUnit = (isSingle ? countingWords.min { $0.count < $1.count } : countingWords.max { $0.count < $1.count })
+                let shortest = countingWords.min { $0.count < $1.count }
+                let longest = countingWords.max { $0.count < $1.count }
+                result.otherUnit = isSingle ? shortest : longest
                     ?? first.otherUnit
             }
             return result.text(adjusted: true, locale: locale)

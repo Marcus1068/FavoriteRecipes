@@ -20,7 +20,8 @@ final class LiveTimerActivities: TimerActivityManaging {
     private var activities: [UUID: Activity<TimerActivityAttributes>] = [:]
 
     func endOrphans() async {
-        for activity in Activity<TimerActivityAttributes>.activities where activities[activity.attributes.timerID] == nil {
+        let running = Activity<TimerActivityAttributes>.activities
+        for activity in running where activities[activity.attributes.timerID] == nil {
             await activity.end(nil, dismissalPolicy: .immediate)
         }
     }

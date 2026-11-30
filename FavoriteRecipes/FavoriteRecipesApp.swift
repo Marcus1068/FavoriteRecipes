@@ -32,7 +32,8 @@ struct FavoriteRecipesApp: App {
             )
         }
 
-        _shoppingStore = State(initialValue: UITestSupport.isActive ? UITestSupport.makeShoppingStore() : ShoppingStore())
+        let shoppingStore = UITestSupport.isActive ? UITestSupport.makeShoppingStore() : ShoppingStore()
+        _shoppingStore = State(initialValue: shoppingStore)
 
         // App Intents (Siri, Shortcuts, Spotlight) use the same store and navigation as the UI.
         let container = sharedModelContainer

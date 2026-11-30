@@ -38,7 +38,9 @@ enum StepTimerParser {
 
     /// A number with an optional fraction: "10", "1,5", "½", "1½".
     private static let number = #"\d+(?:[.,]\d+)?[½¼¾]?|[½¼¾]"#
-    private static let unit = #"sekunden?|sek\.?|secs?|seconds?|minuten|minute|minutes|mins?\.?|stunden?|std\.?|hours?|hrs?|h"#
+    private static let unit = #"sekunden?|sek\.?|secs?|seconds?|"#
+        + #"minuten|minute|minutes|mins?\.?|"#
+        + #"stunden?|std\.?|hours?|hrs?|h"#
 
     private static let numeric = try? Regex(
         #"(?<first>\#(number))(?:\s*(?:-|–|bis|to)\s*\#(number))?\s*(?<unit>\#(unit))(?![\p{L}])"#
@@ -50,7 +52,7 @@ enum StepTimerParser {
         (#"eine\s+halbe\s+stunde|halbe\s+stunde|half\s+an\s+hour|half\s+hour"#, 1_800),
         (#"eine\s+viertelstunde|viertelstunde|eine\s+viertel\s+stunde|quarter\s+of\s+an\s+hour"#, 900),
         (#"eine\s+stunde|one\s+hour|an\s+hour"#, 3_600),
-        (#"eine\s+minute|one\s+minute"#, 60),
+        (#"eine\s+minute|one\s+minute"#, 60)
     ]
 
     /// Timers longer than this are ignored; they are almost always "overnight" or "rest" hints.

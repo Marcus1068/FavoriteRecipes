@@ -71,22 +71,32 @@ enum IngredientUnit: String, Codable, CaseIterable {
     /// Recognizes written units in English and German, e.g. "g", "Gramm", "EL", "tablespoons".
     init?(word: String) {
         let key = word.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: ". "))
-        switch key {
-        case "g", "gr", "gram", "grams", "gramm":                  self = .gram
-        case "kg", "kilo", "kilos", "kilogram", "kilogramm":       self = .kilogram
-        case "ml", "milliliter", "millilitre", "milliliters":      self = .milliliter
-        case "l", "liter", "litre", "liters", "litres":            self = .liter
-        case "dl", "deziliter", "deciliter":                       self = .deciliter
-        case "cl", "zentiliter", "centiliter":                     self = .centiliter
-        case "oz", "ounce", "ounces":                              self = .ounce
-        case "lb", "lbs", "pound", "pounds":                       self = .pound
-        case "floz", "fl-oz":                                      self = .fluidOunce
-        case "cup", "cups", "tasse", "tassen":                     self = .cup
-        case "tbsp", "tbs", "tablespoon", "tablespoons", "el", "esslöffel", "essloeffel": self = .tablespoon
-        case "tsp", "teaspoon", "teaspoons", "tl", "teelöffel", "teeloeffel":             self = .teaspoon
-        default: return nil
-        }
+        guard let unit = Self.unitsByWord[key] else { return nil }
+        self = unit
     }
+
+    /// Every written form of each unit, looked up by `init(word:)`.
+    private static let unitsByWord: [String: IngredientUnit] = {
+        let words: [IngredientUnit: [String]] = [
+            .gram:       ["g", "gr", "gram", "grams", "gramm"],
+            .kilogram:   ["kg", "kilo", "kilos", "kilogram", "kilogramm"],
+            .milliliter: ["ml", "milliliter", "millilitre", "milliliters"],
+            .liter:      ["l", "liter", "litre", "liters", "litres"],
+            .deciliter:  ["dl", "deziliter", "deciliter"],
+            .centiliter: ["cl", "zentiliter", "centiliter"],
+            .ounce:      ["oz", "ounce", "ounces"],
+            .pound:      ["lb", "lbs", "pound", "pounds"],
+            .fluidOunce: ["floz", "fl-oz"],
+            .cup:        ["cup", "cups", "tasse", "tassen"],
+            .tablespoon: ["tbsp", "tbs", "tablespoon", "tablespoons", "el", "esslöffel", "essloeffel"],
+            .teaspoon:   ["tsp", "teaspoon", "teaspoons", "tl", "teelöffel", "teeloeffel"]
+        ]
+        var result: [String: IngredientUnit] = [:]
+        for (unit, forms) in words {
+            for form in forms { result[form] = unit }
+        }
+        return result
+    }()
 
     /// "cloves" and "clove" (or "Zehen" and "Zehe") are the same counting word.
     static func canonicalCountingWord(_ word: String) -> String {

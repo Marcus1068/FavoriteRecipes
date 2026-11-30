@@ -20,7 +20,7 @@ struct RecipeSortFilterTests {
             recipe("Banana Bread", daysAgo: 10, rating: 3, tags: ["baking"], cooked: 1),
             recipe("apple pie", daysAgo: 5, rating: 5, tags: ["baking", "guests"], cooked: 7),
             recipe("Carbonara", daysAgo: 1, rating: 4, tags: ["weeknight"]),
-            recipe("Dumplings", daysAgo: 20, rating: 5, tags: [], favorite: true),
+            recipe("Dumplings", daysAgo: 20, rating: 5, tags: [], favorite: true)
         ]
     }
 
@@ -40,7 +40,8 @@ struct RecipeSortFilterTests {
     }
 
     @Test func sortsRecentlyCookedFirstAndNeverCookedLast() {
-        #expect(names(RecipeSort.recentlyCooked.sorted(sample)) == ["Banana Bread", "apple pie", "Carbonara", "Dumplings"])
+        let order = names(RecipeSort.recentlyCooked.sorted(sample))
+        #expect(order == ["Banana Bread", "apple pie", "Carbonara", "Dumplings"])
     }
 
     @Test func filtersByMinimumRating() {

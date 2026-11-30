@@ -522,6 +522,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FavoriteRecipes/Info.plist;
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = NO;
+				"INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace[sdk=macosx*]" = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "FavoriteRecipes uses the camera to take photos of your recipes and ingredient lists.";
 				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "FavoriteRecipes adds your shopping list items to a Reminders list of its own. It does not read your other reminders.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
@@ -563,6 +564,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FavoriteRecipes/Info.plist;
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = NO;
+				"INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace[sdk=macosx*]" = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "FavoriteRecipes uses the camera to take photos of your recipes and ingredient lists.";
 				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "FavoriteRecipes adds your shopping list items to a Reminders list of its own. It does not read your other reminders.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;

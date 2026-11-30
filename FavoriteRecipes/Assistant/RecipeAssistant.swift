@@ -62,10 +62,12 @@ enum RecipeAssistant {
         withLocale([
             "You correct spelling mistakes, typos and obvious OCR errors in a recipe.",
             "Change as little as possible. Never add, remove, reorder or invent ingredients, quantities or steps.",
-            "Return exactly one entry per input line, in the same order, and keep numbering and quantities as they are.",
+            "Return exactly one entry per input line, in the same order, "
+                + "and keep numbering and quantities as they are.",
             "Keep the language of the original text; do not translate.",
             "For the title: remove stray words or numbers that clearly do not belong and fix typos. "
-                + "Keep the title unchanged if it is already fine. If it is empty, write a short title from the ingredients."
+                + "Keep the title unchanged if it is already fine. "
+                + "If it is empty, write a short title from the ingredients."
         ])
     }
 

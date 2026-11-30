@@ -14,7 +14,9 @@ final class RecipeCleanupModel {
 
     private let clean: (RecipeTextFields) async throws -> RecipeTextFields
 
-    init(clean: @escaping (RecipeTextFields) async throws -> RecipeTextFields = { try await RecipeAssistant.cleanUp($0) }) {
+    init(
+        clean: @escaping (RecipeTextFields) async throws -> RecipeTextFields = { try await RecipeAssistant.cleanUp($0) }
+    ) {
         self.clean = clean
     }
 

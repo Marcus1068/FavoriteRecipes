@@ -53,7 +53,8 @@ enum IngredientParser {
     /// Skips "ca.", "circa", "about", "approx." in front of an amount.
     private static func skipApproximation(_ text: Substring) -> Substring {
         let lowered = text.lowercased()
-        for word in ["circa ", "ca. ", "ca ", "about ", "approx. ", "approx ", "etwa ", "ungefähr "] where lowered.hasPrefix(word) {
+        let words = ["circa ", "ca. ", "ca ", "about ", "approx. ", "approx ", "etwa ", "ungefähr "]
+        for word in words where lowered.hasPrefix(word) {
             return text.dropFirst(word.count)
         }
         return text
@@ -73,7 +74,8 @@ enum IngredientParser {
         var value = Double(whole) ?? 0
 
         // Decimal part: "1,5" or "1.5" (only when digits follow).
-        if let sign = rest.first, sign == "," || sign == ".", let after = rest.dropFirst().first, after.isASCII, after.isNumber {
+        if let sign = rest.first, sign == "," || sign == ".",
+           let after = rest.dropFirst().first, after.isASCII, after.isNumber {
             rest = rest.dropFirst()
             let decimals = readDigits(&rest)
             value = Double("\(whole).\(decimals)") ?? value
@@ -136,10 +138,10 @@ enum IngredientParser {
     }
 
     /// Reads the unit word after an amount ("g", "tbsp", "cloves"), also when attached as in "400g".
-    private static func readUnit(_ text: Substring) -> (unit: IngredientUnit?, unitText: String?, otherUnit: String?, rest: Substring) {
+    private static func readUnit(_ text: Substring) -> UnitReading {
         let afterSpaces = text.drop { $0 == " " }
         let word = afterSpaces.prefix { $0.isLetter || $0 == "." }
-        guard !word.isEmpty else { return (nil, nil, nil, afterSpaces) }
+        guard !word.isEmpty else { return UnitReading(rest: afterSpaces) }
         let rest = afterSpaces.dropFirst(word.count)
 
         // "fl oz" is two words.
@@ -147,17 +149,19 @@ enum IngredientParser {
             let next = rest.drop { $0 == " " }
             let second = next.prefix { $0.isLetter || $0 == "." }
             if second.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: ".")) == "oz" {
-                return (.fluidOunce, "fl oz", nil, next.dropFirst(second.count))
+                return UnitReading(unit: .fluidOunce, unitText: "fl oz", rest: next.dropFirst(second.count))
             }
         }
         if let unit = IngredientUnit(word: String(word)) {
-            return (unit, String(word).trimmingCharacters(in: CharacterSet(charactersIn: ".")), nil, rest)
+            let written = String(word).trimmingCharacters(in: CharacterSet(charactersIn: "."))
+            return UnitReading(unit: unit, unitText: written, rest: rest)
         }
         let lowered = word.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "."))
         if IngredientUnit.countingWords.contains(lowered) {
-            return (nil, nil, String(word).trimmingCharacters(in: CharacterSet(charactersIn: ".")), rest)
+            let counted = String(word).trimmingCharacters(in: CharacterSet(charactersIn: "."))
+            return UnitReading(otherUnit: counted, rest: rest)
         }
-        return (nil, nil, nil, afterSpaces)
+        return UnitReading(rest: afterSpaces)
     }
 }
 

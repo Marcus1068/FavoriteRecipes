@@ -36,7 +36,10 @@ struct ImportRequestTests {
 
 @MainActor
 struct PasteFallbackTests {
-    private func model(assistant: Bool, organize: @escaping (String) async throws -> RecipeSuggestion = { _ in throw CancellationError() }) -> ImportRecipeModel {
+    private func model(
+        assistant: Bool,
+        organize: @escaping (String) async throws -> RecipeSuggestion = { _ in throw CancellationError() }
+    ) -> ImportRecipeModel {
         ImportRecipeModel(isAssistantAvailable: { assistant }, organize: organize)
     }
 

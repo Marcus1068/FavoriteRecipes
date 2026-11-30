@@ -27,23 +27,23 @@ enum RecipeSort: String, CaseIterable, Identifiable {
 
     /// Returns the recipes in this order. Ties fall back to newest first so the order is stable.
     func sorted(_ recipes: [Recipe]) -> [Recipe] {
-        recipes.sorted { a, b in
+        recipes.sorted { lhs, rhs in
             switch self {
             case .newest:
-                return a.createdAt > b.createdAt
+                return lhs.createdAt > rhs.createdAt
             case .oldest:
-                return a.createdAt < b.createdAt
+                return lhs.createdAt < rhs.createdAt
             case .name:
-                let order = a.displayName.localizedStandardCompare(b.displayName)
-                return order == .orderedSame ? a.createdAt > b.createdAt : order == .orderedAscending
+                let order = lhs.displayName.localizedStandardCompare(rhs.displayName)
+                return order == .orderedSame ? lhs.createdAt > rhs.createdAt : order == .orderedAscending
             case .rating:
-                return a.rating == b.rating ? a.createdAt > b.createdAt : a.rating > b.rating
+                return lhs.rating == rhs.rating ? lhs.createdAt > rhs.createdAt : lhs.rating > rhs.rating
             case .recentlyCooked:
-                switch (a.lastCookedAt, b.lastCookedAt) {
-                case let (x?, y?): return x == y ? a.createdAt > b.createdAt : x > y
+                switch (lhs.lastCookedAt, rhs.lastCookedAt) {
+                case let (x?, y?): return x == y ? lhs.createdAt > rhs.createdAt : x > y
                 case (_?, nil):    return true
                 case (nil, _?):    return false
-                case (nil, nil):   return a.createdAt > b.createdAt
+                case (nil, nil):   return lhs.createdAt > rhs.createdAt
                 }
             }
         }

@@ -120,7 +120,10 @@ struct CarouselView: View {
             .contextMenu {
                 if let recipe = recipes[safe: safeIndex] {
                     Button {
-                        withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.35, dampingFraction: 0.6)) {
+                        let animation: Animation = reduceMotion
+                            ? .easeInOut(duration: 0.2)
+                            : .spring(response: 0.35, dampingFraction: 0.6)
+                        withAnimation(animation) {
                             recipe.isFavorite.toggle()
                         }
                         favoriteToggles += 1

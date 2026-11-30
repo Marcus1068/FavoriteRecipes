@@ -69,7 +69,9 @@ struct ShoppingListView: View {
                     }
                 }
             }
-            .confirmationDialog(.shoppingClearAllConfirm, isPresented: $showClearConfirmation, titleVisibility: .visible) {
+            .confirmationDialog(
+                .shoppingClearAllConfirm, isPresented: $showClearConfirmation, titleVisibility: .visible
+            ) {
                 Button(.shoppingClearAll, role: .destructive, action: store.clearAll)
                     .accessibilityIdentifier("shopping.confirmClearAll")
             }

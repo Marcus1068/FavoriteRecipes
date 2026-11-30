@@ -106,10 +106,10 @@ struct IngredientParserTests {
 }
 
 struct IngredientDisplayTests {
-    private let en = Locale(identifier: "en_US")
+    private let english = Locale(identifier: "en_US")
 
     private func show(_ line: String, factor: Double = 1, system: UnitSystem = .original) -> String {
-        IngredientParser.parse(line).display(factor: factor, system: system, locale: en)
+        IngredientParser.parse(line).display(factor: factor, system: system, locale: english)
     }
 
     @Test func unchangedLinesAreShownAsWritten() {

@@ -33,7 +33,8 @@ struct RemindersExporter: RemindersExporting {
         if let existing = store.calendars(for: .reminder).first(where: { $0.title == name }) {
             return existing
         }
-        guard let source = store.defaultCalendarForNewReminders()?.source ?? store.sources.first(where: { $0.sourceType == .local }) else {
+        let localSource = store.sources.first { $0.sourceType == .local }
+        guard let source = store.defaultCalendarForNewReminders()?.source ?? localSource else {
             throw RemindersError.noList
         }
         let list = EKCalendar(for: .reminder, eventStore: store)

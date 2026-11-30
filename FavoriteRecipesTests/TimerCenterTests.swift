@@ -2,12 +2,26 @@ import Foundation
 import Testing
 @testable import FavoriteRecipes
 
+/// One recorded start of a timer: which timer, its title and when it ends.
+struct TimerStartCall {
+    let id: UUID
+    let title: String
+    let endDate: Date
+}
+
+/// One recorded change of a running timer's Live Activity.
+struct TimerUpdateCall {
+    let id: UUID
+    let endDate: Date
+    let isFinished: Bool
+}
+
 final class FakeNotifier: TimerNotifying {
-    private(set) var scheduled: [(id: UUID, title: String, endDate: Date)] = []
+    private(set) var scheduled: [TimerStartCall] = []
     private(set) var cancelled: [UUID] = []
 
     func schedule(id: UUID, title: String, endDate: Date) async {
-        scheduled.append((id, title, endDate))
+        scheduled.append(TimerStartCall(id: id, title: title, endDate: endDate))
     }
 
     func cancel(id: UUID) async {
@@ -26,7 +40,9 @@ struct TimerCenterTests {
     private let start = Date(timeIntervalSinceReferenceDate: 100_000)
 
     /// A center whose timers never finish by themselves unless `finishImmediately` is set.
-    private func makeCenter(notifier: FakeNotifier, clock: TestClock? = nil, finishImmediately: Bool = false) -> TimerCenter {
+    private func makeCenter(
+        notifier: FakeNotifier, clock: TestClock? = nil, finishImmediately: Bool = false
+    ) -> TimerCenter {
         let clock = clock ?? TestClock(start)
         return TimerCenter(
             notifier: notifier,
@@ -101,10 +117,10 @@ struct TimerCenterTests {
 
     @Test func severalTimersRunSideBySide() async {
         let center = makeCenter(notifier: FakeNotifier())
-        let a = center.start(seconds: 60, title: "a")
-        let b = center.start(seconds: 120, title: "b")
-        center.remove(a)
-        #expect(center.timers == [b])
+        let first = center.start(seconds: 60, title: "a")
+        let second = center.start(seconds: 120, title: "b")
+        center.remove(first)
+        #expect(center.timers == [second])
     }
 
     @Test func unknownTimersAreIgnored() async {
@@ -125,15 +141,19 @@ struct CookingModelNameTests {
 }
 
 final class FakeActivities: TimerActivityManaging {
-    private(set) var started: [(id: UUID, title: String, endDate: Date)] = []
-    private(set) var updated: [(id: UUID, endDate: Date, isFinished: Bool)] = []
+    private(set) var started: [TimerStartCall] = []
+    private(set) var updated: [TimerUpdateCall] = []
     private(set) var ended: [UUID] = []
 
     private(set) var orphanCleanups = 0
 
     func endOrphans() async { orphanCleanups += 1 }
-    func start(id: UUID, title: String, endDate: Date) async { started.append((id, title, endDate)) }
-    func update(id: UUID, endDate: Date, isFinished: Bool) async { updated.append((id, endDate, isFinished)) }
+    func start(id: UUID, title: String, endDate: Date) async {
+        started.append(TimerStartCall(id: id, title: title, endDate: endDate))
+    }
+    func update(id: UUID, endDate: Date, isFinished: Bool) async {
+        updated.append(TimerUpdateCall(id: id, endDate: endDate, isFinished: isFinished))
+    }
     func end(id: UUID) async { ended.append(id) }
 }
 
@@ -141,7 +161,9 @@ final class FakeActivities: TimerActivityManaging {
 struct TimerLiveActivityTests {
     private let start = Date(timeIntervalSinceReferenceDate: 100_000)
 
-    private func makeCenter(_ activities: FakeActivities, finishImmediately: Bool = false, clock: TestClock? = nil) -> TimerCenter {
+    private func makeCenter(
+        _ activities: FakeActivities, finishImmediately: Bool = false, clock: TestClock? = nil
+    ) -> TimerCenter {
         let clock = clock ?? TestClock(start)
         return TimerCenter(
             notifier: FakeNotifier(),
@@ -217,13 +239,13 @@ struct TimerLiveActivityTests {
     @Test func eachTimerGetsItsOwnActivity() async {
         let activities = FakeActivities()
         let center = makeCenter(activities)
-        let a = center.start(seconds: 60, title: "a")
-        let b = center.start(seconds: 120, title: "b")
+        let first = center.start(seconds: 60, title: "a")
+        let second = center.start(seconds: 120, title: "b")
         await settle()
-        #expect(Set(activities.started.map(\.id)) == [a.id, b.id])
-        center.remove(a)
+        #expect(Set(activities.started.map(\.id)) == [first.id, second.id])
+        center.remove(first)
         await settle()
-        #expect(activities.ended == [a.id])
+        #expect(activities.ended == [first.id])
     }
 
     @Test func leftoverActivitiesAreCleanedUpOnLaunch() async {

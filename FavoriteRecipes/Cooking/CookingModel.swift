@@ -20,7 +20,10 @@ final class CookingModel {
     var currentStep = 0
     private(set) var checkedIngredients: Set<Int> = []
 
-    init(steps: [String], ingredients: [String], recipeName: String = "", baseServings: Int? = nil, recipeID: UUID? = nil) {
+    init(
+        steps: [String], ingredients: [String], recipeName: String = "",
+        baseServings: Int? = nil, recipeID: UUID? = nil
+    ) {
         self.steps = steps
         self.ingredients = ingredients
         self.recipeName = recipeName

@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import FavoriteRecipes
 
-private let en = Locale(identifier: "en_US")
+private let english = Locale(identifier: "en_US")
 
 private func recipe(_ title: String, _ lines: String, servings: Int? = nil, id: UUID = UUID()) -> ShoppingRecipe {
     ShoppingRecipe(id: id, title: title, servings: servings, ingredients: IngredientParser.parseLines(lines))
@@ -10,7 +10,7 @@ private func recipe(_ title: String, _ lines: String, servings: Int? = nil, id: 
 
 struct ShoppingListBuilderTests {
     private func texts(_ recipes: [ShoppingRecipe]) -> [String] {
-        ShoppingListBuilder.items(from: recipes, locale: en).map(\.text)
+        ShoppingListBuilder.items(from: recipes, locale: english).map(\.text)
     }
 
     @Test func addsUpTheSameIngredientAcrossRecipes() {
@@ -144,19 +144,19 @@ struct ShoppingStoreTests {
 
     @Test func removingARecipeDropsItsIngredients() {
         let (store, _) = makeStore()
-        let a = recipe("A", "4 eggs")
-        store.add(a)
+        let pasta = recipe("A", "4 eggs")
+        store.add(pasta)
         store.add(recipe("B", "1 leek"))
-        store.remove(a)
+        store.remove(pasta)
         #expect(store.items.map(\.text) == ["1 leek"])
     }
 
     @Test func removingARecipeForgetsTicksOfItemsThatAreGone() {
         let (store, _) = makeStore()
-        let a = recipe("A", "4 eggs")
-        store.add(a)
+        let pasta = recipe("A", "4 eggs")
+        store.add(pasta)
         store.toggle(store.items[0])
-        store.remove(a)
+        store.remove(pasta)
         #expect(store.checkedIDs.isEmpty)
     }
 
@@ -217,26 +217,26 @@ struct CookingModelScalingTests {
         let model = model(servings: 4)
         model.servings = 6
         #expect(model.scaleFactor == 1.5)
-        #expect(model.displayLines(system: .original, locale: en) == ["600 g spaghetti", "6 eggs", "Salt"])
+        #expect(model.displayLines(system: .original, locale: english) == ["600 g spaghetti", "6 eggs", "Salt"])
     }
 
     @Test func showsTheRecipeAsWrittenAtItsOwnServings() {
         let model = model(servings: 4)
         #expect(model.scaleFactor == 1)
-        #expect(model.displayLines(system: .original, locale: en) == ["400 g spaghetti", "4 eggs", "Salt"])
+        #expect(model.displayLines(system: .original, locale: english) == ["400 g spaghetti", "4 eggs", "Salt"])
     }
 
     @Test func scalingIsNotOfferedWithoutBaseServings() {
         let model = model(servings: nil)
         #expect(!model.canScale)
         #expect(model.scaleFactor == 1)
-        #expect(model.displayLines(system: .original, locale: en).first == "400 g spaghetti")
+        #expect(model.displayLines(system: .original, locale: english).first == "400 g spaghetti")
     }
 
     @Test func convertsUnitsToo() {
         let model = model(servings: 2)
         model.servings = 4
-        #expect(model.displayLines(system: .imperial, locale: en).first == "1.8 lb spaghetti")
+        #expect(model.displayLines(system: .imperial, locale: english).first == "1.8 lb spaghetti")
     }
 
     @Test func theShoppingRecipeUsesTheChosenServings() {
@@ -269,14 +269,14 @@ struct CountingWordTests {
 
     @Test func theTotalUsesTheRightForm() {
         let one = ShoppingListBuilder.items(from: [
-            ShoppingRecipe(id: UUID(), title: "A", servings: nil, ingredients: IngredientParser.parseLines("1 clove garlic")),
-        ], locale: Locale(identifier: "en_US"))
+            recipe("A", "1 clove garlic")
+        ], locale: english)
         #expect(one.map(\.text) == ["1 clove garlic"])
 
         let many = ShoppingListBuilder.items(from: [
-            ShoppingRecipe(id: UUID(), title: "A", servings: nil, ingredients: IngredientParser.parseLines("1 clove garlic")),
-            ShoppingRecipe(id: UUID(), title: "B", servings: nil, ingredients: IngredientParser.parseLines("2 cloves garlic")),
-        ], locale: Locale(identifier: "en_US"))
+            recipe("A", "1 clove garlic"),
+            recipe("B", "2 cloves garlic")
+        ], locale: english)
         #expect(many.map(\.text) == ["3 cloves garlic"])
     }
 }

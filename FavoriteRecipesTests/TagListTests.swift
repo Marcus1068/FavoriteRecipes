@@ -15,11 +15,11 @@ struct TagListTests {
     }
 
     @Test func allCollectsTagsFromEveryRecipe() {
-        let a = Recipe(name: "A")
-        a.tags = ["Weeknight", "kids"]
-        let b = Recipe(name: "B")
-        b.tags = ["weeknight", "Guests"]
-        #expect(TagList.all(in: [a, b]) == ["Guests", "kids", "Weeknight"])
+        let first = Recipe(name: "A")
+        first.tags = ["Weeknight", "kids"]
+        let second = Recipe(name: "B")
+        second.tags = ["weeknight", "Guests"]
+        #expect(TagList.all(in: [first, second]) == ["Guests", "kids", "Weeknight"])
     }
 }
 
