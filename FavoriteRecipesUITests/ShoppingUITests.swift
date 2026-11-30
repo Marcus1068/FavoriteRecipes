@@ -61,7 +61,7 @@ final class ShoppingUITests: AppUITestCase {
     private func plus(_ stepper: XCUIElement) -> XCUICoordinate { stepper.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)) }
 
     private func openShoppingTab() {
-        app.tabBars.buttons["Shopping"].tap()
+        selectTab("Shopping")
     }
 
     func testTheShoppingListStartsEmpty() {

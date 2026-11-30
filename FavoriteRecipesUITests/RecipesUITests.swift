@@ -4,7 +4,9 @@ final class RecipesUITests: AppUITestCase {
 
     func testLaunchShowsTheNewestRecipe() {
         expectCurrentCard("Carbonara", "The newest recipe should be in the middle of the carousel")
-        XCTAssertTrue(app.tabBars.buttons.count >= 3, "The app should have its three tabs")
+        for tab in ["Recipes", "Shopping", "Options", "About"] {
+            XCTAssertTrue(tabButton(tab).exists, "The app should have a \(tab) tab")
+        }
     }
 
     func testAddingARecipe() {

@@ -130,7 +130,11 @@ struct RecipesView: View {
                 RecipesBackground(recipe: regular[safe: currentIndex])
                     .animation(.easeInOut(duration: 0.55), value: currentIndex)
             }
-            .searchable(text: $filter.searchText, prompt: Text(.searchPrompt))
+            .searchable(
+                text: $filter.searchText,
+                placement: .navigationBarDrawer(displayMode: .always),
+                prompt: Text(.searchPrompt)
+            )
             .searchFocused($isSearchFocused)
             .onChange(of: filter.sort) { UserDefaults.standard.set(filter.sort.rawValue, forKey: "recipeSort") }
             .onChange(of: filter) {

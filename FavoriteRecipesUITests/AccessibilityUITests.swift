@@ -9,7 +9,17 @@ final class LargeTextUITests: AppUITestCase {
     func testRecipesAreListedInsteadOfCardsAtLargeTextSizes() {
         let rows = app.buttons.matching(identifier: "recipeListRow")
         expectExists(rows.firstMatch, "At accessibility text sizes the recipes are shown as a list")
-        XCTAssertEqual(rows.count, 3)
+        // The list only creates the rows that fit on screen, so scroll to reach each recipe.
+        let list = app.collectionViews.firstMatch
+        for name in ["Carbonara", "Apple Pie", "Mushroom Risotto"] {
+            let row = app.staticTexts[name]
+            var attempts = 0
+            while !row.exists && attempts < 5 {
+                list.swipeUp()
+                attempts += 1
+            }
+            XCTAssertTrue(row.exists, "\(name) should be in the list")
+        }
     }
 
     func testOpeningARecipeFromTheList() {
@@ -77,7 +87,7 @@ final class AccessibilityAuditUITests: AppUITestCase {
     }
 
     func testOptions() throws {
-        app.tabBars.buttons["Options"].tap()
+        selectTab("Options")
         expectExists(app.switches.firstMatch, "Options should show its settings")
         try audit("options", for: enforcedTypes)
     }
@@ -103,7 +113,7 @@ final class AccessibilityAuditUITests: AppUITestCase {
 
     /// One label in the statistics of Options does not follow the text size.
     func testKnownFindingDynamicTypeInOptions() throws {
-        app.tabBars.buttons["Options"].tap()
+        selectTab("Options")
         expectExists(app.switches.firstMatch, "Options should show its settings")
         try knownFinding("The Favorites label in the statistics is reported as not scaling") {
             try audit("options dynamic type", for: .dynamicType)

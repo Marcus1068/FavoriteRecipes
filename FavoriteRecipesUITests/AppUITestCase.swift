@@ -101,15 +101,34 @@ class AppUITestCase: XCTestCase {
         expectExists(app.buttons["editor.done"], "The editor should open")
     }
 
-    /// Scrolls the form until the element can be tapped.
+    /// Scrolls the form until the element is fully on screen and away from the toolbar.
+    /// An element counts as hittable as soon as a sliver shows at the bottom edge, so that
+    /// alone is not enough on small screens: the tap would land off screen. Short drags keep
+    /// it from overshooting under the toolbar, which would take the tap instead.
     func scrollTo(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
         let list = app.collectionViews.firstMatch
+        let topLimit = list.frame.minY + list.frame.height * 0.2
+        let bottomLimit = list.frame.maxY - list.frame.height * 0.1
+        func fullyVisible() -> Bool {
+            element.isHittable && element.frame.maxY <= bottomLimit
+        }
         var attempts = 0
-        while !element.isHittable && attempts < 10 {
-            list.swipeUp()
+        while !fullyVisible() && attempts < 20 {
+            drag(list, from: 0.7, to: 0.35)
             attempts += 1
         }
+        // A drag can still end with the element right under the toolbar; pull it back down.
+        if element.isHittable && element.frame.minY < topLimit {
+            drag(list, from: 0.35, to: 0.6)
+        }
         XCTAssertTrue(element.isHittable, "\(element) should be reachable by scrolling", file: file, line: line)
+    }
+
+    /// A short vertical drag inside an element, between two relative heights.
+    private func drag(_ element: XCUIElement, from startY: CGFloat, to endY: CGFloat) {
+        let start = element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: startY))
+        let end = element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: endY))
+        start.press(forDuration: 0.05, thenDragTo: end)
     }
 
     func openCookingMode(of name: String) {
@@ -121,6 +140,23 @@ class AppUITestCase: XCTestCase {
     func showStepsTab() {
         let tabs = expectExists(app.segmentedControls["cookingTabs"], "Cooking mode should have a tab picker")
         tabs.buttons.element(boundBy: 1).tap()
+    }
+
+    /// The button of a tab. Most iPhones show a tab bar at the bottom, but devices with a
+    /// side column (e.g. iPhone Duo) show the tabs there, outside any tab bar element.
+    func tabButton(_ label: String) -> XCUIElement {
+        let inTabBar = app.tabBars.buttons[label]
+        let anywhere = app.descendants(matching: .any).matching(NSPredicate(
+            format: "label == %@ AND (elementType == %d OR elementType == %d)",
+            label, XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.popUpButton.rawValue
+        )).firstMatch
+        _ = waitUntil { inTabBar.exists || anywhere.exists }
+        return inTabBar.exists ? inTabBar : anywhere
+    }
+
+    /// Switches to a tab by its label.
+    func selectTab(_ label: String, file: StaticString = #filePath, line: UInt = #line) {
+        expectExists(tabButton(label), "The \(label) tab should exist", file: file, line: line).tap()
     }
 
     func openSortFilterMenu() {
