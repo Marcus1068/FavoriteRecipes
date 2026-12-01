@@ -2800,6 +2800,23 @@
         }
       }
     },
+    "remindersOpenSettings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen öffnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        }
+      }
+    },
     "removeFromFavorites" : {
       "extractionState" : "manual",
       "localizations" : {

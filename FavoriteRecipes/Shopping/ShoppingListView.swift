@@ -4,7 +4,8 @@ import SwiftUI
 struct ShoppingListView: View {
     @Environment(ShoppingStore.self) private var store
     @State private var showClearConfirmation = false
-    @State private var reminderMessage: LocalizedStringResource?
+    @State private var remindersOutcome: RemindersOutcome?
+    @Environment(\.openURL) private var openURL
 
     /// Replaceable so tests can run without the Reminders app.
     var reminders: any RemindersExporting = RemindersExporter()
@@ -76,23 +77,34 @@ struct ShoppingListView: View {
                     .accessibilityIdentifier("shopping.confirmClearAll")
             }
             .alert(
-                Text(reminderMessage ?? .remindersAdded),
-                isPresented: Binding(get: { reminderMessage != nil }, set: { if !$0 { reminderMessage = nil } })
-            ) {}
+                Text(remindersOutcome?.message ?? .remindersAdded),
+                isPresented: Binding(get: { remindersOutcome != nil }, set: { if !$0 { remindersOutcome = nil } }),
+                presenting: remindersOutcome
+            ) { outcome in
+                if outcome.offersSettings {
+                    Button(.remindersOpenSettings, action: openAppSettings)
+                        .accessibilityIdentifier("shopping.openSettings")
+                    Button(.cancel, role: .cancel) {}
+                } else {
+                    Button(.ok) {}
+                }
+            }
         }
     }
 
     private func sendToReminders() {
         let items = store.openItemTexts
         Task {
-            do {
-                try await reminders.add(items: items, listName: String(localized: .shoppingListTitle))
-                reminderMessage = .remindersAdded
-            } catch RemindersError.accessDenied {
-                reminderMessage = .remindersDenied
-            } catch {
-                reminderMessage = .remindersFailed
-            }
+            remindersOutcome = await RemindersOutcome.send(
+                items, listName: String(localized: .shoppingListTitle), with: reminders
+            )
         }
+    }
+
+    /// Opens the app's page in Settings, where the Reminders access can be turned back on.
+    /// SwiftUI has no API for this on iOS, so it uses UIKit's settings URL.
+    private func openAppSettings() {
+        guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+        openURL(url)
     }
 }
