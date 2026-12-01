@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-SwiftUI + SwiftData recipe app for iPhone, iPad and Mac (Mac Catalyst), synced via CloudKit (`iCloud.com.marcus.FavoriteRecipes`). No third-party dependencies. The project uses `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`, so types are main-actor by default. Deployment target is iOS 26.2. `README.md` is partly outdated (deployment targets, project structure); trust the code.
+SwiftUI + SwiftData recipe app for iPhone, iPad and Mac (Mac Catalyst), synced via CloudKit (`iCloud.de.marcus-deuss.FavoriteRecipes`). No third-party dependencies. The project uses `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`, so types are main-actor by default. Deployment target is iOS 26.2.
 
 ## Commands
 
@@ -27,7 +27,7 @@ Prefer the Xcode MCP tools (`BuildProject`, `RunSomeTests`, `GetBuildLog`) when 
 - **Navigation** (`Navigation/`): `AppNavigation.request(AppAction)` is the single entry point for deep links, keyboard shortcuts, App Intents and the share extension. Add new cross-cutting entry points as an `AppAction`, not ad hoc.
 - **App Intents / Spotlight** (`AppIntents/`) share the same `ModelContainer` and `AppNavigation` through `AppDependencyManager` (registered in `FavoriteRecipesApp.init`).
 - **Cooking mode** (`Cooking/`): `CookingParser` and `StepTimerParser` extract steps and timers. `TimerCenter` schedules them through the `TimerNotifying` and `TimerActivityManaging` protocols so tests can inject fakes. The Live Activity UI lives in `FavoriteRecipesWidgets`, and the shared `TimerActivityAttributes` is in `Shared/` (compiled into both targets).
-- **Import / Exchange**: `Import/` handles web import (`RecipeWebImporter`, `SchemaRecipeParser` for schema.org JSON-LD). `Exchange/` handles the `.recipe` file format (`RecipeFile`, `UTType+Recipe`) for sharing. `FavoriteRecipesShare` is the share extension.
+- **Import / Exchange**: `Import/` handles web import (`RecipeWebImporter`, `SchemaRecipeParser` for schema.org JSON-LD). `Exchange/` handles the `.favoriterecipe` file format (`RecipeFile`, `UTType+Recipe`) for sharing. `FavoriteRecipesShare` is the share extension.
 - **Assistant** (`Assistant/`): on-device recipe cleanup and suggestions.
 - **Mac Catalyst** specifics: `MacSceneDelegate`, `MacWindowManager`, `KeyboardNavigationHandler`. Check these when changing windowing or shortcuts.
 
