@@ -92,9 +92,11 @@ struct OptionsView: View {
                     LabeledContent(.totalRecipes, value: recipes.count, format: .number)
                     LabeledContent(.favorites, value: recipes.count(where: \.isFavorite), format: .number)
                     ForEach(RecipeCategory.allCases) { cat in
+                        let count = categoryCounts[cat, default: 0]
                         LabeledContent(cat.localizedName) {
-                            Text(categoryCounts[cat, default: 0], format: .number)
-                                .foregroundStyle(cat.color)
+                            // Only categories that have recipes get their colour, so empty ones recede.
+                            Text(count, format: .number)
+                                .foregroundStyle(count > 0 ? AnyShapeStyle(cat.color) : AnyShapeStyle(.secondary))
                         }
                     }
                 } header: {
