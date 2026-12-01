@@ -94,4 +94,26 @@ struct SchemaRecipeParserTests {
     @Test func decodesNamedAndNumericEntities() {
         #expect(SchemaRecipeParser.cleanText("Caf&eacute; &#x2013; 1&frac12; cups&nbsp;") == "Café – 1½ cups")
     }
+
+    @Test(arguments: [
+        ("Classic Carbonara Recipe", "Classic Carbonara"),
+        ("Apfelkuchen Rezept", "Apfelkuchen"),
+        ("Apfelkuchen – Rezept", "Apfelkuchen"),
+        ("Mushroom Risotto | recipe", "Mushroom Risotto"),
+        ("Tarte Tatin: Recette", "Tarte Tatin")
+    ])
+    func dropsATrailingRecipeWordFromTheName(name: String, expected: String) {
+        #expect(SchemaRecipeParser.cleanTitle(name) == expected)
+    }
+
+    @Test(arguments: ["Recipe", "Rezeptsammlung Kuchen", "Grandma's Recipe Box Cookies", "Apfelkuchenrezept"])
+    func keepsNamesWithoutATrailingRecipeWord(name: String) {
+        #expect(SchemaRecipeParser.cleanTitle(name) == name)
+    }
+
+    @Test func importedNameHasNoRecipeSuffix() throws {
+        let html = page(#"{"@type": "Recipe", "name": "Easy Pancakes Recipe"}"#)
+        let recipe = try #require(SchemaRecipeParser.parse(html: html))
+        #expect(recipe.name == "Easy Pancakes")
+    }
 }

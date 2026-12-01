@@ -67,7 +67,7 @@ nonisolated enum SchemaRecipeParser {
         nodes: [String: [String: Any]] = [:]
     ) -> ImportedRecipe {
         var recipe = ImportedRecipe()
-        recipe.name = cleanText(object["name"] as? String ?? "")
+        recipe.name = cleanTitle(object["name"] as? String ?? "")
         recipe.ingredients = strings(object["recipeIngredient"] ?? object["ingredients"]).map(cleanText)
             .filter { !$0.isEmpty }
         recipe.instructions = instructionSteps(object["recipeInstructions"]).map(cleanText)
@@ -176,6 +176,15 @@ nonisolated enum SchemaRecipeParser {
         result = decodeEntities(result)
         result = result.replacing(/[ \t\u{00A0}]+/, with: " ")
         return result.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// Cleans a recipe name and drops a trailing "Recipe" that many sites add for search engines,
+    /// e.g. "Classic Carbonara Recipe" or "Apfelkuchen – Rezept". A name that is only that word stays.
+    static func cleanTitle(_ text: String) -> String {
+        let title = cleanText(text)
+        let suffix = /(?i)[\s]*[-–—|:]?\s+(?:recipe|rezept|recette|ricetta|receta)$/
+        let trimmed = title.replacing(suffix, with: "").trimmingCharacters(in: .whitespaces)
+        return trimmed.isEmpty ? title : trimmed
     }
 
     static func decodeEntities(_ text: String) -> String {
