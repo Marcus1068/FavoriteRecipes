@@ -24,13 +24,16 @@ final class ReadingUITests: AppUITestCase {
         expectCurrentCard("Carbonara")
     }
 
-    func testTappingANeighbouringCardBringsItToTheMiddle() {
+    func testTappingANeighbouringCardBringsItToTheMiddle() throws {
         expectCurrentCard("Carbonara", "The first card should be in the middle")
-        let neighbour = app.staticTexts["Apple Pie"]
-        let frame = neighbour.frame
-        // The neighbour is only partly on screen: tap the photo just inside its left edge.
+        // The neighbour's name sits 16 pt inside its card; the search field spans the content width.
+        let neighbourCardMinX = app.staticTexts["Apple Pie"].frame.minX - 16
+        let contentMaxX = app.searchFields.firstMatch.frame.maxX
+        try XCTSkipIf(neighbourCardMinX > contentMaxX - 8, "No neighbouring card peeks out on this screen")
+
+        let y = app.staticTexts["Apple Pie"].frame.midY - 100
         app.coordinate(withNormalizedOffset: .zero)
-            .withOffset(CGVector(dx: min(frame.minX + 12, app.frame.maxX - 12), dy: frame.midY - 100))
+            .withOffset(CGVector(dx: (neighbourCardMinX + contentMaxX) / 2, dy: y))
             .tap()
         expectCurrentCard("Apple Pie", "Tapping the neighbouring card should bring it to the middle")
         XCTAssertFalse(app.staticTexts["reading.title"].exists, "It should not open the recipe yet")

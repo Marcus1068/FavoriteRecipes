@@ -127,36 +127,40 @@ struct CarouselView: View {
             // ── Context menu on the stable ZStack ───────────────────────────
             .contextMenu {
                 if let recipe = recipes[safe: safeIndex] {
-                    Button {
-                        let animation: Animation = reduceMotion
-                            ? .easeInOut(duration: 0.2)
-                            : .spring(response: 0.35, dampingFraction: 0.6)
-                        withAnimation(animation) {
-                            recipe.isFavorite.toggle()
+                    // The most used actions as one row of icons, so the menu stays short
+                    // enough for Delete to fit on small screens without scrolling.
+                    ControlGroup {
+                        Button {
+                            let animation: Animation = reduceMotion
+                                ? .easeInOut(duration: 0.2)
+                                : .spring(response: 0.35, dampingFraction: 0.6)
+                            withAnimation(animation) {
+                                recipe.isFavorite.toggle()
+                            }
+                            favoriteToggles += 1
+                        } label: {
+                            Label(
+                                recipe.isFavorite ? .removeFromFavorites : .addToFavorites,
+                                systemImage: recipe.isFavorite ? "heart.slash" : "heart"
+                            )
                         }
-                        favoriteToggles += 1
-                    } label: {
-                        Label(
-                            recipe.isFavorite ? .removeFromFavorites : .addToFavorites,
-                            systemImage: recipe.isFavorite ? "heart.slash" : "heart"
-                        )
-                    }
-                    .accessibilityIdentifier("menu.favorite")
+                        .accessibilityIdentifier("menu.favorite")
 
-                    Button { recipeToCook = recipe } label: {
-                        Label(.cookingMode, systemImage: "frying.pan")
+                        Button { recipeToCook = recipe } label: {
+                            Label(.cookingMode, systemImage: "frying.pan")
+                        }
+                        .accessibilityIdentifier("menu.cook")
+
+                        Button { recipeToEdit = recipe } label: {
+                            Label(.editRecipe, systemImage: "pencil")
+                        }
+                        .accessibilityIdentifier("menu.edit")
                     }
-                    .accessibilityIdentifier("menu.cook")
 
                     Button { shoppingStore.add(recipe.shoppingRecipe) } label: {
                         Label(.addToShoppingList, systemImage: "cart.badge.plus")
                     }
                     .accessibilityIdentifier("menu.shopping")
-
-                    Button { recipeToEdit = recipe } label: {
-                        Label(.editRecipe, systemImage: "pencil")
-                    }
-                    .accessibilityIdentifier("menu.edit")
 
                     Button { recipeToEdit = recipe.duplicate(in: modelContext) } label: {
                         Label(.duplicate, systemImage: "plus.square.on.square")
@@ -171,6 +175,10 @@ struct CarouselView: View {
                         Label(.deleteRecipe, systemImage: "trash")
                     }
                     .accessibilityIdentifier("menu.delete")
+                }
+            } preview: {
+                if let recipe = recipes[safe: safeIndex] {
+                    RecipeMenuPreview(recipe: recipe)
                 }
             }
             // simultaneousGesture lets drag co-exist with contextMenu long-press.
