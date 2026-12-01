@@ -7,6 +7,7 @@ struct RecipeCardInfoStrip: View {
     let onCook: () -> Void
     let onDuplicate: () -> Void
     let onDelete: (() -> Void)?
+    let onOpen: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -20,8 +21,12 @@ struct RecipeCardInfoStrip: View {
                         .foregroundStyle(.white)
                         .lineLimit(2)
                 }
+                // Taps go through to the card behind it, which opens the recipe.
+                .allowsHitTesting(false)
                 .accessibilityElement(children: .combine)
                 .accessibilityValue(recipe.isFavorite ? Text(.favorite) : Text(verbatim: ""))
+                .accessibilityHint(Text(.openRecipeHint))
+                .accessibilityAction(.default, onOpen)
                 .accessibilityAction(named: recipe.isFavorite ? Text(.removeFromFavorites) : Text(.addToFavorites)) {
                     recipe.isFavorite.toggle()
                 }
@@ -39,6 +44,7 @@ struct RecipeCardInfoStrip: View {
                 Text(recipe.category.icon)
                     .font(.largeTitle)
                     .accessibilityHidden(true)
+                    .allowsHitTesting(false)
             }
 
             HStack(spacing: 10) {
@@ -83,6 +89,7 @@ struct RecipeCardInfoStrip: View {
                 startPoint: .top,
                 endPoint: .bottom
             )
+            .allowsHitTesting(false)
         )
     }
 }

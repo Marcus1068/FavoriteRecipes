@@ -23,6 +23,8 @@ struct RecipeCardView: View {
     var cardHeight: CGFloat = 400
     /// Offered to VoiceOver as an action; the carousel confirms before deleting.
     var onDelete: (() -> Void)?
+    /// Tapping the card: opens the recipe, or brings a neighbouring card to the middle.
+    var onOpen: () -> Void = {}
 
     @State private var showDetail = false
     @State private var cookingRecipe: Recipe?
@@ -31,10 +33,17 @@ struct RecipeCardView: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
+            // The whole card opens the recipe; the info strip lets taps through except on its buttons.
+            // A tap gesture rather than a Button: a Button also fires when a swipe through the
+            // carousel ends on the card (the card moves along with the finger), a tap does not.
+            // VoiceOver opens the recipe from the name in the info strip instead.
             RecipeCardPhoto(recipe: recipe, width: cardWidth, height: cardHeight)
+                .contentShape(.rect)
+                .onTapGesture(perform: onOpen)
             if recipe.isFavorite {
                 FavoriteBadge()
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                    .allowsHitTesting(false)
                     .transition(.scale.combined(with: .opacity))
             }
             RecipeCardInfoStrip(
@@ -42,7 +51,8 @@ struct RecipeCardView: View {
                 onEdit: { showDetail = true },
                 onCook: { cookingRecipe = recipe },
                 onDuplicate: { copyToEdit = recipe.duplicate(in: modelContext) },
-                onDelete: onDelete
+                onDelete: onDelete,
+                onOpen: onOpen
             )
         }
         .frame(width: cardWidth, height: cardHeight)

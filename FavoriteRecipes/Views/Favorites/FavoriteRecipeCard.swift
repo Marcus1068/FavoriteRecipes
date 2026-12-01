@@ -1,11 +1,12 @@
 import SwiftUI
 import SwiftData
 
-/// Small square card in the favorites strip; tap to open, long-press for options.
+/// Small square card in the favorites strip; tap to read the recipe, long-press for options.
 struct FavoriteRecipeCard: View {
     @Bindable var recipe: Recipe
     @Environment(\.modelContext) private var modelContext
     @State private var showDetail = false
+    @State private var isReading = false
     @State private var copyToEdit: Recipe?
     @State private var recipeToCook: Recipe?
 
@@ -13,7 +14,7 @@ struct FavoriteRecipeCard: View {
     @ScaledMetric private var side: CGFloat = 112
 
     var body: some View {
-        Button { showDetail = true } label: {
+        Button { isReading = true } label: {
             VStack(alignment: .leading, spacing: 6) {
                 ZStack {
                     if let data = recipe.recipeImageData {
@@ -74,6 +75,9 @@ struct FavoriteRecipeCard: View {
         .cookingModeCover(item: $recipeToCook)
         .sheet(isPresented: $showDetail) {
             RecipeDetailView(recipe: recipe)
+        }
+        .sheet(isPresented: $isReading) {
+            RecipeReadingView(recipe: recipe)
         }
     }
 }

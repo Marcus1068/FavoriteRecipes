@@ -25,7 +25,7 @@ final class LargeTextUITests: AppUITestCase {
     func testOpeningARecipeFromTheList() {
         let rows = app.buttons.matching(identifier: "recipeListRow")
         expectExists(rows.firstMatch, "The list should be shown").tap()
-        expectExists(app.buttons["editor.done"], "Tapping a row opens the recipe")
+        expectExists(app.staticTexts["reading.title"], "Tapping a row shows the recipe")
     }
 }
 

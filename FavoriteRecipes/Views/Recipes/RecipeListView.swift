@@ -12,6 +12,7 @@ struct RecipeListView: View {
     @Environment(UndoDeleteModel.self) private var undoDelete
     @Environment(ShoppingStore.self) private var shoppingStore
     @State private var recipeToEdit: Recipe?
+    @State private var recipeToRead: Recipe?
     @State private var recipeToCook: Recipe?
     @State private var recipeToDelete: Recipe?
 
@@ -24,7 +25,7 @@ struct RecipeListView: View {
                 .listRowSeparator(.hidden)
 
             ForEach(recipes) { recipe in
-                RecipeListRow(recipe: recipe) { recipeToEdit = recipe }
+                RecipeListRow(recipe: recipe) { recipeToRead = recipe }
                     .swipeActions(edge: .trailing) {
                         Button(.deleteRecipe, systemImage: "trash", role: .destructive) {
                             recipeToDelete = recipe
@@ -55,6 +56,9 @@ struct RecipeListView: View {
             }
         }
         .scrollContentBackground(.hidden)
+        .sheet(item: $recipeToRead) { recipe in
+            RecipeReadingView(recipe: recipe)
+        }
         .sheet(item: $recipeToEdit) { recipe in
             RecipeDetailView(recipe: recipe)
         }

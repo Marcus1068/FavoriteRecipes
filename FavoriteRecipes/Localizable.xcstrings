@@ -1754,6 +1754,23 @@
         }
       }
     },
+    "moreActions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More"
+          }
+        }
+      }
+    },
     "myRecipes" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2335,6 +2352,40 @@
         }
       }
     },
+    "openPDF" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF öffnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open PDF"
+          }
+        }
+      }
+    },
+    "openRecipeHint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt das ganze Rezept."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows the whole recipe."
+          }
+        }
+      }
+    },
     "Opens FavoriteRecipes and imports the recipe on a web page." : {
 
     },
@@ -2592,6 +2643,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recipe deleted"
+          }
+        }
+      }
+    },
+    "recipeEmptyMessage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füge diesem Rezept Zutaten und Zubereitungsschritte hinzu."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add ingredients and preparation steps to this recipe."
+          }
+        }
+      }
+    },
+    "recipeEmptyTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Details"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Details Yet"
           }
         }
       }
@@ -2959,13 +3044,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "12 Beispielrezepte wurden hinzugefügt. Tippe auf eine Rezeptkarte, um die Details zu bearbeiten."
+            "value" : "12 Beispielrezepte wurden hinzugefügt. Tippe auf eine Rezeptkarte, um das ganze Rezept zu sehen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "12 sample recipes were added. Tap any recipe card to edit its details."
+            "value" : "12 sample recipes were added. Tap any recipe card to see the whole recipe."
           }
         }
       }

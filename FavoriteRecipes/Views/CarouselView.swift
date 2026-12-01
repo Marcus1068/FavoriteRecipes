@@ -30,6 +30,7 @@ struct CarouselView: View {
     @Environment(\.horizontalSizeClass) private var hSizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @GestureState private var dragOffset: CGFloat = 0
+    @State private var recipeToRead: Recipe?
     @State private var recipeToEdit: Recipe?
     @State private var recipeToCook: Recipe?
     @State private var recipeToDelete: Recipe?
@@ -81,7 +82,14 @@ struct CarouselView: View {
                         recipe: recipe,
                         cardWidth: cardW,
                         cardHeight: cardH,
-                        onDelete: { recipeToDelete = recipe }
+                        onDelete: { recipeToDelete = recipe },
+                        onOpen: {
+                            if isCurrent {
+                                recipeToRead = recipe
+                            } else {
+                                withAnimation(.carouselPaging(reduceMotion: reduceMotion)) { currentIndex = i }
+                            }
+                        }
                     )
                     // Only the centre card is on screen for VoiceOver; the page
                     // indicator below is adjustable to move between recipes.
@@ -189,6 +197,9 @@ struct CarouselView: View {
                         }
                     }
             )
+            .sheet(item: $recipeToRead) { recipe in
+                RecipeReadingView(recipe: recipe)
+            }
             .sheet(item: $recipeToEdit) { recipe in
                 RecipeDetailView(recipe: recipe)
             }
