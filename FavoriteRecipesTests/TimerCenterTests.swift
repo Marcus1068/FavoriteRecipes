@@ -53,15 +53,11 @@ struct TimerCenterTests {
         )
     }
 
-    private func settle() async {
-        try? await Task.sleep(for: .milliseconds(80))
-    }
-
     @Test func startsATimerAndSchedulesTheNotification() async {
         let notifier = FakeNotifier()
         let center = makeCenter(notifier: notifier)
         let timer = center.start(seconds: 600, title: "Risotto · 10 min")
-        await settle()
+        #expect(await eventually { notifier.scheduled.count == 1 })
 
         #expect(center.timers == [timer])
         #expect(timer.endDate == start.addingTimeInterval(600))
@@ -77,18 +73,16 @@ struct TimerCenterTests {
         let center = makeCenter(notifier: notifier)
         let timer = center.start(seconds: 60, title: "x")
         center.remove(timer)
-        await settle()
 
         #expect(center.timers.isEmpty)
         #expect(!center.hasTimers)
-        #expect(notifier.cancelled == [timer.id])
+        #expect(await eventually { notifier.cancelled == [timer.id] })
     }
 
     @Test func aTimerFinishesWhenItsTimeIsUp() async {
         let center = makeCenter(notifier: FakeNotifier(), finishImmediately: true)
         let timer = center.start(seconds: 5, title: "x")
-        await settle()
-        #expect(center.isFinished(timer))
+        #expect(await eventually { center.isFinished(timer) })
         #expect(center.timers.count == 1, "Finished timers stay until dismissed")
     }
 
@@ -97,15 +91,13 @@ struct TimerCenterTests {
         let clock = TestClock(start)
         let center = makeCenter(notifier: notifier, clock: clock, finishImmediately: true)
         let timer = center.start(seconds: 5, title: "x")
-        await settle()
-        #expect(center.isFinished(timer))
+        #expect(await eventually { center.isFinished(timer) })
 
         // Ten seconds pass; the extra minute counts from now, not from the old end.
         clock.date = start.addingTimeInterval(10)
         center.addMinute(to: timer)
         #expect(center.timers.first?.endDate == start.addingTimeInterval(70))
-        await settle()
-        #expect(notifier.scheduled.count >= 2)
+        #expect(await eventually { notifier.scheduled.count >= 2 })
     }
 
     @Test func addingAMinuteToARunningTimerKeepsItsRemainingTime() async {
@@ -175,16 +167,11 @@ struct TimerLiveActivityTests {
         )
     }
 
-    private func settle() async {
-        try? await Task.sleep(for: .milliseconds(100))
-    }
-
     @Test func startingATimerStartsALiveActivity() async {
         let activities = FakeActivities()
         let center = makeCenter(activities)
         let timer = center.start(seconds: 600, title: "Risotto · 10 min")
-        await settle()
-        #expect(activities.started.count == 1)
+        #expect(await eventually { activities.started.count == 1 })
         #expect(activities.started.first?.id == timer.id)
         #expect(activities.started.first?.title == "Risotto · 10 min")
         #expect(activities.started.first?.endDate == start.addingTimeInterval(600))
@@ -195,11 +182,10 @@ struct TimerLiveActivityTests {
         let activities = FakeActivities()
         let center = makeCenter(activities)
         let timer = center.start(seconds: 300, title: "x")
-        await settle()
+        #expect(await eventually { activities.started.count == 1 })
         center.addMinute(to: timer)
-        await settle()
+        #expect(await eventually { activities.updated.count == 1 })
         #expect(activities.started.count == 1)
-        #expect(activities.updated.count == 1)
         #expect(activities.updated.first?.endDate == start.addingTimeInterval(360))
         #expect(activities.updated.first?.isFinished == false)
     }
@@ -208,9 +194,8 @@ struct TimerLiveActivityTests {
         let activities = FakeActivities()
         let center = makeCenter(activities, finishImmediately: true)
         let timer = center.start(seconds: 5, title: "x")
-        await settle()
-        #expect(center.isFinished(timer))
-        #expect(activities.updated.contains { $0.id == timer.id && $0.isFinished })
+        #expect(await eventually { center.isFinished(timer) })
+        #expect(await eventually { activities.updated.contains { $0.id == timer.id && $0.isFinished } })
     }
 
     @Test func extendingAFinishedTimerRestartsTheCountdown() async {
@@ -218,22 +203,22 @@ struct TimerLiveActivityTests {
         let clock = TestClock(start)
         let center = makeCenter(activities, finishImmediately: true, clock: clock)
         let timer = center.start(seconds: 5, title: "x")
-        await settle()
+        #expect(await eventually { center.isFinished(timer) && activities.started.count == 1 })
         clock.date = start.addingTimeInterval(10)
         center.addMinute(to: timer)
-        await settle()
+        #expect(await eventually {
+            activities.updated.contains { !$0.isFinished && $0.endDate == start.addingTimeInterval(70) }
+        })
         #expect(activities.started.count == 1)
-        #expect(activities.updated.contains { !$0.isFinished && $0.endDate == start.addingTimeInterval(70) })
     }
 
     @Test func stoppingATimerEndsItsActivity() async {
         let activities = FakeActivities()
         let center = makeCenter(activities)
         let timer = center.start(seconds: 60, title: "x")
-        await settle()
+        #expect(await eventually { activities.started.count == 1 })
         center.remove(timer)
-        await settle()
-        #expect(activities.ended == [timer.id])
+        #expect(await eventually { activities.ended == [timer.id] })
     }
 
     @Test func eachTimerGetsItsOwnActivity() async {
@@ -241,19 +226,16 @@ struct TimerLiveActivityTests {
         let center = makeCenter(activities)
         let first = center.start(seconds: 60, title: "a")
         let second = center.start(seconds: 120, title: "b")
-        await settle()
-        #expect(Set(activities.started.map(\.id)) == [first.id, second.id])
+        #expect(await eventually { Set(activities.started.map(\.id)) == [first.id, second.id] })
         center.remove(first)
-        await settle()
-        #expect(activities.ended == [first.id])
+        #expect(await eventually { activities.ended == [first.id] })
     }
 
     @Test func leftoverActivitiesAreCleanedUpOnLaunch() async {
         let activities = FakeActivities()
         let center = makeCenter(activities)
         center.cleanUpLeftoverActivities()
-        await settle()
-        #expect(activities.orphanCleanups == 1)
+        #expect(await eventually { activities.orphanCleanups == 1 })
         #expect(activities.started.isEmpty)
     }
 }
