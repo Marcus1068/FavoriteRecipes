@@ -25,7 +25,9 @@ struct PageIndicatorView: View {
                 }
             }
         }
-        .frame(minHeight: 44)
+        // The dots are only 7 pt tall; VoiceOver and the hit area use the full 44 pt frame.
+        .frame(minWidth: 44, minHeight: 44)
+        .contentShape(.accessibility, .rect)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(.recipes))
         .accessibilityValue(Text(.pageIndicator(current + 1, count)))

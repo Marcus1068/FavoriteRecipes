@@ -39,7 +39,7 @@ final class AccessibilityAuditUITests: AppUITestCase {
     private typealias AuditType = XCUIAccessibilityAuditType
 
     /// The checks that currently pass on every screen.
-    private let enforcedTypes: AuditType = [.sufficientElementDescription, .elementDetection, .trait]
+    private let enforcedTypes: AuditType = [.sufficientElementDescription, .elementDetection, .trait, .hitRegion]
 
     /// Issues that come from the system's own controls, not from this app.
     private func isSystemIssue(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
@@ -93,37 +93,37 @@ final class AccessibilityAuditUITests: AppUITestCase {
     }
 
     // MARK: - Known findings
+    //
+    // On iOS 26 the audit also checks elements that are hidden from VoiceOver (the decorative
+    // emoji, the neighbouring carousel cards) and elements scrolled or clipped off screen. Those
+    // reports stay below as expected failures; the remaining real ones are noted per test.
 
-    /// Some control on the recipes screen is smaller than 44 x 44 pt. The audit does not say which;
-    /// the buttons on the neighbouring cards, which are scaled down, are a likely cause.
-    func testKnownFindingHitAreaOnRecipesScreen() throws {
-        expectCurrentCard("Carbonara", "The recipes screen should be ready")
-        try knownFinding("A control on the recipes screen has a hit area under 44 pt") {
-            try audit("recipes hit area", for: .hitRegion)
-        }
-    }
-
-    /// Text in the editor may be cut off at the largest text sizes.
+    /// Reported as clipped: the hidden emoji in the category chips and the system search
+    /// field's placeholder at large sizes. The editor sheet is checked together with the
+    /// recipes screen behind it.
     func testKnownFindingClippedTextInEditor() throws {
         openEditor(of: "Carbonara")
-        try knownFinding("Some text in the editor may clip at larger Dynamic Type sizes") {
+        try knownFinding("Hidden chip emoji and the system search placeholder are reported as clipped") {
             try audit("editor text", for: .textClipped)
         }
     }
 
-    /// One label in the statistics of Options does not follow the text size.
+    /// The developer-only sample data footer (debug builds) is reported as not scaling,
+    /// although it uses the standard footer style; which element is reported depends on
+    /// the scroll position.
     func testKnownFindingDynamicTypeInOptions() throws {
         selectTab("Options")
         expectExists(app.switches.firstMatch, "Options should show its settings")
-        try knownFinding("The Favorites label in the statistics is reported as not scaling") {
+        try knownFinding("A footer in Options is reported as not scaling with the text size") {
             try audit("options dynamic type", for: .dynamicType)
         }
     }
 
-    /// Text on blurred glass and system placeholders is reported as low contrast.
+    /// "Nearly passed" for system colours (section headers, footers, white on the accent blue),
+    /// and failures for hidden emoji and off-screen neighbouring cards.
     func testKnownFindingContrast() throws {
         openEditor(of: "Carbonara")
-        try knownFinding("Some text in the editor has low contrast") {
+        try knownFinding("System colours, hidden emoji and off-screen cards are reported as low contrast") {
             try audit("editor contrast", for: .contrast)
         }
     }

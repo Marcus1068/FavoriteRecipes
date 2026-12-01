@@ -8,6 +8,14 @@ struct FilterChip: View {
     let isSelected: Bool
     let action: () -> Void
 
+    @Environment(\.self) private var environment
+
+    /// White where it reaches 3 : 1 (red, pink, blue, as on system buttons), black on light colours
+    /// such as orange, green or mint, where white text is hard to read.
+    private var selectedTextColor: Color {
+        color.resolve(in: environment).prefersWhiteText(minimumRatio: 3) ? .white : .black
+    }
+
     var body: some View {
         Button(action: action) {
             HStack(spacing: 5) {
@@ -19,7 +27,7 @@ struct FilterChip: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
             .background(isSelected ? color : Color.secondary.opacity(0.12), in: .capsule)
-            .foregroundStyle(isSelected ? .white : .primary)
+            .foregroundStyle(isSelected ? selectedTextColor : .primary)
             .frame(minHeight: 44)
             .contentShape(.rect)
         }

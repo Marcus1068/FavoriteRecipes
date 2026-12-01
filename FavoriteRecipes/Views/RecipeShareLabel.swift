@@ -7,7 +7,8 @@ struct RecipeShareLabel: View {
             .font(.caption.weight(.semibold))
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
-            .background(.ultraThinMaterial, in: .capsule)
+            // Dark glass in both appearances, so the white text keeps its contrast on light photos.
+            .background { Capsule().fill(.ultraThinMaterial).environment(\.colorScheme, .dark) }
             .foregroundStyle(.white)
             // The capsule stays small; the tappable area reaches the 44 pt minimum.
             .frame(minHeight: 44)

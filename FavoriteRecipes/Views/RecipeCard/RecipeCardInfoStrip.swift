@@ -14,7 +14,7 @@ struct RecipeCardInfoStrip: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Label(recipe.category.localizedName, systemImage: "tag.fill")
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.white.opacity(0.85))
+                        .foregroundStyle(.white)
                     Text(recipe.displayName)
                         .font(.title3.bold())
                         .foregroundStyle(.white)
@@ -53,7 +53,7 @@ struct RecipeCardInfoStrip: View {
                     .labelStyle(.iconOnly)
                     .font(.subheadline.weight(.semibold))
                     .padding(9)
-                    .background(.ultraThinMaterial, in: .circle)
+                    .background { Circle().fill(.ultraThinMaterial).environment(\.colorScheme, .dark) }
                     .foregroundStyle(.white)
                     .frame(minWidth: 44, minHeight: 44)
                     .contentShape(.rect)
@@ -64,7 +64,7 @@ struct RecipeCardInfoStrip: View {
                     .labelStyle(.iconOnly)
                     .font(.subheadline.weight(.semibold))
                     .padding(9)
-                    .background(.ultraThinMaterial, in: .circle)
+                    .background { Circle().fill(.ultraThinMaterial).environment(\.colorScheme, .dark) }
                     .foregroundStyle(.white)
                     .frame(minWidth: 44, minHeight: 44)
                     .contentShape(.rect)
@@ -72,9 +72,14 @@ struct RecipeCardInfoStrip: View {
             }
         }
         .padding(16)
+        // Dark enough behind the category line at the top, so white text stays readable on light photos.
         .background(
             LinearGradient(
-                colors: [.clear, .black.opacity(0.80)],
+                stops: [
+                    .init(color: .clear, location: 0),
+                    .init(color: .black.opacity(0.55), location: 0.3),
+                    .init(color: .black.opacity(0.80), location: 1)
+                ],
                 startPoint: .top,
                 endPoint: .bottom
             )
