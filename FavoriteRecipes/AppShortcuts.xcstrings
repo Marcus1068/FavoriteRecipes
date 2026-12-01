@@ -21,6 +21,33 @@
               "What should I cook with ${applicationName}"
             ]
           }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Inspírame con ${applicationName}",
+              "Qué cocino con ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Inspire-moi avec ${applicationName}",
+              "Que cuisiner avec ${applicationName}"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Ispirami con ${applicationName}",
+              "Cosa cucino con ${applicationName}"
+            ]
+          }
         }
       }
     },
@@ -44,6 +71,33 @@
               "Show ${target} in ${applicationName}"
             ]
           }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Abre ${target} en ${applicationName}",
+              "Muestra ${target} en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Ouvre ${target} dans ${applicationName}",
+              "Affiche ${target} dans ${applicationName}"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Apri ${target} in ${applicationName}",
+              "Mostra ${target} in ${applicationName}"
+            ]
+          }
         }
       }
     },
@@ -54,6 +108,24 @@
             "state" : "translated",
             "value" : "Zeige ${target} in ${applicationName}"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra ${target} en ${applicationName}"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche ${target} dans ${applicationName}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra ${target} in ${applicationName}"
+          }
         }
       }
     },
@@ -63,6 +135,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Was soll ich mit ${applicationName} kochen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qué cocino con ${applicationName}"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Que cuisiner avec ${applicationName}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cosa cucino con ${applicationName}"
           }
         }
       }

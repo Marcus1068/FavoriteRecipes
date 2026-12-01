@@ -16,6 +16,24 @@
             "state" : "translated",
             "value" : "FavoriteRecipes"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FavoriteRecipes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FavoriteRecipes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FavoriteRecipes"
+          }
         }
       }
     },
@@ -25,6 +43,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "FavoriteRecipes-Rezept"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Receta de FavoriteRecipes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recette FavoriteRecipes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricetta di FavoriteRecipes"
           }
         }
       }
@@ -43,6 +79,24 @@
             "state" : "translated",
             "value" : "FavoriteRecipes uses the camera to take photos of your recipes and ingredient lists."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FavoriteRecipes usa la cámara para hacer fotos de tus recetas y listas de ingredientes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FavoriteRecipes utilise l’appareil photo pour photographier vos recettes et vos listes d’ingrédients."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FavoriteRecipes usa la fotocamera per scattare foto delle tue ricette e degli elenchi di ingredienti."
+          }
         }
       }
     },
@@ -59,6 +113,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "FavoriteRecipes adds your shopping list items to a Reminders list of its own. It does not read your other reminders."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FavoriteRecipes añade los elementos de tu lista de la compra a una lista propia en Recordatorios. No lee tus otros recordatorios."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FavoriteRecipes ajoute les éléments de votre liste de courses à une liste dédiée dans Rappels. Il ne lit pas vos autres rappels."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FavoriteRecipes aggiunge gli elementi della tua lista della spesa a un elenco dedicato in Promemoria. Non legge gli altri tuoi promemoria."
           }
         }
       }
