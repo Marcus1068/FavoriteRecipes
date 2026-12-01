@@ -57,7 +57,8 @@ struct CookingModeView: View {
                     Button(.logCooking, systemImage: "checkmark.circle") { isLogging = true }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(.done) { dismiss() }
+                    // Closes with an X; the check mark on the left logs the cooking.
+                    Button(role: .close) { dismiss() }
                         .accessibilityIdentifier("cooking.done")
                 }
             }

@@ -31,12 +31,14 @@ struct CleanupReviewView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(.cancel) { dismiss() }
+                    Button(role: .cancel) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(.apply) {
+                    Button(role: .confirm) {
                         onApply()
                         dismiss()
+                    } label: {
+                        Label(.apply, systemImage: "checkmark")
                     }
                 }
             }

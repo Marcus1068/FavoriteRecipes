@@ -86,17 +86,19 @@ struct RecipeDetailView: View {
             .toolbar {
                 if isNew {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button(.cancel, action: cancelDraft)
+                        Button(role: .cancel, action: cancelDraft)
                             .accessibilityIdentifier("editor.cancel")
                     }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button(.add, action: addDraft)
+                        Button(role: .confirm, action: addDraft) {
+                            Label(.add, systemImage: "checkmark")
+                        }
                             .disabled(!recipe.hasContent)
                             .accessibilityIdentifier("editor.add")
                     }
                 } else {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button(.done) { dismiss() }
+                        Button(role: .confirm) { dismiss() }
                             .accessibilityIdentifier("editor.done")
                     }
                 }

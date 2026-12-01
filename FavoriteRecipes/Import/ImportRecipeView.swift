@@ -71,10 +71,12 @@ struct ImportRecipeView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(.cancel) { dismiss() }
+                    Button(role: .cancel) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(.import, action: runImport)
+                    Button(role: .confirm, action: runImport) {
+                        Label(.import, systemImage: "checkmark")
+                    }
                         .disabled(!model.canImport)
                 }
             }

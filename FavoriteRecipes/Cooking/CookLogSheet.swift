@@ -23,10 +23,12 @@ struct CookLogSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(.cancel) { dismiss() }
+                    Button(role: .cancel) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(.save, action: save)
+                    Button(role: .confirm, action: save) {
+                        Label(.save, systemImage: "checkmark")
+                    }
                         .accessibilityIdentifier("cookLog.save")
                 }
             }
