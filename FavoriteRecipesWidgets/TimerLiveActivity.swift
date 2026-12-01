@@ -47,7 +47,7 @@ struct TimerCountdownText: View {
 
     var body: some View {
         if state.isFinished {
-            Text("0:00")
+            Text(verbatim: "0:00")
                 .foregroundStyle(.red)
         } else {
             Text(timerInterval: Date.now...max(Date.now, state.endDate), countsDown: true)

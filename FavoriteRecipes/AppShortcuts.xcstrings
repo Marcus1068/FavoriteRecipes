@@ -5,9 +5,12 @@
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Inspirier mich mit ${applicationName}"
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Inspirier mich mit ${applicationName}",
+              "Was soll ich mit ${applicationName} kochen"
+            ]
           }
         },
         "en" : {
@@ -25,9 +28,12 @@
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Öffne ${target} in ${applicationName}"
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Öffne ${target} in ${applicationName}",
+              "Zeige ${target} in ${applicationName}"
+            ]
           }
         },
         "en" : {
