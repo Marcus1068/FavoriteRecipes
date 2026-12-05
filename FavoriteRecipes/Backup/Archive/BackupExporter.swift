@@ -41,6 +41,7 @@ enum BackupExporter {
         progress: (Double) -> Void = { _ in }
     ) async throws -> Int {
         do {
+            try container.savePendingChanges()
             let ids = try recipeIDs(in: container)
             let writer = try BackupArchiveWriter(url: url, date: date)
             try await writer.add(manifest: BackupManifest(createdAt: date, appVersion: appVersion,

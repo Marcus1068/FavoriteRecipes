@@ -17,6 +17,7 @@ enum BackupImporter {
         defaults: UserDefaults = .standard,
         progress: (Double) -> Void = { _ in }
     ) async throws -> BackupImportSummary {
+        try container.savePendingChanges()
         var summary = BackupImportSummary()
         var done = 0
         for start in stride(from: 0, to: plan.items.count, by: batchSize) {

@@ -8,6 +8,9 @@ struct ContentView: View {
     @Environment(ShoppingStore.self) private var shoppingStore
     @Environment(\.modelContext) private var modelContext
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
+    /// Lives here, not in the Options tab: a tab that is not shown is detached from the window,
+    /// and on the Mac a file dialog presented from it left later sheets unable to close.
+    @State private var backup = BackupModel()
 
     var body: some View {
         @Bindable var navigation = navigation
@@ -25,6 +28,8 @@ struct ContentView: View {
                 AboutView()
             }
         }
+        .environment(backup)
+        .backupPresentations(backup)
         .overlay { UndoDeleteBanner(model: undoDelete) }
         .overlay { ShoppingAddedBanner(store: shoppingStore) }
         .sheet(isPresented: $navigation.isShowingOnboarding) {

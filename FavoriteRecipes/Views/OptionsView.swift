@@ -5,12 +5,12 @@ struct OptionsView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(AppNavigation.self) private var navigation
     @Environment(UndoDeleteModel.self) private var undoDelete
+    @Environment(BackupModel.self) private var backup
     @Query private var recipes: [Recipe]
 
     @State private var showConfirmGenerate = false
     @State private var showConfirmDelete   = false
     @State private var generationDone      = false
-    @State private var backup              = BackupModel()
     @AppStorage("inspireMeIncludesFavorites") private var inspireIncludesFavorites = false
 
     var body: some View {
@@ -108,7 +108,6 @@ struct OptionsView: View {
                 }
             }
             .navigationTitle(.options)
-            .backupPresentations(backup)
             .alert(.sampleRecipesGeneratedTitle, isPresented: $generationDone) {
                 Button(.ok, role: .cancel) {}
             } message: {
@@ -123,5 +122,6 @@ struct OptionsView: View {
         .environment(AppNavigation())
         .environment(UndoDeleteModel())
         .environment(ShoppingStore())
+        .environment(BackupModel())
         .modelContainer(for: Recipe.self, inMemory: true)
 }

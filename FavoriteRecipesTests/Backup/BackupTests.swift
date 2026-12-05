@@ -56,6 +56,34 @@ struct BackupTests: BackupTesting {
         #expect(plan.count(.identical) == 2)
     }
 
+    /// "Delete all recipes" leaves saving to autosave; a restore right after must still add them back.
+    @Test func recipesDeletedButNotYetSavedAreRestored() async throws {
+        let container = try makeContainer()
+        try insertPizza(into: container)
+        try insertSoup(into: container)
+        let url = try await backup(of: container)
+
+        let context = container.mainContext
+        for recipe in try context.fetch(FetchDescriptor<Recipe>()) {
+            context.delete(recipe)
+        }
+        let summary = try await restore(url, into: container)
+        #expect(summary == BackupImportSummary(added: 2, updated: 0, skipped: 0))
+        #expect(try recipes(in: container).count == 2)
+        #expect(try context.fetch(FetchDescriptor<Recipe>()).count == 2)
+    }
+
+    @Test func anEditNotYetSavedIsBackedUp() async throws {
+        let source = try makeContainer()
+        let pizza = try insertPizza(into: source)
+        pizza.name = "Pizza Napoletana"
+        let url = try await backup(of: source)
+
+        let target = try makeContainer()
+        _ = try await restore(url, into: target)
+        #expect(try recipes(in: target).map(\.name) == ["Pizza Napoletana"])
+    }
+
     @Test func aBackupPackedAgainInTheFinderStillWorks() async throws {
         let source = try makeContainer()
         try insertPizza(into: source)

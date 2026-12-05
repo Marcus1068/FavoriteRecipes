@@ -19,6 +19,7 @@ enum BackupImportPlanner {
         container: ModelContainer,
         progress: (Double) -> Void = { _ in }
     ) async throws -> BackupImportPlan {
+        try container.savePendingChanges()
         let archived = try await reader.recipes()
         let index = try ExistingRecipes(container: container)
 

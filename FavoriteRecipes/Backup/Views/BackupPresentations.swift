@@ -3,7 +3,8 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 /// The save and open dialogs, the restore preview and the result alerts of `BackupModel`.
-/// Applied to a whole screen, because dialogs attached to a list row may not appear.
+/// Applied to the app's root view: dialogs attached to a list row may not appear, and on the
+/// Mac a dialog presented from a tab that is later hidden breaks the sheets that follow.
 struct BackupPresentations: ViewModifier {
     @Environment(\.modelContext) private var modelContext
     @Environment(ShoppingStore.self) private var shoppingStore
