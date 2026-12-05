@@ -43,9 +43,17 @@ final class TimerCenter {
         finishedIDs.contains(timer.id)
     }
 
+    /// The timer with this title that is still counting down, if any.
+    func runningTimer(titled title: String) -> CookingTimer? {
+        timers.first { $0.title == title && !finishedIDs.contains($0.id) }
+    }
+
     /// Starts a timer and schedules its notification.
+    /// A timer with the same title that is still running is returned instead of starting a second one,
+    /// so tapping a step's timer button twice does not double it.
     @discardableResult
     func start(seconds: Int, title: String) -> CookingTimer {
+        if let running = runningTimer(titled: title) { return running }
         let timer = CookingTimer(id: UUID(), title: title, endDate: now().addingTimeInterval(Double(seconds)))
         timers.append(timer)
         schedule(timer)

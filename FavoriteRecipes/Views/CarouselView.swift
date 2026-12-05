@@ -32,6 +32,7 @@ struct CarouselView: View {
     @GestureState private var dragOffset: CGFloat = 0
     @State private var recipeToRead: Recipe?
     @State private var recipeToEdit: Recipe?
+    @State private var copyToEdit: Recipe?
     @State private var recipeToCook: Recipe?
     @State private var recipeToDelete: Recipe?
     /// Incremented on each favorite toggle to drive haptic feedback.
@@ -120,6 +121,13 @@ struct CarouselView: View {
                     .animation(.carouselPaging(reduceMotion: reduceMotion), value: currentIndex)
                 }
             }
+            // Here the ZStack is the size of the centre card, so on iPad the popover points at the card.
+            .confirmDeletion(of: $recipeToDelete) { recipe in
+                if safeIndex >= recipes.count - 1 {
+                    withAnimation { currentIndex = max(0, recipes.count - 2) }
+                }
+                undoDelete.delete(recipe, from: modelContext)
+            }
             // ZStack fills full allocated width; height = cardH (not geo.size.height)
             // so the clip mask never hides the card edges.
             .frame(width: geo.size.width, height: cardH)
@@ -166,7 +174,7 @@ struct CarouselView: View {
                     }
                     .accessibilityIdentifier("menu.shopping")
 
-                    Button { recipeToEdit = recipe.duplicate(in: modelContext) } label: {
+                    Button { copyToEdit = recipe.duplicateDraft } label: {
                         Label(.duplicate, systemImage: "plus.square.on.square")
                     }
                     .accessibilityIdentifier("menu.duplicate")
@@ -215,13 +223,10 @@ struct CarouselView: View {
             .sheet(item: $recipeToEdit) { recipe in
                 RecipeDetailView(recipe: recipe)
             }
-            .cookingModeCover(item: $recipeToCook)
-            .confirmDeletion(of: $recipeToDelete) { recipe in
-                if safeIndex >= recipes.count - 1 {
-                    withAnimation { currentIndex = max(0, recipes.count - 2) }
-                }
-                undoDelete.delete(recipe, from: modelContext)
+            .sheet(item: $copyToEdit) { copy in
+                RecipeDetailView(recipe: copy, isNew: true)
             }
+            .cookingModeCover(item: $recipeToCook)
         }
     }
 }

@@ -15,11 +15,8 @@ extension Recipe {
         return copy
     }
 
-    /// Saves a copy named "<name> (copy)" and returns it, e.g. to open it for editing.
-    @discardableResult
-    func duplicate(in context: ModelContext) -> Recipe {
-        let copy = makeCopy(named: String(localized: .copyOfName(displayName)))
-        context.insert(copy)
-        return copy
+    /// An unsaved copy named "<name> (copy)", to open as a draft: it is only saved when the user adds it.
+    var duplicateDraft: Recipe {
+        makeCopy(named: String(localized: .copyOfName(displayName)))
     }
 }

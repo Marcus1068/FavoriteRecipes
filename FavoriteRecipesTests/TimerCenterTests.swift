@@ -115,6 +115,24 @@ struct TimerCenterTests {
         #expect(center.timers == [second])
     }
 
+    @Test func startingTheSameTimerTwiceKeepsOne() async {
+        let center = makeCenter(notifier: FakeNotifier())
+        let first = center.start(seconds: 600, title: "Risotto · 10 min")
+        let again = center.start(seconds: 600, title: "Risotto · 10 min")
+        #expect(again == first)
+        #expect(center.timers.count == 1)
+        #expect(center.runningTimer(titled: "Risotto · 10 min") == first)
+    }
+
+    @Test func aFinishedTimerCanBeStartedAgain() async {
+        let center = makeCenter(notifier: FakeNotifier(), finishImmediately: true)
+        let first = center.start(seconds: 5, title: "x")
+        #expect(await eventually { center.isFinished(first) })
+        #expect(center.runningTimer(titled: "x") == nil)
+        let second = center.start(seconds: 5, title: "x")
+        #expect(second.id != first.id)
+    }
+
     @Test func unknownTimersAreIgnored() async {
         let center = makeCenter(notifier: FakeNotifier())
         let other = CookingTimer(id: UUID(), title: "z", endDate: start)

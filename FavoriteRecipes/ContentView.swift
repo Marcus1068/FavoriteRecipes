@@ -30,8 +30,14 @@ struct ContentView: View {
         }
         .environment(backup)
         .backupPresentations(backup)
-        .overlay { UndoDeleteBanner(model: undoDelete) }
-        .overlay { ShoppingAddedBanner(store: shoppingStore) }
+        // Short notices sit above the tab bar, where they cover no toolbar buttons.
+        .tabViewBottomAccessory(isEnabled: undoDelete.canUndo || shoppingStore.lastAddedTitle != nil) {
+            if undoDelete.canUndo {
+                UndoDeleteBanner(model: undoDelete)
+            } else {
+                ShoppingAddedBanner(store: shoppingStore)
+            }
+        }
         .sheet(isPresented: $navigation.isShowingOnboarding) {
             hasSeenOnboarding = true
         } content: {

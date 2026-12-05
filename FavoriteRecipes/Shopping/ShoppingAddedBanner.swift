@@ -1,38 +1,31 @@
 import SwiftUI
 
-/// "Added to the shopping list" banner at the top of the screen. It hides itself after a few seconds.
+/// "Added to the shopping list", shown in the tab view's bottom accessory above the tab bar.
+/// It hides itself after a few seconds.
 struct ShoppingAddedBanner: View {
     let store: ShoppingStore
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
     var body: some View {
-        VStack {
-            if let title = store.lastAddedTitle {
-                Label {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(.addedToShoppingList).font(.subheadline.bold())
-                        Text(title).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
-                    }
-                } icon: {
-                    Image(systemName: "cart.badge.plus")
+        Label {
+            HStack {
+                Text(.addedToShoppingList).font(.subheadline.bold())
+                if let title = store.lastAddedTitle {
+                    Text(title).font(.footnote).foregroundStyle(.secondary)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding()
-                .glassEffect(.regular, in: .rect(cornerRadius: 20))
-                .padding(.horizontal)
-                .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
-                .accessibilityIdentifier("shoppingAddedBanner")
             }
-            Spacer()
+            .lineLimit(1)
+        } icon: {
+            Image(systemName: "cart.badge.plus")
         }
-        .animation(.default, value: store.lastAddedTitle)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("shoppingAddedBanner")
         .task(id: store.addedCount) {
             guard store.lastAddedTitle != nil else { return }
             AccessibilityNotification.Announcement(String(localized: .addedToShoppingList)).post()
             try? await Task.sleep(for: .seconds(3))
             store.dismissAddedNotice()
         }
-        .allowsHitTesting(false)
     }
 }

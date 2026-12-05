@@ -120,6 +120,49 @@ final class ShoppingStore {
         lastAddedTitle = nil
     }
 
+    // MARK: - Following the recipes
+
+    /// Takes deleted recipes off the list and returns what was removed, so undoing the deletion
+    /// can put it back.
+    @discardableResult
+    func removeRecipes(withIDs ids: Set<UUID>) -> [ShoppingRecipe] {
+        let removed = recipes.filter { ids.contains($0.id) }
+        guard !removed.isEmpty else { return [] }
+        recipes.removeAll { ids.contains($0.id) }
+        pruneChecked()
+        save()
+        return removed
+    }
+
+    /// Puts recipes back that `removeRecipes(withIDs:)` took off, without the "added" notice.
+    func restore(_ removed: [ShoppingRecipe]) {
+        let current = Set(recipes.map(\.id))
+        let missing = removed.filter { !current.contains($0.id) }
+        guard !missing.isEmpty else { return }
+        recipes.append(contentsOf: missing)
+        save()
+    }
+
+    /// Brings a recipe on the list up to date after it was edited.
+    /// - Parameter previousServings: The servings the recipe was written for before the edit.
+    func update(from recipe: Recipe, previousServings: Int?, ingredientsChanged: Bool) {
+        guard let index = recipes.firstIndex(where: { $0.id == recipe.id }) else { return }
+        let updated = recipes[index].updated(
+            title: recipe.displayName,
+            ingredients: ingredientsChanged ? IngredientParser.parseLines(recipe.ingredientsText) : nil,
+            servings: recipe.servings,
+            previousServings: previousServings
+        )
+        guard updated != recipes[index] else { return }
+        if updated.ingredients.isEmpty {
+            recipes.remove(at: index)
+        } else {
+            recipes[index] = updated
+        }
+        pruneChecked()
+        save()
+    }
+
     /// Forget ticks for items that are no longer on the list.
     private func pruneChecked() {
         let current = Set(items.map(\.id))

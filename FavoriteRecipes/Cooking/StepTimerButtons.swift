@@ -14,9 +14,13 @@ struct StepTimerButtons: View {
                 ForEach(suggestions) { suggestion in
                     let length = Duration.seconds(suggestion.seconds)
                         .formatted(.units(allowed: [.hours, .minutes, .seconds], width: .abbreviated))
-                    Button(length, systemImage: "timer") {
-                        timerCenter.start(seconds: suggestion.seconds, title: "\(recipeName) · \(length)")
+                    let title = "\(recipeName) · \(length)"
+                    let isRunning = timerCenter.runningTimer(titled: title) != nil
+                    Button(length, systemImage: isRunning ? "timer.circle.fill" : "timer") {
+                        timerCenter.start(seconds: suggestion.seconds, title: title)
                     }
+                    .disabled(isRunning)
+                    .accessibilityValue(isRunning ? Text(.timerRunning) : Text(verbatim: ""))
                     .labelStyle(.titleAndIcon)
                     .buttonStyle(.bordered)
                     .buttonBorderShape(.capsule)

@@ -9,7 +9,7 @@ struct FavoriteRecipesApp: App {
 
     let sharedModelContainer: ModelContainer
     @State private var navigation: AppNavigation
-    @State private var undoDelete = UndoDeleteModel()
+    @State private var undoDelete: UndoDeleteModel
     @State private var shoppingStore: ShoppingStore
     @State private var timerCenter: TimerCenter
     @State private var cloudSync: CloudSyncMonitor
@@ -33,6 +33,7 @@ struct FavoriteRecipesApp: App {
 
         let shoppingStore = UITestSupport.isActive ? UITestSupport.makeShoppingStore() : ShoppingStore.synced()
         _shoppingStore = State(initialValue: shoppingStore)
+        _undoDelete = State(initialValue: UndoDeleteModel(shopping: shoppingStore))
         let timerCenter = UITestSupport.isActive
             ? TimerCenter(notifier: SilentTimerNotifier(), activities: NoTimerActivities())
             : TimerCenter()

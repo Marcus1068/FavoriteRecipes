@@ -67,14 +67,15 @@ struct ShoppingListView: View {
                             Label(.shoppingListTitle, systemImage: "ellipsis.circle")
                         }
                         .accessibilityIdentifier("shopping.menu")
+                        // Attached to the menu button, so on iPad the popover points at it.
+                        .confirmationDialog(
+                            .shoppingClearAllConfirm, isPresented: $showClearConfirmation, titleVisibility: .visible
+                        ) {
+                            Button(.shoppingClearAll, role: .destructive, action: store.clearAll)
+                                .accessibilityIdentifier("shopping.confirmClearAll")
+                        }
                     }
                 }
-            }
-            .confirmationDialog(
-                .shoppingClearAllConfirm, isPresented: $showClearConfirmation, titleVisibility: .visible
-            ) {
-                Button(.shoppingClearAll, role: .destructive, action: store.clearAll)
-                    .accessibilityIdentifier("shopping.confirmClearAll")
             }
             .alert(
                 Text(remindersOutcome?.message ?? .remindersAdded),

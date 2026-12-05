@@ -57,7 +57,7 @@ struct RecipesView: View {
             // .background{} keeps the dynamic image purely decorative —
             // it does not participate in layout — and the VStack receives the
             // exact safe-area–bounded content height from NavigationStack.
-            VStack(spacing: 0) {
+            RecipesPageLayout {
                 // Category filter — fixed height ~50 pt
                 CategoryFilterView(selected: $filter.category)
                     .padding(.vertical, 10)
@@ -126,6 +126,9 @@ struct RecipesView: View {
                     }
                 }
             }
+            // The keyboard of a sheet (e.g. the editor) must not squeeze the carousel; it also
+            // stayed squeezed after the keyboard was gone. The search field sits in the bar above.
+            .ignoresSafeArea(.keyboard)
             .background {
                 RecipesBackground(recipe: regular[safe: currentIndex])
                     .animation(.easeInOut(duration: 0.55), value: currentIndex)

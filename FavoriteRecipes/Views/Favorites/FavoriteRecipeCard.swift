@@ -4,7 +4,6 @@ import SwiftData
 /// Small square card in the favorites strip; tap to read the recipe, long-press for options.
 struct FavoriteRecipeCard: View {
     @Bindable var recipe: Recipe
-    @Environment(\.modelContext) private var modelContext
     @State private var showDetail = false
     @State private var isReading = false
     @State private var copyToEdit: Recipe?
@@ -65,12 +64,12 @@ struct FavoriteRecipeCard: View {
             Button { showDetail = true } label: {
                 Label(.editRecipe, systemImage: "pencil")
             }
-            Button { copyToEdit = recipe.duplicate(in: modelContext) } label: {
+            Button { copyToEdit = recipe.duplicateDraft } label: {
                 Label(.duplicate, systemImage: "plus.square.on.square")
             }
         }
         .sheet(item: $copyToEdit) { copy in
-            RecipeDetailView(recipe: copy)
+            RecipeDetailView(recipe: copy, isNew: true)
         }
         .cookingModeCover(item: $recipeToCook)
         .sheet(isPresented: $showDetail) {

@@ -38,7 +38,7 @@ final class RecipesUITests: AppUITestCase {
 
         let name = expectExists(app.textFields["recipeNameField"], "The copy should open in the editor")
         XCTAssertEqual(name.value as? String, "Carbonara (copy)")
-        app.buttons["editor.done"].tap()
+        app.buttons["editor.add"].tap()
 
         expectCurrentCard("Carbonara (copy)", "The copy should be a new recipe in the collection")
     }

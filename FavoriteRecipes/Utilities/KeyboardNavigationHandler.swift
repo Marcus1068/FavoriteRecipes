@@ -1,5 +1,6 @@
-import UIKit
+import GameController
 import SwiftUI
+import UIKit
 
 // MARK: - UIView subclass
 
@@ -32,10 +33,23 @@ final class ArrowKeyView: UIView {
         requestFocusIfAppropriate()
     }
 
+    /// Whether arrow keys can be pressed at all: always on the Mac, on iPhone and iPad only
+    /// with a hardware keyboard attached.
+    private static var hasHardwareKeyboard: Bool {
+        #if targetEnvironment(macCatalyst)
+        true
+        #else
+        GCKeyboard.coalesced != nil
+        #endif
+    }
+
     /// Takes first-responder status unless that would steal it from something
     /// the user is typing into: a focused search field or a presented sheet.
+    ///
+    /// Without a hardware keyboard it stays out of the way: holding first-responder status there
+    /// brought up the on-screen keyboard whenever a menu opened.
     func requestFocusIfAppropriate() {
-        guard isEnabled, !isFirstResponder, let window,
+        guard isEnabled, Self.hasHardwareKeyboard, !isFirstResponder, let window,
               window.rootViewController?.presentedViewController == nil
         else { return }
         // Defer to the next run-loop turn so SwiftUI's layout pass finishes first.

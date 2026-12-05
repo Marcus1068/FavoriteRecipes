@@ -95,6 +95,8 @@ struct RecipeReadingView: View {
                     .accessibilityIdentifier("reading.cook")
             }
         }
+        // Room for a whole recipe on iPad and the Mac; on iPhone it stays a full-height sheet.
+        .presentationSizing(.page)
         .sheet(isPresented: $isEditing, onDismiss: closeIfDeleted) {
             RecipeDetailView(recipe: recipe)
         }

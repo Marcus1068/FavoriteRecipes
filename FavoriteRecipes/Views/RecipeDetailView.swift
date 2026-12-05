@@ -6,6 +6,7 @@ struct RecipeDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Environment(UndoDeleteModel.self) private var undoDelete
+    @Environment(ShoppingStore.self) private var shoppingStore
     @Query private var allRecipes: [Recipe]
     @Bindable var recipe: Recipe
     /// A new recipe is a draft: it is only inserted into the model context
@@ -27,6 +28,10 @@ struct RecipeDetailView: View {
     @State private var recipeToDelete: Recipe?
     @State private var showDiscardConfirmation = false
     @State private var showCookLog = false
+
+    /// The recipe as it was when editing began, so Cancel can put it back.
+    @State private var original: RecipeSnapshot?
+    @State private var wasDeleted = false
 
     /// Tags already used by other recipes, offered as suggestions.
     private var knownTags: [String] { TagList.all(in: allRecipes) }
@@ -78,17 +83,32 @@ struct RecipeDetailView: View {
                             Label(.deleteRecipe, systemImage: "trash")
                         }
                         .accessibilityIdentifier("editor.delete")
+                        // Attached to the button, so on iPad the popover points at it.
+                        .confirmDeletion(of: $recipeToDelete) { recipe in
+                            wasDeleted = true
+                            undoDelete.delete(recipe, from: modelContext)
+                            dismiss()
+                        }
                     }
                 }
             }
             .navigationTitle(recipe.name.isEmpty ? String(localized: .newRecipe) : recipe.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(role: .cancel, action: cancel)
+                        .accessibilityIdentifier("editor.cancel")
+                        // Attached to the button, so on iPad the popover points at it.
+                        .confirmationDialog(
+                            Text(isNew ? .discardRecipeConfirmTitle : .discardChangesConfirmTitle),
+                            isPresented: $showDiscardConfirmation,
+                            titleVisibility: .visible
+                        ) {
+                            Button(.discard, role: .destructive, action: discard)
+                            Button(.keepEditing, role: .cancel) {}
+                        }
+                }
                 if isNew {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(role: .cancel, action: cancelDraft)
-                            .accessibilityIdentifier("editor.cancel")
-                    }
                     ToolbarItem(placement: .confirmationAction) {
                         Button(role: .confirm, action: addDraft) {
                             Label(.add, systemImage: "checkmark")
@@ -106,21 +126,13 @@ struct RecipeDetailView: View {
             // Swiping a draft away would silently lose what was entered.
             .interactiveDismissDisabled(isNew && recipe.hasContent)
             .tracksPresentation(isProtected: isNew && recipe.hasContent)
-            .confirmationDialog(
-                Text(.discardRecipeConfirmTitle),
-                isPresented: $showDiscardConfirmation,
-                titleVisibility: .visible
-            ) {
-                Button(.discard, role: .destructive) { dismiss() }
-                Button(.keepEditing, role: .cancel) {}
-            }
             .sheet(isPresented: $showCookLog) {
                 CookLogSheet(recipe: recipe)
             }
-            .confirmDeletion(of: $recipeToDelete) { recipe in
-                undoDelete.delete(recipe, from: modelContext)
-                dismiss()
+            .onAppear {
+                if !isNew && original == nil { original = RecipeSnapshot(recipe) }
             }
+            .onDisappear(perform: updateShoppingList)
             // Camera sheets (unavailable on Mac Catalyst)
 #if !targetEnvironment(macCatalyst)
             .sheet(isPresented: $showRecipeCamera) {
@@ -169,21 +181,47 @@ struct RecipeDetailView: View {
                 }
             }
         }
+        // Room for a whole recipe on iPad and the Mac; on iPhone it stays a full-height sheet.
+        .presentationSizing(.page)
     }
 
-    // MARK: - Draft handling
+    // MARK: - Adding
 
     private func addDraft() {
         modelContext.insert(recipe)
         dismiss()
     }
 
-    private func cancelDraft() {
-        if recipe.hasContent {
+    // MARK: - Cancelling
+
+    /// Closes the editor, asking first when that would lose something.
+    private func cancel() {
+        let hasChanges = if isNew {
+            recipe.hasContent
+        } else {
+            original.map { !$0.hasSameEditableContent(as: recipe) } ?? false
+        }
+        if hasChanges {
             showDiscardConfirmation = true
         } else {
             dismiss()
         }
+    }
+
+    /// Drops a draft, or puts an existing recipe back the way it was.
+    private func discard() {
+        if !isNew { original?.restore(into: recipe) }
+        dismiss()
+    }
+
+    /// Keeps the recipe's entry on the shopping list in step with a new name, ingredients or servings.
+    private func updateShoppingList() {
+        guard !isNew, !wasDeleted, let original else { return }
+        let ingredientsChanged = recipe.ingredientsText != original.ingredientsText
+            || recipe.servings != original.servings
+        guard ingredientsChanged || recipe.name != original.name else { return }
+        shoppingStore.update(from: recipe, previousServings: original.servings,
+                             ingredientsChanged: ingredientsChanged)
     }
 
     // MARK: - File import

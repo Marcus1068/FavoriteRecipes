@@ -12,6 +12,7 @@ struct RecipeListView: View {
     @Environment(UndoDeleteModel.self) private var undoDelete
     @Environment(ShoppingStore.self) private var shoppingStore
     @State private var recipeToEdit: Recipe?
+    @State private var copyToEdit: Recipe?
     @State private var recipeToRead: Recipe?
     @State private var recipeToCook: Recipe?
     @State private var recipeToDelete: Recipe?
@@ -46,7 +47,7 @@ struct RecipeListView: View {
                         }
                         Button(.editRecipe, systemImage: "pencil") { recipeToEdit = recipe }
                         Button(.duplicate, systemImage: "plus.square.on.square") {
-                            recipeToEdit = recipe.duplicate(in: modelContext)
+                            copyToEdit = recipe.duplicateDraft
                         }
                         Divider()
                         Button(.deleteRecipe, systemImage: "trash", role: .destructive) {
@@ -61,6 +62,9 @@ struct RecipeListView: View {
         }
         .sheet(item: $recipeToEdit) { recipe in
             RecipeDetailView(recipe: recipe)
+        }
+        .sheet(item: $copyToEdit) { copy in
+            RecipeDetailView(recipe: copy, isNew: true)
         }
         .cookingModeCover(item: $recipeToCook)
         .confirmDeletion(of: $recipeToDelete) { recipe in
