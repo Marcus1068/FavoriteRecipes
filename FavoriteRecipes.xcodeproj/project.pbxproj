@@ -26,6 +26,13 @@
 			remoteGlobalIDString = 3A37DFE702393E0FA6C8BBC2;
 			remoteInfo = FavoriteRecipesShare;
 		};
+		2CE424C13069A69600D3D8C6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2CF445332F65AA5D009DE620 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2CF4453A2F65AA5D009DE620;
+			remoteInfo = FavoriteRecipes;
+		};
 		E99F73F289509DDDC3EBFFC5 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 2CF445332F65AA5D009DE620 /* Project object */;
@@ -202,6 +209,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				2CE424C23069A69600D3D8C6 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				2CE424B63069A69600D3D8C6 /* FavoriteRecipesTests */,
@@ -454,6 +462,11 @@
 			isa = PBXTargetDependency;
 			target = 2CF4453A2F65AA5D009DE620 /* FavoriteRecipes */;
 			targetProxy = E99F73F289509DDDC3EBFFC5 /* PBXContainerItemProxy */;
+		};
+		2CE424C23069A69600D3D8C6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2CF4453A2F65AA5D009DE620 /* FavoriteRecipes */;
+			targetProxy = 2CE424C13069A69600D3D8C6 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
