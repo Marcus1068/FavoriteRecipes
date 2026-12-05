@@ -55,8 +55,12 @@ struct CarouselView: View {
             // Card width: fraction of container OR aspect cap so cards on very
             // wide/tall screens keep a sensible ratio.
             // Regular uses a wider 9:10 ratio so cards are more square/prominent.
+            // On short layouts (iPhone Duo closed) the aspect cap alone made the card too
+            // narrow for its Share, Cook and Edit buttons, which then ran off both edges;
+            // keep it at least `minCardWidth` wide unless the container itself is narrower.
+            let minCardWidth: CGFloat = 280
             let cardW = min(geo.size.width * wFraction,
-                            cardH * (isRegular ? 0.90 : 0.80),
+                            max(cardH * (isRegular ? 0.90 : 0.80), minCardWidth),
                             isRegular ? 540 : 400)
             // Larger spacing on regular so shrunken adjacent cards don't crowd
             // the dominant center card.
