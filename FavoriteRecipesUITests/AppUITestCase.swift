@@ -31,10 +31,14 @@ class AppUITestCase: XCTestCase {
         XCTAssertEqual(XCTWaiter().wait(for: [gone], timeout: timeout), .completed, message, file: file, line: line)
     }
 
-    /// The name label of a recipe card. The carousel keeps its neighbours in the screen tree
-    /// (off to the side), so use `expectCurrentCard` to check which card is in the middle.
+    /// The title of a recipe card: its name and category, combined into one element for VoiceOver.
+    /// The carousel keeps its neighbours in the screen tree (off to the side), so use
+    /// `expectCurrentCard` to check which card is in the middle.
+    ///
+    /// The combined element rather than the name text inside it: the page sits in a scroll view,
+    /// whose hit test stops at the combined element, so the inner text never counts as hittable.
     func currentCard(_ name: String) -> XCUIElement {
-        app.staticTexts[name]
+        app.buttons.containing(.staticText, identifier: name).firstMatch
     }
 
     /// Whether an element is on screen, not just somewhere in the tree.

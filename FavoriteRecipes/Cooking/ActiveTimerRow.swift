@@ -8,12 +8,15 @@ struct ActiveTimerRow: View {
 
     var body: some View {
         let isFinished = timerCenter.isFinished(timer)
-        HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(timer.title)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
+        // The title gets a line of its own, so on narrow screens (the folded iPhone Duo) it is
+        // shortened instead of breaking the duration over two lines next to the buttons.
+        VStack(alignment: .leading, spacing: 2) {
+            Text(timer.title)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .truncationMode(.head)
+            HStack {
                 if isFinished {
                     Text(.timerFinished)
                         .font(.title2.bold())
@@ -23,16 +26,18 @@ struct ActiveTimerRow: View {
                     Text(timerInterval: start...max(start, timer.endDate), countsDown: true)
                         .font(.title2.monospacedDigit().bold())
                 }
-            }
-            Spacer()
-            Button(.addMinute) { timerCenter.addMinute(to: timer) }
+                Spacer(minLength: 8)
+                Button(.addMinute) { timerCenter.addMinute(to: timer) }
+                    .buttonStyle(.bordered)
+                    .fixedSize()
+                    .accessibilityIdentifier("addMinuteButton")
+                Button(isFinished ? .dismissTimer : .stopTimer, role: .destructive) {
+                    timerCenter.remove(timer)
+                }
                 .buttonStyle(.bordered)
-                .accessibilityIdentifier("addMinuteButton")
-            Button(isFinished ? .dismissTimer : .stopTimer, role: .destructive) {
-                timerCenter.remove(timer)
+                .fixedSize()
+                .accessibilityIdentifier("stopTimerButton")
             }
-            .buttonStyle(.bordered)
-            .accessibilityIdentifier("stopTimerButton")
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("timerRow")

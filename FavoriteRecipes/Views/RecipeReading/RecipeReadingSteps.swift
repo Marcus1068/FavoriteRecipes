@@ -18,6 +18,7 @@ struct RecipeReadingSteps: View {
                 .accessibilityLabel(Text(.stepProgress(index + 1, steps.count)))
                 .accessibilityValue(Text(step))
                 .accessibilityIdentifier("reading.step")
+                .readingAnchor(.step(index))
             }
         } header: {
             Label(.instructions, systemImage: "list.number")

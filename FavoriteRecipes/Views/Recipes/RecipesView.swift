@@ -182,9 +182,7 @@ struct RecipesView: View {
             .sheet(isPresented: $showImport, onDismiss: showImportedDraft) {
                 ImportRecipeView(initialAddress: importAddress) { importedDraft = $0 }
             }
-            .sheet(item: $openedRecipe) { recipe in
-                RecipeReadingView(recipe: recipe)
-            }
+            .recipeReadingSheet(item: $openedRecipe)
             // Requests from Siri, Shortcuts and Spotlight.
             .onChange(of: navigation.pendingRecipeID) { showPendingRecipe() }
             .onChange(of: navigation.requestedAction) { performRequestedAction() }

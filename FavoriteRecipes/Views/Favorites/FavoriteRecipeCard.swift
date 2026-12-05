@@ -5,7 +5,7 @@ import SwiftData
 struct FavoriteRecipeCard: View {
     @Bindable var recipe: Recipe
     @State private var showDetail = false
-    @State private var isReading = false
+    @State private var recipeToRead: Recipe?
     @State private var copyToEdit: Recipe?
     @State private var recipeToCook: Recipe?
 
@@ -13,7 +13,7 @@ struct FavoriteRecipeCard: View {
     @ScaledMetric private var side: CGFloat = 112
 
     var body: some View {
-        Button { isReading = true } label: {
+        Button { recipeToRead = recipe } label: {
             VStack(alignment: .leading, spacing: 6) {
                 ZStack {
                     if let data = recipe.recipeImageData {
@@ -75,8 +75,6 @@ struct FavoriteRecipeCard: View {
         .sheet(isPresented: $showDetail) {
             RecipeDetailView(recipe: recipe)
         }
-        .sheet(isPresented: $isReading) {
-            RecipeReadingView(recipe: recipe)
-        }
+        .recipeReadingSheet(item: $recipeToRead)
     }
 }

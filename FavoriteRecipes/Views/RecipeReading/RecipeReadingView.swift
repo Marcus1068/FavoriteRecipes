@@ -5,71 +5,88 @@ import SwiftData
 /// or edit. Opened by tapping a recipe card; changes are made in `RecipeDetailView`.
 struct RecipeReadingView: View {
     @Bindable var recipe: Recipe
+    /// The row the reader scrolled to. Kept by the presenting view, because the system rebuilds
+    /// this view when the iPhone Duo is unfolded, and the list would start at the top again.
+    @Binding var scrollAnchor: ReadingAnchor?
 
     @Environment(\.dismiss) private var dismiss
     @State private var isEditing = false
     @State private var recipeToCook: Recipe?
+    @State private var scrollTracker = ReadingScrollTracker()
 
     var body: some View {
         let content = RecipeReadingContent(recipe: recipe)
 
         NavigationStack {
-            List {
-                RecipeReadingHeader(recipe: recipe)
+            // `List` ignores `ScrollPosition`, so the reader's proxy scrolls back to the anchor.
+            ScrollViewReader { proxy in
+                List {
+                    RecipeReadingHeader(recipe: recipe)
 
-                if content.hasFacts {
-                    RecipeReadingFacts(recipe: recipe)
-                }
+                    if content.hasFacts {
+                        RecipeReadingFacts(recipe: recipe)
+                    }
 
-                if content.isEmpty {
-                    Section {
-                        ContentUnavailableView {
-                            Label(.recipeEmptyTitle, systemImage: "text.page")
-                        } description: {
-                            Text(.recipeEmptyMessage)
-                        } actions: {
-                            Button(.editRecipe, systemImage: "pencil") { isEditing = true }
+                    if content.isEmpty {
+                        Section {
+                            ContentUnavailableView {
+                                Label(.recipeEmptyTitle, systemImage: "text.page")
+                            } description: {
+                                Text(.recipeEmptyMessage)
+                            } actions: {
+                                Button(.editRecipe, systemImage: "pencil") { isEditing = true }
+                            }
+                        }
+                    }
+
+                    if content.hasIngredients {
+                        RecipeReadingIngredients(recipe: recipe, content: content)
+                    }
+
+                    if !content.steps.isEmpty {
+                        RecipeReadingSteps(steps: content.steps)
+                    }
+
+                    if let notes = content.notes {
+                        Section {
+                            Text(notes)
+                                .readingAnchor(.notes)
+                        } header: {
+                            Label(.notes, systemImage: "note.text")
+                        }
+                    }
+
+                    if let url = recipe.sourceURL {
+                        Section {
+                            Link(destination: url) {
+                                Label(url.host() ?? url.absoluteString, systemImage: "safari")
+                            }
+                            .readingAnchor(.source)
+                        } header: {
+                            Label(.source, systemImage: "link")
+                        }
+                    }
+
+                    if let lastCooked = recipe.lastCookedAt {
+                        Section {
+                            LabeledContent(.cookedTimes) {
+                                Text(recipe.cookedCount, format: .number)
+                            }
+                            .readingAnchor(.history)
+                            LabeledContent(.lastCooked) {
+                                Text(lastCooked, format: .dateTime.day().month().year())
+                            }
+                        } header: {
+                            Label(.cookingHistory, systemImage: "frying.pan")
                         }
                     }
                 }
-
-                if content.hasIngredients {
-                    RecipeReadingIngredients(recipe: recipe, content: content)
-                }
-
-                if !content.steps.isEmpty {
-                    RecipeReadingSteps(steps: content.steps)
-                }
-
-                if let notes = content.notes {
-                    Section {
-                        Text(notes)
-                    } header: {
-                        Label(.notes, systemImage: "note.text")
-                    }
-                }
-
-                if let url = recipe.sourceURL {
-                    Section {
-                        Link(destination: url) {
-                            Label(url.host() ?? url.absoluteString, systemImage: "safari")
-                        }
-                    } header: {
-                        Label(.source, systemImage: "link")
-                    }
-                }
-
-                if let lastCooked = recipe.lastCookedAt {
-                    Section {
-                        LabeledContent(.cookedTimes) {
-                            Text(recipe.cookedCount, format: .number)
-                        }
-                        LabeledContent(.lastCooked) {
-                            Text(lastCooked, format: .dateTime.day().month().year())
-                        }
-                    } header: {
-                        Label(.cookingHistory, systemImage: "frying.pan")
-                    }
+                .environment(\.readingScrollTracker, scrollTracker)
+                .onScrollGeometryChange(for: ReadingScrollGeometry.self) { geometry in
+                    ReadingScrollGeometry(geometry)
+                } action: { _, geometry in
+                    scrollTracker.setAtTop(geometry.isAtTop)
+                    if geometry.canScroll { restoreScroll(with: proxy) }
                 }
             }
             .navigationTitle(recipe.displayName)
@@ -105,6 +122,22 @@ struct RecipeReadingView: View {
             if ShowcaseData.screen == .cooking { recipeToCook = recipe }
         }
         .tracksPresentation()
+    }
+
+    /// Once the (rebuilt) list can scroll, scrolls back to the saved row and starts saving again.
+    ///
+    /// The scroll waits until the rebuilt list has finished its current update.
+    private func restoreScroll(with proxy: ScrollViewProxy) {
+        guard !scrollTracker.hasStartedRestore else { return }
+        scrollTracker.hasStartedRestore = true
+        Task {
+            if let scrollAnchor {
+                await Task.yield()
+                proxy.scrollTo(scrollAnchor, anchor: .top)
+            }
+            scrollTracker.onTopAnchorChange = { scrollAnchor = $0 }
+            scrollTracker.isReporting = true
+        }
     }
 
     /// The editor can delete the recipe; then there is nothing left to read.

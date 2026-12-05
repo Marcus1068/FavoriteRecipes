@@ -50,6 +50,9 @@ struct CookingModeView: View {
                     }
                 }
             }
+            // Stepping through the steps side by side (unfolded Duo, iPad) means the steps are what
+            // matters, so folding to one column shows them instead of the ingredients.
+            .onChange(of: model.currentStep) { tab = .steps }
             .navigationTitle(recipe.displayName)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

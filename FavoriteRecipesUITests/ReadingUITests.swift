@@ -26,12 +26,15 @@ final class ReadingUITests: AppUITestCase {
 
     func testTappingANeighbouringCardBringsItToTheMiddle() throws {
         expectCurrentCard("Carbonara", "The first card should be in the middle")
+        // Off-screen neighbours can be left out of the screen tree entirely.
+        let neighbour = app.staticTexts["Apple Pie"]
+        try XCTSkipUnless(neighbour.exists, "No neighbouring card peeks out on this screen")
         // The neighbour's name sits 16 pt inside its card; the search field spans the content width.
-        let neighbourCardMinX = app.staticTexts["Apple Pie"].frame.minX - 16
+        let neighbourCardMinX = neighbour.frame.minX - 16
         let contentMaxX = app.searchFields.firstMatch.frame.maxX
         try XCTSkipIf(neighbourCardMinX > contentMaxX - 8, "No neighbouring card peeks out on this screen")
 
-        let y = app.staticTexts["Apple Pie"].frame.midY - 100
+        let y = neighbour.frame.midY - 100
         app.coordinate(withNormalizedOffset: .zero)
             .withOffset(CGVector(dx: (neighbourCardMinX + contentMaxX) / 2, dy: y))
             .tap()

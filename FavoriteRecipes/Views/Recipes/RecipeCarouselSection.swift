@@ -9,14 +9,11 @@ struct RecipeCarouselSection: View {
     let onPick: (Recipe) -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// Compact on an iPhone in landscape, where the page scrolls and the carousel needs a height of its own.
-    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     var body: some View {
         CarouselView(recipes: recipes, currentIndex: $currentIndex)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .frame(minHeight: 220)
-            .frame(height: verticalSizeClass == .compact ? 340 : nil)
             // Arrow-key navigation via UIKit pressesBegan.
             // See KeyboardNavigationHandler.swift for the rationale
             // behind this approach vs onKeyPress / keyboardShortcut.

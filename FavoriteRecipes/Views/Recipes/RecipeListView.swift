@@ -57,9 +57,7 @@ struct RecipeListView: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .sheet(item: $recipeToRead) { recipe in
-            RecipeReadingView(recipe: recipe)
-        }
+        .recipeReadingSheet(item: $recipeToRead)
         .sheet(item: $recipeToEdit) { recipe in
             RecipeDetailView(recipe: recipe)
         }

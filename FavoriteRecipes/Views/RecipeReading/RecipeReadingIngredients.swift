@@ -22,6 +22,7 @@ struct RecipeReadingIngredients: View {
                         .accessibilityHidden(true)
                 }
                 .accessibilityIdentifier("reading.ingredient")
+                .readingAnchor(.ingredient(index))
             }
             if let data = content.ingredientsImageData {
                 DownsampledImage(data: data, id: "ingredients-\(recipe.id.uuidString)", maxPointSize: 1_000)
