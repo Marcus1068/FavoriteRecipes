@@ -256,9 +256,8 @@ FavoriteRecipes 1.0 es una gran actualización:
 ```
 
 ### URLs
-The support and privacy pages exist in English and German; use the English ones here.
-- URL de soporte: `https://github.com/Marcus1068/FavoriteRecipes/blob/main/SUPPORT.md`
-- URL de la política de privacidad: `https://github.com/Marcus1068/FavoriteRecipes/blob/main/PRIVACY.md`
+- URL de soporte: `https://github.com/Marcus1068/FavoriteRecipes/blob/main/SUPPORT.es.md`
+- URL de la política de privacidad: `https://github.com/Marcus1068/FavoriteRecipes/blob/main/PRIVACY.es.md`
 
 ---
 
@@ -342,9 +341,8 @@ FavoriteRecipes 1.0 è un grande aggiornamento:
 ```
 
 ### URLs
-The support and privacy pages exist in English and German; use the English ones here.
-- URL di supporto: `https://github.com/Marcus1068/FavoriteRecipes/blob/main/SUPPORT.md`
-- URL della privacy policy: `https://github.com/Marcus1068/FavoriteRecipes/blob/main/PRIVACY.md`
+- URL di supporto: `https://github.com/Marcus1068/FavoriteRecipes/blob/main/SUPPORT.it.md`
+- URL della privacy policy: `https://github.com/Marcus1068/FavoriteRecipes/blob/main/PRIVACY.it.md`
 
 ---
 
@@ -428,9 +426,8 @@ FavoriteRecipes 1.0 est une mise à jour majeure :
 ```
 
 ### URLs
-The support and privacy pages exist in English and German; use the English ones here.
-- URL d'assistance : `https://github.com/Marcus1068/FavoriteRecipes/blob/main/SUPPORT.md`
-- URL de la politique de confidentialité : `https://github.com/Marcus1068/FavoriteRecipes/blob/main/PRIVACY.md`
+- URL d'assistance : `https://github.com/Marcus1068/FavoriteRecipes/blob/main/SUPPORT.fr.md`
+- URL de la politique de confidentialité : `https://github.com/Marcus1068/FavoriteRecipes/blob/main/PRIVACY.fr.md`
 
 ---
 

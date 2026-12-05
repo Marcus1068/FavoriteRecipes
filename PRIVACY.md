@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**English** · [Deutsch](PRIVACY.de.md)
+**English** · [Deutsch](PRIVACY.de.md) · [Español](PRIVACY.es.md) · [Italiano](PRIVACY.it.md) · [Français](PRIVACY.fr.md)
 
 *Last updated: 5 December 2026*
 

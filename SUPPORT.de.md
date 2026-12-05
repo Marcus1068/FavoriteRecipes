@@ -1,6 +1,6 @@
 # Support
 
-[English](SUPPORT.md) · **Deutsch**
+[English](SUPPORT.md) · **Deutsch** · [Español](SUPPORT.es.md) · [Italiano](SUPPORT.it.md) · [Français](SUPPORT.fr.md)
 
 Danke, dass du FavoriteRecipes nutzt! Diese Seite beantwortet häufige Fragen und erklärt, wie du Hilfe bekommst.
 

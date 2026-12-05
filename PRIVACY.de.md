@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-[English](PRIVACY.md) · **Deutsch**
+[English](PRIVACY.md) · **Deutsch** · [Español](PRIVACY.es.md) · [Italiano](PRIVACY.it.md) · [Français](PRIVACY.fr.md)
 
 *Stand: 5. Dezember 2026*
 
