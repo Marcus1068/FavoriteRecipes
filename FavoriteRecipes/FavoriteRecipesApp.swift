@@ -11,9 +11,7 @@ struct FavoriteRecipesApp: App {
     @State private var navigation: AppNavigation
     @State private var undoDelete = UndoDeleteModel()
     @State private var shoppingStore: ShoppingStore
-    @State private var timerCenter = UITestSupport.isActive
-        ? TimerCenter(notifier: SilentTimerNotifier(), activities: NoTimerActivities())
-        : TimerCenter()
+    @State private var timerCenter: TimerCenter
 
     init() {
         let schema = Schema([Recipe.self])
@@ -34,11 +32,19 @@ struct FavoriteRecipesApp: App {
 
         let shoppingStore = UITestSupport.isActive ? UITestSupport.makeShoppingStore() : ShoppingStore()
         _shoppingStore = State(initialValue: shoppingStore)
+        let timerCenter = UITestSupport.isActive
+            ? TimerCenter(notifier: SilentTimerNotifier(), activities: NoTimerActivities())
+            : TimerCenter()
+        _timerCenter = State(initialValue: timerCenter)
 
         // App Intents (Siri, Shortcuts, Spotlight) use the same store and navigation as the UI.
         let container = sharedModelContainer
         let navigation = AppNavigation()
         _navigation = State(initialValue: navigation)
+        if UITestSupport.isActive && ShowcaseData.isActive {
+            ShowcaseData.prepare(container: container, shopping: shoppingStore,
+                                 timers: timerCenter, navigation: navigation)
+        }
         AppDependencyManager.shared.add(dependency: container)
         AppDependencyManager.shared.add(dependency: navigation)
     }

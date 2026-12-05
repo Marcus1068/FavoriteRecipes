@@ -29,8 +29,10 @@ final class MacSceneDelegate: NSObject, UIWindowSceneDelegate {
         // Defer one run-loop so the UIWindowScene is fully initialised, but
         // still fires before SwiftUI's first layout pass.
         Task { @MainActor in
-            let frame = MacWindowManager.savedFrame(for: windowScene)
-                     ?? MacWindowManager.defaultFrame(for: windowScene)
+            // App Store screenshots use a fixed 16:10 window and leave the saved frame alone.
+            let frame = ShowcaseData.isActive
+                ? CGRect(x: 80, y: 60, width: 1280, height: 800)
+                : MacWindowManager.savedFrame(for: windowScene) ?? MacWindowManager.defaultFrame(for: windowScene)
             windowScene.requestGeometryUpdate(
                 UIWindowScene.GeometryPreferences.Mac(systemFrame: frame),
                 errorHandler: nil
@@ -39,6 +41,7 @@ final class MacSceneDelegate: NSObject, UIWindowSceneDelegate {
 
         // Register NSWindow autosave *after* the window is ready so AppKit
         // also tracks future moves/resizes automatically.
+        guard !ShowcaseData.isActive else { return }
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(1))
             MacWindowManager.registerNSWindowAutosave(for: windowScene)
@@ -48,18 +51,18 @@ final class MacSceneDelegate: NSObject, UIWindowSceneDelegate {
     // MARK: - Save on every deactivation / disconnect
 
     func sceneWillResignActive(_ scene: UIScene) {
-        guard let windowScene = scene as? UIWindowScene else { return }
+        guard let windowScene = scene as? UIWindowScene, !ShowcaseData.isActive else { return }
         MacWindowManager.saveFrame(for: windowScene)
     }
 
     func sceneDidEnterBackground(_ scene: UIScene) {
-        guard let windowScene = scene as? UIWindowScene else { return }
+        guard let windowScene = scene as? UIWindowScene, !ShowcaseData.isActive else { return }
         MacWindowManager.saveFrame(for: windowScene)
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
         // At disconnect the window may already be gone; save best-effort.
-        if let windowScene = scene as? UIWindowScene {
+        if let windowScene = scene as? UIWindowScene, !ShowcaseData.isActive {
             MacWindowManager.saveFrame(for: windowScene)
         }
     }

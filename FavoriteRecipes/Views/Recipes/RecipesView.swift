@@ -194,6 +194,9 @@ struct RecipesView: View {
             .task {
                 showPendingRecipe()
                 performRequestedAction()
+                if ShowcaseData.opensRecipe, let featured = regularRecipes.first {
+                    openedRecipe = featured
+                }
             }
             // Keep Spotlight in sync; waits briefly so typing doesn't reindex on every keystroke.
             .task(id: SpotlightIndexer.signature(of: allRecipes)) {

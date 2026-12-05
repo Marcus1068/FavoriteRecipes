@@ -7,6 +7,7 @@ import SwiftData
 /// - `-ui-testing`: in-memory store without iCloud, onboarding skipped, no notification prompt.
 /// - `-ui-empty`: start without recipes instead of the sample recipes.
 /// - `-ui-onboarding`: show the introduction.
+/// - `-ui-showcase`: the recipes for App Store screenshots (see `ShowcaseData`).
 enum UITestSupport {
     static var isActive: Bool { CommandLine.arguments.contains("-ui-testing") }
     private static var startsEmpty: Bool { CommandLine.arguments.contains("-ui-empty") }
@@ -31,7 +32,9 @@ enum UITestSupport {
     static func makeContainer(schema: Schema) -> ModelContainer? {
         let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         guard let container = try? ModelContainer(for: schema, configurations: [configuration]) else { return nil }
-        if !startsEmpty {
+        if ShowcaseData.isActive {
+            ShowcaseData.seed(container.mainContext)
+        } else if !startsEmpty {
             seed(container.mainContext)
         }
         return container

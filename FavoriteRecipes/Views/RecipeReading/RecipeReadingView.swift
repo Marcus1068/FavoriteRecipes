@@ -99,6 +99,9 @@ struct RecipeReadingView: View {
             RecipeDetailView(recipe: recipe)
         }
         .cookingModeCover(item: $recipeToCook)
+        .task {
+            if ShowcaseData.screen == .cooking { recipeToCook = recipe }
+        }
         .tracksPresentation()
     }
 
