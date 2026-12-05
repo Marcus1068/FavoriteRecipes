@@ -24,6 +24,9 @@
 
 * { box-sizing: border-box; }
 
+/* Keep the aspect ratio: the width/height attributes only reserve space while loading. */
+img { max-width: 100%; height: auto; }
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -46,12 +49,13 @@ a:hover, a:focus-visible { text-decoration: underline; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 16px;
   padding-block: 18px;
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text); }
 .brand img { width: 32px; height: 32px; border-radius: 8px; }
-.lang { display: flex; gap: 14px; font-size: 0.95rem; }
+.lang { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.95rem; }
 .lang [aria-current="page"] { color: var(--text); font-weight: 600; }
 
 /* Hero */
