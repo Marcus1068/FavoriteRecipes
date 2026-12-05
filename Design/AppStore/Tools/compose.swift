@@ -19,6 +19,9 @@ struct Platform {
 let platforms = [
     Platform(device: "iphone", folder: "iPhone", size: CGSize(width: 1206, height: 2622),
              cornerRatio: 0.125, bezelRatio: 0.028, screens: ["recipes", "reading", "cooking", "shopping", "contextMenu"]),
+    // Same captures (iPhone 18 Pro Max), in the size for iPhone with Dynamic Island (large display, 6.9").
+    Platform(device: "iphone", folder: "iPhoneLarge", size: CGSize(width: 1320, height: 2868),
+             cornerRatio: 0.125, bezelRatio: 0.028, screens: ["recipes", "reading", "cooking", "shopping", "contextMenu"]),
     Platform(device: "ipad", folder: "iPad", size: CGSize(width: 2064, height: 2752),
              cornerRatio: 0.03, bezelRatio: 0.02, screens: ["recipes", "reading", "cooking", "shopping"]),
     Platform(device: "duo", folder: "iPhoneDuo", size: CGSize(width: 1398, height: 2034),

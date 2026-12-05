@@ -5,7 +5,8 @@ Dark-mode screenshots in German (`de`) and English (`en`), with headline and sub
 | Folder | Device | Size (px) | Screens |
 |---|---|---|---|
 | `Mac/` | Mac (Mac Catalyst) | 2880 × 1800 | 4 |
-| `iPhone/` | iPhone with Dynamic Island (medium display) | 1206 × 2622 | 5 |
+| `iPhone/` | iPhone with Dynamic Island (medium display, 6.3") | 1206 × 2622 | 5 |
+| `iPhoneLarge/` | iPhone with Dynamic Island (large display, 6.9") | 1320 × 2868 | 5 |
 | `iPad/` | iPad 13" (iPad Pro 13-inch) | 2064 × 2752 | 4 |
 | `iPhoneDuo/` | iPhone Duo, outer display (closed) | 1398 × 2034 | 5 |
 | `iPhoneDuoInner/` | iPhone Duo, inner display (open, landscape) | 2853 × 2007 | 5 |
