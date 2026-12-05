@@ -9,7 +9,8 @@ extension ModelContainer {
 
     /// Tries CloudKit-backed storage, then local persistent storage.
     /// Returns nil only if both fail (caller should fall back to in-memory).
-    static func make(schema: Schema) -> ModelContainer? {
+    /// `isCloudBacked` tells whether recipes sync, for the iCloud status.
+    static func make(schema: Schema) -> (container: ModelContainer, isCloudBacked: Bool)? {
         // 1 — CloudKit (synced across devices)
         do {
             let container = try ModelContainer(
@@ -21,7 +22,7 @@ extension ModelContainer {
                 )]
             )
             logger.info("Using CloudKit store (\(cloudKitContainerID, privacy: .public))")
-            return container
+            return (container, true)
         } catch {
             // Without this, a signing or entitlement problem silently disables sync.
             logger.error("CloudKit store unavailable, falling back to local storage: \(error, privacy: .public)")
@@ -37,7 +38,7 @@ extension ModelContainer {
                 )]
             )
             logger.warning("Using local store; recipes will not sync")
-            return container
+            return (container, false)
         } catch {
             logger.fault("Local store unavailable: \(error, privacy: .public)")
             return nil

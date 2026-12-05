@@ -29,6 +29,13 @@ enum UITestSupport {
         return ShoppingStore(defaults: defaults)
     }
 
+    /// No iCloud in UI tests: the symbol shows "off", or "up to date" for App Store screenshots.
+    static func makeCloudSyncMonitor() -> CloudSyncMonitor {
+        ShowcaseData.isActive
+            ? CloudSyncMonitor(isCloudBacked: true, containerID: nil, account: .available)
+            : CloudSyncMonitor(isCloudBacked: false, containerID: nil)
+    }
+
     static func makeContainer(schema: Schema) -> ModelContainer? {
         let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         guard let container = try? ModelContainer(for: schema, configurations: [configuration]) else { return nil }

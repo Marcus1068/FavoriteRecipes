@@ -142,6 +142,9 @@ struct RecipesView: View {
                 ToolbarItem(placement: .topBarLeading) {
                     SortFilterMenu(filter: $filter, availableTags: TagList.all(in: allRecipes))
                 }
+                ToolbarItem(placement: .topBarLeading) {
+                    CloudSyncButton()
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Menu {
                         Button(.newRecipeMenu, systemImage: "square.and.pencil", action: addNewRecipe)

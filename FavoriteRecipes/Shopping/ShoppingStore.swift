@@ -19,6 +19,11 @@ final class ShoppingStore {
     private let cloud: ShoppingCloudStoring?
     /// When the list last changed on any device; decides which copy wins.
     private var modified: Date = .distantPast
+    /// When a newer list from another device was last taken over, for the iCloud status.
+    private(set) var lastReceivedFromCloud: Date?
+
+    /// Whether the list is mirrored to iCloud.
+    var syncsWithCloud: Bool { cloud != nil }
 
     /// - Parameter cloud: Where to mirror the list; `nil` keeps it on this device only.
     init(defaults: UserDefaults = .standard, key: String = "shoppingList", cloud: ShoppingCloudStoring? = nil) {
@@ -153,6 +158,7 @@ final class ShoppingStore {
             if cloudModified > modified {
                 apply(cloudState)
                 defaults.set(cloudData, forKey: key)
+                lastReceivedFromCloud = .now
             } else if modified > cloudModified {
                 // Changed here while the other copy could not be reached.
                 cloud.set(defaults.data(forKey: key), forKey: key)

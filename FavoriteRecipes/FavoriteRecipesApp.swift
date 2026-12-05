@@ -12,15 +12,16 @@ struct FavoriteRecipesApp: App {
     @State private var undoDelete = UndoDeleteModel()
     @State private var shoppingStore: ShoppingStore
     @State private var timerCenter: TimerCenter
+    @State private var cloudSync: CloudSyncMonitor
 
     init() {
         let schema = Schema([Recipe.self])
         if UITestSupport.isActive { UITestSupport.prepareDefaults() }
-        let preparedContainer = UITestSupport.isActive
-            ? UITestSupport.makeContainer(schema: schema)
+        let prepared = UITestSupport.isActive
+            ? UITestSupport.makeContainer(schema: schema).map { (container: $0, isCloudBacked: false) }
             : ModelContainer.make(schema: schema)
-        if let preparedContainer {
-            sharedModelContainer = preparedContainer
+        if let prepared {
+            sharedModelContainer = prepared.container
         } else {
             // An in-memory store is the last resort; there is nothing left to fall back to.
             // swiftlint:disable:next force_try
@@ -36,6 +37,12 @@ struct FavoriteRecipesApp: App {
             ? TimerCenter(notifier: SilentTimerNotifier(), activities: NoTimerActivities())
             : TimerCenter()
         _timerCenter = State(initialValue: timerCenter)
+        let cloudSync = UITestSupport.isActive
+            ? UITestSupport.makeCloudSyncMonitor()
+            : CloudSyncMonitor(isCloudBacked: prepared?.isCloudBacked ?? false,
+                               containerID: ModelContainer.cloudKitContainerID)
+        cloudSync.start()
+        _cloudSync = State(initialValue: cloudSync)
 
         // App Intents (Siri, Shortcuts, Spotlight) use the same store and navigation as the UI.
         let container = sharedModelContainer
@@ -56,6 +63,7 @@ struct FavoriteRecipesApp: App {
                 .environment(undoDelete)
                 .environment(shoppingStore)
                 .environment(timerCenter)
+                .environment(cloudSync)
         }
         .modelContainer(sharedModelContainer)
         .commands {
