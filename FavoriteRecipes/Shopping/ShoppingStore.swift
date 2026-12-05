@@ -2,7 +2,9 @@ import Foundation
 import Observation
 
 /// The shopping list: recipes the user added, which items are ticked, and the merged list built from them.
-/// It is saved on the device; the list is not synced.
+///
+/// It is saved on the device and, when a cloud store is given, mirrored to iCloud key-value storage so
+/// the user's other devices see the same list. The newer of the two copies wins.
 @MainActor
 @Observable
 final class ShoppingStore {
@@ -14,11 +16,35 @@ final class ShoppingStore {
 
     private let defaults: UserDefaults
     private let key: String
+    private let cloud: ShoppingCloudStoring?
+    /// When the list last changed on any device; decides which copy wins.
+    private var modified: Date = .distantPast
 
-    init(defaults: UserDefaults = .standard, key: String = "shoppingList") {
+    /// - Parameter cloud: Where to mirror the list; `nil` keeps it on this device only.
+    init(defaults: UserDefaults = .standard, key: String = "shoppingList", cloud: ShoppingCloudStoring? = nil) {
         self.defaults = defaults
         self.key = key
+        self.cloud = cloud
         load()
+        if let cloud {
+            cloud.synchronize()
+            cloudDidChange()
+            if let store = cloud as? NSUbiquitousKeyValueStore {
+                // The store lives as long as the app, so the observer is never removed.
+                NotificationCenter.default.addObserver(
+                    forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification,
+                    object: store,
+                    queue: .main
+                ) { [weak self] _ in
+                    MainActor.assumeIsolated { self?.cloudDidChange() }
+                }
+            }
+        }
+    }
+
+    /// The list as kept in iCloud, on this device's normal store.
+    static func synced() -> ShoppingStore {
+        ShoppingStore(cloud: NSUbiquitousKeyValueStore.default)
     }
 
     // MARK: - Reading
@@ -100,17 +126,51 @@ final class ShoppingStore {
     private struct SavedState: Codable {
         var recipes: [ShoppingRecipe]
         var checkedIDs: Set<String>
+        /// Missing in lists saved before syncing existed; those count as oldest.
+        var modified: Date?
     }
 
     private func save() {
-        let state = SavedState(recipes: recipes, checkedIDs: checkedIDs)
-        defaults.set(try? JSONEncoder().encode(state), forKey: key)
+        modified = .now
+        let state = SavedState(recipes: recipes, checkedIDs: checkedIDs, modified: modified)
+        let data = try? JSONEncoder().encode(state)
+        defaults.set(data, forKey: key)
+        cloud?.set(data, forKey: key)
     }
 
     private func load() {
-        guard let data = defaults.data(forKey: key),
-              let state = try? JSONDecoder().decode(SavedState.self, from: data) else { return }
+        guard let state = Self.decode(defaults.data(forKey: key)) else { return }
+        apply(state)
+    }
+
+    /// Brings this device and iCloud to the newer of the two lists.
+    /// Called at launch and whenever another device changed the list.
+    func cloudDidChange() {
+        guard let cloud else { return }
+        let cloudData = cloud.data(forKey: key)
+        if let cloudState = Self.decode(cloudData) {
+            let cloudModified = cloudState.modified ?? .distantPast
+            if cloudModified > modified {
+                apply(cloudState)
+                defaults.set(cloudData, forKey: key)
+            } else if modified > cloudModified {
+                // Changed here while the other copy could not be reached.
+                cloud.set(defaults.data(forKey: key), forKey: key)
+            }
+        } else if !recipes.isEmpty {
+            // The first device with a list fills iCloud. Saving stamps a list from before syncing
+            // with a date, so other devices take it over.
+            save()
+        }
+    }
+
+    private func apply(_ state: SavedState) {
         recipes = state.recipes
         checkedIDs = state.checkedIDs
+        modified = state.modified ?? .distantPast
+    }
+
+    private static func decode(_ data: Data?) -> SavedState? {
+        data.flatMap { try? JSONDecoder().decode(SavedState.self, from: $0) }
     }
 }

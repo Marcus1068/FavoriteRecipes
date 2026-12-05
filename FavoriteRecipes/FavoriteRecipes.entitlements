@@ -8,6 +8,8 @@
 	<array>
 		<string>iCloud.de.marcus-deuss.FavoriteRecipes</string>
 	</array>
+	<key>com.apple.developer.ubiquity-kvstore-identifier</key>
+	<string>$(TeamIdentifierPrefix)de.marcus-deuss.FavoriteRecipes</string>
 	<key>com.apple.developer.icloud-services</key>
 	<array>
 		<string>CloudKit</string>

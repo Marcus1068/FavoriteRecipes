@@ -17,9 +17,9 @@ Ninguno. La app no envía nada al desarrollador ni a ningún servidor del desarr
 ## Dónde se guardan tus recetas
 
 - **En tu dispositivo**, en el almacenamiento propio de la app.
-- **En tu base de datos privada de iCloud** (CloudKit), si has iniciado sesión en iCloud. Así tus recetas se mantienen sincronizadas entre tus dispositivos. Solo tú tienes acceso a esta base de datos; el desarrollador no puede ver su contenido. A iCloud se le aplica la [política de privacidad de Apple](https://www.apple.com/es/legal/privacy/).
+- **En tu base de datos privada de iCloud** (CloudKit), si has iniciado sesión en iCloud. Así tus recetas se mantienen sincronizadas entre tus dispositivos. La lista de la compra se guarda con el mismo fin en el almacenamiento clave-valor de iCloud de la app. Solo tú tienes acceso a esta base de datos; el desarrollador no puede ver su contenido. A iCloud se le aplica la [política de privacidad de Apple](https://www.apple.com/es/legal/privacy/).
 
-Si iCloud no está disponible, las recetas se guardan solo en el dispositivo.
+Si iCloud no está disponible, las recetas y la lista de la compra se guardan solo en el dispositivo.
 
 ## Funciones que usan internet
 

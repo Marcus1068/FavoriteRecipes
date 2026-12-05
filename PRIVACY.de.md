@@ -17,9 +17,9 @@ Keine. Die App sendet nichts an den Entwickler oder an einen Server des Entwickl
 ## Wo deine Rezepte gespeichert werden
 
 - **Auf deinem Gerät**, im eigenen Speicher der App.
-- **In deiner privaten iCloud-Datenbank** (CloudKit), wenn du bei iCloud angemeldet bist. So bleiben deine Rezepte auf allen Geräten synchron. Nur du hast Zugriff auf diese Datenbank; der Entwickler kann ihren Inhalt nicht sehen. Für iCloud gilt die [Datenschutzrichtlinie von Apple](https://www.apple.com/de/legal/privacy/).
+- **In deiner privaten iCloud-Datenbank** (CloudKit), wenn du bei iCloud angemeldet bist. So bleiben deine Rezepte auf allen Geräten synchron. Die Einkaufsliste liegt aus demselben Grund im iCloud-Schlüsselwertspeicher der App. Nur du hast Zugriff auf diese Datenbank; der Entwickler kann ihren Inhalt nicht sehen. Für iCloud gilt die [Datenschutzrichtlinie von Apple](https://www.apple.com/de/legal/privacy/).
 
-Ist iCloud nicht verfügbar, werden Rezepte nur auf dem Gerät gespeichert.
+Ist iCloud nicht verfügbar, werden Rezepte und Einkaufsliste nur auf dem Gerät gespeichert.
 
 ## Funktionen, die das Internet nutzen
 

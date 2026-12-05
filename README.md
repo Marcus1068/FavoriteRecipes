@@ -144,7 +144,8 @@ Add recipes to the shopping list from the card menu or the reading view. The lis
 - collects the ingredients of all selected recipes;
 - adds up matching amounts (for example 200 g + 300 g flour = 500 g);
 - adapts to the servings you set for each recipe;
-- lets you tick off items while shopping.
+- lets you tick off items while shopping;
+- stays in sync across your devices through iCloud, including ticked items.
 
 Share the list as text, or send it to a list in **Reminders**. If Reminders access was denied, the app offers to open Settings.
 
@@ -192,7 +193,7 @@ Each phrase has a second variant (for example "What should I cook with FavoriteR
 
 ## Privacy
 
-- Recipes are stored in your private iCloud database (CloudKit). Without iCloud, they stay on the device.
+- Recipes are stored in your private iCloud database (CloudKit), the shopping list in the app's iCloud key-value storage. Without iCloud, both stay on the device.
 - Text recognition and Apple Intelligence run entirely on the device.
 - The app has no analytics, no tracking and no third-party code.
 - Camera, Reminders and notification access is requested only when you use the feature that needs it. Photos are chosen with the system picker, which needs no access to your library.

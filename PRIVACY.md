@@ -17,9 +17,9 @@ None. The app does not send anything to the developer or to any server operated 
 ## Where your recipes are stored
 
 - **On your device**, in the app's own storage.
-- **In your private iCloud database** (CloudKit), if you are signed in to iCloud. This keeps your recipes in sync across your devices. Only you can access this database; the developer cannot see its contents. Apple's [privacy policy](https://www.apple.com/legal/privacy/) applies to iCloud.
+- **In your private iCloud database** (CloudKit), if you are signed in to iCloud. This keeps your recipes in sync across your devices. The shopping list is kept in the app's iCloud key-value storage for the same purpose. Only you can access this database; the developer cannot see its contents. Apple's [privacy policy](https://www.apple.com/legal/privacy/) applies to iCloud.
 
-If iCloud is not available, recipes are stored only on the device.
+If iCloud is not available, recipes and the shopping list are stored only on the device.
 
 ## Features that use the internet
 

@@ -30,7 +30,7 @@ struct FavoriteRecipesApp: App {
             )
         }
 
-        let shoppingStore = UITestSupport.isActive ? UITestSupport.makeShoppingStore() : ShoppingStore()
+        let shoppingStore = UITestSupport.isActive ? UITestSupport.makeShoppingStore() : ShoppingStore.synced()
         _shoppingStore = State(initialValue: shoppingStore)
         let timerCenter = UITestSupport.isActive
             ? TimerCenter(notifier: SilentTimerNotifier(), activities: NoTimerActivities())

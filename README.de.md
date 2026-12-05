@@ -144,7 +144,8 @@ Setze Rezepte über das Kartenmenü oder die Leseansicht auf die Einkaufsliste. 
 - sammelt die Zutaten aller ausgewählten Rezepte;
 - addiert gleiche Zutaten (zum Beispiel 200 g + 300 g Mehl = 500 g);
 - passt sich an die Portionen an, die du je Rezept einstellst;
-- lässt dich Einträge beim Einkaufen abhaken.
+- lässt dich Einträge beim Einkaufen abhaken;
+- bleibt über iCloud auf allen Geräten gleich, auch die abgehakten Einträge.
 
 Teile die Liste als Text oder übertrage sie in eine Liste der **Erinnerungen**. Wurde der Zugriff auf Erinnerungen verweigert, bietet die App an, die Einstellungen zu öffnen.
 
@@ -192,7 +193,7 @@ Zu jedem Satz gibt es eine zweite Variante (zum Beispiel „Was soll ich mit Fav
 
 ## Datenschutz
 
-- Rezepte liegen in deiner privaten iCloud-Datenbank (CloudKit). Ohne iCloud bleiben sie auf dem Gerät.
+- Rezepte liegen in deiner privaten iCloud-Datenbank (CloudKit), die Einkaufsliste im iCloud-Schlüsselwertspeicher der App. Ohne iCloud bleibt beides auf dem Gerät.
 - Texterkennung und Apple Intelligence laufen vollständig auf dem Gerät.
 - Die App enthält keine Analyse, kein Tracking und keinen Code von Drittanbietern.
 - Zugriff auf Kamera, Erinnerungen und Mitteilungen wird erst angefragt, wenn du die jeweilige Funktion nutzt. Fotos wählst du über die Fotoauswahl des Systems, die keinen Zugriff auf deine Mediathek braucht.

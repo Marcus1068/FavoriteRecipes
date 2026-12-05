@@ -17,9 +17,9 @@ Nessuno. L'app non invia nulla allo sviluppatore né a server gestiti dallo svil
 ## Dove vengono salvate le tue ricette
 
 - **Sul tuo dispositivo**, nello spazio di archiviazione dell'app.
-- **Nel tuo database iCloud privato** (CloudKit), se hai effettuato l'accesso a iCloud. Così le tue ricette restano sincronizzate su tutti i tuoi dispositivi. Solo tu puoi accedere a questo database; lo sviluppatore non può vederne il contenuto. Per iCloud vale l'[informativa sulla privacy di Apple](https://www.apple.com/it/legal/privacy/).
+- **Nel tuo database iCloud privato** (CloudKit), se hai effettuato l'accesso a iCloud. Così le tue ricette restano sincronizzate su tutti i tuoi dispositivi. Per lo stesso motivo la lista della spesa viene salvata nell'archivio chiave-valore iCloud dell'app. Solo tu puoi accedere a questo database; lo sviluppatore non può vederne il contenuto. Per iCloud vale l'[informativa sulla privacy di Apple](https://www.apple.com/it/legal/privacy/).
 
-Se iCloud non è disponibile, le ricette vengono salvate solo sul dispositivo.
+Se iCloud non è disponibile, le ricette e la lista della spesa vengono salvate solo sul dispositivo.
 
 ## Funzioni che usano internet
 

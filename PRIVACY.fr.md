@@ -17,9 +17,9 @@ Aucune. L'app n'envoie rien au développeur ni à un serveur exploité par le d�
 ## Où vos recettes sont stockées
 
 - **Sur votre appareil**, dans l'espace de stockage propre à l'app.
-- **Dans votre base de données iCloud privée** (CloudKit), si vous êtes connecté à iCloud. Vos recettes restent ainsi synchronisées entre vos appareils. Vous seul y avez accès ; le développeur ne peut pas en voir le contenu. La [politique de confidentialité d'Apple](https://www.apple.com/fr/legal/privacy/) s'applique à iCloud.
+- **Dans votre base de données iCloud privée** (CloudKit), si vous êtes connecté à iCloud. Vos recettes restent ainsi synchronisées entre vos appareils. La liste de courses est conservée dans le même but dans le stockage clé-valeur iCloud de l'app. Vous seul y avez accès ; le développeur ne peut pas en voir le contenu. La [politique de confidentialité d'Apple](https://www.apple.com/fr/legal/privacy/) s'applique à iCloud.
 
-Si iCloud n'est pas disponible, les recettes sont stockées uniquement sur l'appareil.
+Si iCloud n'est pas disponible, les recettes et la liste de courses sont stockées uniquement sur l'appareil.
 
 ## Fonctions qui utilisent Internet
 
