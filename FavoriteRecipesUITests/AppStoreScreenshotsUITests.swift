@@ -13,6 +13,14 @@ final class AppStoreScreenshotsUITests: XCTestCase {
     private var device: String { environment["SHOT_DEVICE"] ?? "device" }
     private var app: XCUIApplication!
 
+    /// The front card's name in each language (see `ShowcaseData`).
+    private static let featuredRecipe = [
+        "en": "Pizza with Burrata", "de": "Pizza mit Burrata", "es": "Pizza con burrata",
+        "it": "Pizza con burrata", "fr": "Pizza à la burrata"
+    ]
+    /// The region that goes with each language, for number and date formats.
+    private static let locales = ["en": "en_US", "de": "de_DE", "es": "es_ES", "it": "it_IT", "fr": "fr_FR"]
+
     override func setUpWithError() throws {
         guard environment["SHOT_DIR"] != nil else {
             throw XCTSkip("Only runs when SHOT_DIR is set.")
@@ -41,7 +49,7 @@ final class AppStoreScreenshotsUITests: XCTestCase {
         shot(4, "shopping")
 
         launch()
-        let card = app.staticTexts[lang == "de" ? "Pizza mit Burrata" : "Pizza with Burrata"].firstMatch
+        let card = app.staticTexts[Self.featuredRecipe[lang] ?? "Pizza with Burrata"].firstMatch
         if card.waitForExistence(timeout: 10) {
             card.press(forDuration: 1.2)
             shot(5, "contextMenu")
@@ -51,7 +59,7 @@ final class AppStoreScreenshotsUITests: XCTestCase {
     private func launch(screen: String? = nil) {
         app?.terminate()
         app = XCUIApplication()
-        let locale = lang == "de" ? "de_DE" : "en_US"
+        let locale = Self.locales[lang] ?? "en_US"
         app.launchArguments = ["-ui-testing", "-ui-showcase", "-AppleLanguages", "(\(lang))", "-AppleLocale", locale]
             + (screen.map { ["-ui-showcase-screen", $0] } ?? [])
         app.launch()

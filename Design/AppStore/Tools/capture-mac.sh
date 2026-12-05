@@ -1,13 +1,16 @@
 #!/bin/zsh
-# Takes the raw Mac screenshots in German and English (dark mode, 1280 × 800 pt window).
+# Takes the raw Mac screenshots in every language (dark mode, 1280 × 800 pt window).
+# LANGS="es it fr" limits the languages.
 # Run from the project folder after building the FavoriteRecipes scheme for Mac Catalyst (Debug).
 # Needs Screen Recording access for the app that runs this script.
 APP=${1:?path to the built FavoriteRecipes.app}
 OUT=$PWD/Design/AppStore/Raw
+typeset -A LOCALE=(de de_DE en en_US es es_ES it it_IT fr fr_FR)
+LANGS=(${=LANGS:-de en es it fr})
 TOOLS=$PWD/Design/AppStore/Tools
 swiftc -O $TOOLS/winid.swift -o /tmp/favoriterecipes-winid
-for lang in de en; do
-  locale=$([ $lang = de ] && echo de_DE || echo en_US)
+for lang in $LANGS; do
+  locale=$LOCALE[$lang]
   mkdir -p $OUT/$lang
   n=0
   for screen in recipes reading cooking shopping; do

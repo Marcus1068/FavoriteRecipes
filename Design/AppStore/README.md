@@ -1,6 +1,6 @@
 # App Store screenshots
 
-Dark-mode screenshots in German (`de`) and English (`en`), with headline and subtitle.
+Dark-mode screenshots in English (`en`), German (`de`), Spanish (`es`), Italian (`it`) and French (`fr`), with headline and subtitle.
 
 | Folder | Device | Size (px) | Screens |
 |---|---|---|---|
@@ -16,7 +16,9 @@ Dark-mode screenshots in German (`de`) and English (`en`), with headline and sub
 1. `Tools/capture-simulators.sh` – iPhone, iPad and iPhone Duo via the UI test `AppStoreScreenshotsUITests`.
 2. `Tools/capture-duo-inner.sh` – iPhone Duo inner display (open the Duo first; UI tests only see the outer display). The context menu shot is taken by hand, see the script.
 3. `Tools/capture-mac.sh <FavoriteRecipes.app>` – Mac window captures.
-4. `swift Design/AppStore/Tools/compose.swift` – background, texts and device frames. Headlines are in `captions` there.
+4. `swift Design/AppStore/Tools/compose.swift [device|all] [es,it,fr]` – background, texts and device frames. Headlines are in `captions` there.
+
+The capture scripts take every language; `LANGS="es it fr"` limits them. Do not run `capture-mac.sh` while a simulator capture runs: it quits the app with `pkill`, which also hits the app in the simulator.
 
 The app shows the sample recipes from `ShowcaseData` when it is started with `-ui-testing -ui-showcase`;
 `-ui-showcase-screen reading|cooking|shopping` opens a screen directly.

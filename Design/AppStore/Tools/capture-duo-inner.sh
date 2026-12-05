@@ -8,10 +8,12 @@
 set -e
 U=${1:-4FC7E565-5DAA-4EEB-B7E8-6DDD7E22CCAC}
 OUT=$PWD/Design/AppStore/Raw
+typeset -A LOCALE=(de de_DE en en_US es es_ES it it_IT fr fr_FR)
+LANGS=(${=LANGS:-de en es it fr})
 xcrun simctl ui $U appearance dark
 xcrun simctl status_bar $U override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 --dataNetwork wifi
-for lang in de en; do
-  locale=$([[ $lang == de ]] && echo de_DE || echo en_US)
+for lang in $LANGS; do
+  locale=$LOCALE[$lang]
   mkdir -p "$OUT/$lang"
   n=1
   for screen in recipes reading cooking shopping; do

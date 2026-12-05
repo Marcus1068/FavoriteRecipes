@@ -1,7 +1,7 @@
 // Composes App Store screenshots: gradient background, headline, subtitle and the raw
 // screenshot in a device frame. Run from the project folder:
 //
-//     swift Design/AppStore/Tools/compose.swift
+//     swift Design/AppStore/Tools/compose.swift [device|all] [de,en,es,it,fr]
 //
 // Reads  Design/AppStore/Raw/<lang>/<device>_<nn>_<screen>.png
 // Writes Design/AppStore/<Platform>/<lang>/<nn>_<screen>.png (opaque PNG, App Store sizes).
@@ -47,6 +47,27 @@ let captions: [String: [String: (String, String)]] = [
         "cooking": ("Cook step by step", "With timers straight from the recipe"),
         "shopping": ("Your shopping list writes itself", "Ingredients from several recipes, added up for you"),
         "contextMenu": ("Everything at your fingertips", "Favorite, cooking mode, shopping list and more"),
+    ],
+    "es": [
+        "recipes": ("Todas tus recetas favoritas en un solo lugar", "Como tarjetas con foto – en iPhone, iPad y Mac"),
+        "reading": ("La receta completa de un vistazo", "Ingredientes, pasos, tiempos y notas"),
+        "cooking": ("Cocina paso a paso", "Con temporizadores sacados de la receta"),
+        "shopping": ("Tu lista de la compra se escribe sola", "Ingredientes de varias recetas, sumados por ti"),
+        "contextMenu": ("Todo a mano", "Favoritas, modo cocina, lista de la compra y más"),
+    ],
+    "it": [
+        "recipes": ("Tutte le tue ricette preferite in un unico posto", "Come schede con foto – su iPhone, iPad e Mac"),
+        "reading": ("Tutta la ricetta a colpo d'occhio", "Ingredienti, passaggi, tempi e note"),
+        "cooking": ("Cucina passo dopo passo", "Con i timer presi direttamente dalla ricetta"),
+        "shopping": ("La lista della spesa si scrive da sola", "Ingredienti di più ricette, sommati per te"),
+        "contextMenu": ("Tutto a portata di mano", "Preferiti, modalità cucina, lista della spesa e altro"),
+    ],
+    "fr": [
+        "recipes": ("Toutes vos recettes préférées au même endroit", "En cartes illustrées – sur iPhone, iPad et Mac"),
+        "reading": ("Toute la recette d'un coup d'œil", "Ingrédients, étapes, temps et remarques"),
+        "cooking": ("Cuisinez étape par étape", "Avec des minuteurs tirés de la recette"),
+        "shopping": ("Votre liste de courses s'écrit toute seule", "Les ingrédients de plusieurs recettes, additionnés pour vous"),
+        "contextMenu": ("Tout à portée de main", "Favoris, mode cuisine, liste de courses et plus"),
     ],
 ]
 
@@ -173,9 +194,12 @@ func compose(platform: Platform, lang: String, index: Int, screen: String) throw
     print("\(platform.folder)/\(lang)/\(out.lastPathComponent)  \(width)×\(height)")
 }
 
-let only = CommandLine.arguments.dropFirst().first
+// Optional arguments: a device prefix ("iphone", or "all") and the languages ("es,it,fr").
+let arguments = Array(CommandLine.arguments.dropFirst())
+let only = arguments.first.flatMap { $0 == "all" ? nil : $0 }
+let languages = arguments.count > 1 ? arguments[1].split(separator: ",").map(String.init) : ["de", "en", "es", "it", "fr"]
 for platform in platforms where only == nil || only == platform.device {
-    for lang in ["de", "en"] {
+    for lang in languages {
         for (index, screen) in platform.screens.enumerated() {
             try compose(platform: platform, lang: lang, index: index + 1, screen: screen)
         }
