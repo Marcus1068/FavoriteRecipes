@@ -68,7 +68,9 @@ enum IngredientUnit: String, Codable, CaseIterable {
         }
     }
 
-    /// Recognizes written units in English and German, e.g. "g", "Gramm", "EL", "tablespoons".
+    /// Recognizes written units in English, German, Spanish, Italian and French,
+    /// e.g. "g", "Gramm", "EL", "tablespoons", "cucharadas", "cucchiai", "c.à.s.".
+    /// French spoons written as several words ("c. à s.") are read by `IngredientParser`.
     init?(word: String) {
         let key = word.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: ". "))
         guard let unit = Self.unitsByWord[key] else { return nil }
@@ -78,18 +80,26 @@ enum IngredientUnit: String, Codable, CaseIterable {
     /// Every written form of each unit, looked up by `init(word:)`.
     private static let unitsByWord: [String: IngredientUnit] = {
         let words: [IngredientUnit: [String]] = [
-            .gram:       ["g", "gr", "gram", "grams", "gramm"],
-            .kilogram:   ["kg", "kilo", "kilos", "kilogram", "kilogramm"],
-            .milliliter: ["ml", "milliliter", "millilitre", "milliliters"],
-            .liter:      ["l", "liter", "litre", "liters", "litres"],
-            .deciliter:  ["dl", "deziliter", "deciliter"],
-            .centiliter: ["cl", "zentiliter", "centiliter"],
+            .gram:       ["g", "gr", "gram", "grams", "gramm", "gramo", "gramos", "grammo", "grammi",
+                          "gramme", "grammes"],
+            .kilogram:   ["kg", "kilo", "kilos", "kilogram", "kilogramm", "kilogramo", "kilogramos",
+                          "chilogrammo", "chilogrammi", "kilogramme", "kilogrammes"],
+            .milliliter: ["ml", "milliliter", "millilitre", "milliliters", "mililitro", "mililitros",
+                          "millilitro", "millilitri", "millilitres"],
+            .liter:      ["l", "liter", "litre", "liters", "litres", "litro", "litros", "litri"],
+            .deciliter:  ["dl", "deziliter", "deciliter", "decilitro", "decilitros", "decilitri",
+                          "décilitre", "décilitres"],
+            .centiliter: ["cl", "zentiliter", "centiliter", "centilitro", "centilitros", "centilitri",
+                          "centilitre", "centilitres"],
             .ounce:      ["oz", "ounce", "ounces"],
             .pound:      ["lb", "lbs", "pound", "pounds"],
             .fluidOunce: ["floz", "fl-oz"],
-            .cup:        ["cup", "cups", "tasse", "tassen"],
-            .tablespoon: ["tbsp", "tbs", "tablespoon", "tablespoons", "el", "esslöffel", "essloeffel"],
-            .teaspoon:   ["tsp", "teaspoon", "teaspoons", "tl", "teelöffel", "teeloeffel"]
+            .cup:        ["cup", "cups", "tasse", "tassen", "taza", "tazas", "tazza", "tazze", "tasses"],
+            .tablespoon: ["tbsp", "tbs", "tablespoon", "tablespoons", "el", "esslöffel", "essloeffel",
+                          "cda", "cdas", "cucharada", "cucharadas", "cucchiaio", "cucchiai", "c.à.s", "càs"],
+            .teaspoon:   ["tsp", "teaspoon", "teaspoons", "tl", "teelöffel", "teeloeffel",
+                          "cdta", "cdtas", "cdita", "cditas", "cucharadita", "cucharaditas",
+                          "cucchiaino", "cucchiaini", "c.à.c", "càc"]
         ]
         var result: [String: IngredientUnit] = [:]
         for (unit, forms) in words {
@@ -98,9 +108,12 @@ enum IngredientUnit: String, Codable, CaseIterable {
         return result
     }()
 
-    /// "cloves" and "clove" (or "Zehen" and "Zehe") are the same counting word.
+    /// "cloves" and "clove" (or "Zehen" and "Zehe", "spicchi" and "spicchio") are the same counting word.
     static func canonicalCountingWord(_ word: String) -> String {
         let lowered = word.lowercased()
+        if let singular = italianSingulars[lowered] { return singular }
+        // Dropping a letter would turn "spicchio" into the plural "spicchi".
+        if italianSingulars.values.contains(lowered) { return lowered }
         // The shortest form that is a known counting word: "cloves" -> "clove", "Zehen" -> "zehe".
         let shorter = [String(lowered.dropLast(2)), String(lowered.dropLast(1))]
         return shorter.first { countingWords.contains($0) } ?? lowered
@@ -113,6 +126,27 @@ enum IngredientUnit: String, Codable, CaseIterable {
         "slice", "slices", "scheibe", "scheiben", "piece", "pieces", "stück", "stk",
         "sprig", "sprigs", "zweig", "zweige", "packet", "packets", "pack", "package", "packages",
         "päckchen", "pkg", "head", "heads", "kopf", "stalk", "stalks", "stange", "stangen",
-        "handful", "handvoll", "dash", "dashes", "spritzer", "knob", "bottle", "flasche"
+        "handful", "handvoll", "dash", "dashes", "spritzer", "knob", "bottle", "flasche",
+        // Spanish
+        "diente", "dientes", "pizca", "pizcas", "lata", "latas", "manojo", "manojos", "loncha", "lonchas",
+        "rodaja", "rodajas", "rebanada", "rebanadas", "ramita", "ramitas", "paquete", "paquetes",
+        "puñado", "puñados", "trozo", "trozos", "botella", "botellas", "cabeza", "cabezas",
+        // Italian
+        "spicchio", "spicchi", "pizzico", "pizzichi", "fetta", "fette", "scatola", "scatole",
+        "lattina", "lattine", "mazzo", "mazzi", "mazzetto", "mazzetti", "rametto", "rametti",
+        "bustina", "bustine", "confezione", "confezioni", "manciata", "manciate", "pezzo", "pezzi",
+        "bottiglia", "bottiglie", "cespo", "cespi",
+        // French
+        "gousse", "gousses", "pincée", "pincées", "boîte", "boîtes", "botte", "bottes", "tranche", "tranches",
+        "brin", "brins", "sachet", "sachets", "paquet", "paquets", "poignée", "poignées",
+        "morceau", "morceaux", "bouteille", "bouteilles", "tête", "têtes"
+    ]
+
+    /// Italian plurals change the last letter ("spicchio" → "spicchi"), so dropping letters does not find the singular.
+    private static let italianSingulars: [String: String] = [
+        "spicchi": "spicchio", "pizzichi": "pizzico", "fette": "fetta", "scatole": "scatola",
+        "lattine": "lattina", "mazzi": "mazzo", "mazzetti": "mazzetto", "rametti": "rametto",
+        "bustine": "bustina", "confezioni": "confezione", "manciate": "manciata", "pezzi": "pezzo",
+        "bottiglie": "bottiglia", "cespi": "cespo"
     ]
 }

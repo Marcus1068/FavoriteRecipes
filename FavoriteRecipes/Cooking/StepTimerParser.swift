@@ -10,19 +10,22 @@ struct StepTimerSuggestion: Equatable, Identifiable {
 }
 
 /// Finds durations in step text so a timer can be started with one tap.
-/// Understands German and English, decimals ("1,5 Stunden"), fractions ("½ hour"),
-/// ranges ("10-15 min", the shorter time is used) and combinations ("1 Stunde 30 Minuten").
+/// Understands English, German, Spanish, Italian and French, decimals ("1,5 Stunden"),
+/// fractions ("½ hour"), ranges ("10-15 min", the shorter time is used) and combinations
+/// ("1 Stunde 30 Minuten", "1 hora y 30 minutos").
 enum StepTimerParser {
     private enum Unit: Int {
         case second = 1, minute = 60, hour = 3_600
 
         init?(_ word: String) {
             switch word.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: ".")) {
-            case "sek", "sekunde", "sekunden", "sec", "secs", "second", "seconds":
+            case "sek", "sekunde", "sekunden", "sec", "secs", "second", "seconds",
+                 "segundo", "segundos", "secondo", "secondi", "seconde", "secondes":
                 self = .second
-            case "min", "mins", "minute", "minuten", "minutes":
+            case "min", "mins", "minute", "minuten", "minutes", "minuto", "minutos", "minuti":
                 self = .minute
-            case "std", "stunde", "stunden", "h", "hr", "hrs", "hour", "hours":
+            case "std", "stunde", "stunden", "h", "hr", "hrs", "hour", "hours",
+                 "hora", "horas", "ora", "ore", "heure", "heures":
                 self = .hour
             default:
                 return nil
@@ -38,21 +41,23 @@ enum StepTimerParser {
 
     /// A number with an optional fraction: "10", "1,5", "½", "1½".
     private static let number = #"\d+(?:[.,]\d+)?[½¼¾]?|[½¼¾]"#
-    private static let unit = #"sekunden?|sek\.?|secs?|seconds?|"#
-        + #"minuten|minute|minutes|mins?\.?|"#
-        + #"stunden?|std\.?|hours?|hrs?|h"#
+    private static let unit = #"sekunden?|sek\.?|secs?|seconds?|segundos?|second[oi]|secondes?|"#
+        + #"minuten|minutes?|minut[oi]s?|mins?\.?|"#
+        + #"stunden?|std\.?|hours?|hrs?|horas?|or[ae]|heures?|h"#
 
     private static let numeric = try? Regex(
-        #"(?<first>\#(number))(?:\s*(?:-|–|bis|to)\s*\#(number))?\s*(?<unit>\#(unit))(?![\p{L}])"#
+        #"(?<first>\#(number))(?:\s*(?:-|–|bis|to|a|à)\s*\#(number))?\s*(?<unit>\#(unit))(?![\p{L}])"#
     ).ignoresCase()
 
-    /// Phrases without a number, with their length in seconds.
+    /// Phrases without a number, with their length in seconds. `'` also matches the typographic `’`.
     private static let phrases: [(pattern: String, seconds: Int)] = [
-        (#"anderthalb\s+stunden?"#, 5_400),
-        (#"eine\s+halbe\s+stunde|halbe\s+stunde|half\s+an\s+hour|half\s+hour"#, 1_800),
-        (#"eine\s+viertelstunde|viertelstunde|eine\s+viertel\s+stunde|quarter\s+of\s+an\s+hour"#, 900),
-        (#"eine\s+stunde|one\s+hour|an\s+hour"#, 3_600),
-        (#"eine\s+minute|one\s+minute"#, 60)
+        (#"anderthalb\s+stunden?|una\s+hora\s+y\s+media|un['’]\s*ora\s+e\s+mezz[ao]|une\s+heure\s+et\s+demie"#, 5_400),
+        (#"eine\s+halbe\s+stunde|halbe\s+stunde|half\s+an\s+hour|half\s+hour"#
+            + #"|media\s+hora|mezz['’]\s*ora|mezzora|mezza\s+ora|une\s+demi-heure|demi-heure"#, 1_800),
+        (#"eine\s+viertelstunde|viertelstunde|eine\s+viertel\s+stunde|quarter\s+of\s+an\s+hour"#
+            + #"|un\s+cuarto\s+de\s+hora|un\s+quarto\s+d['’]\s*ora|un\s+quart\s+d['’]\s*heure"#, 900),
+        (#"eine\s+stunde|one\s+hour|an\s+hour|una\s+hora|un['’]\s*ora|une\s+heure"#, 3_600),
+        (#"eine\s+minute|one\s+minute|un\s+minuto|une\s+minute"#, 60)
     ]
 
     /// Timers longer than this are ignored; they are almost always "overnight" or "rest" hints.
@@ -60,7 +65,12 @@ enum StepTimerParser {
 
     static func suggestions(in text: String) -> [StepTimerSuggestion] {
         var matches = numericMatches(in: text) + phraseMatches(in: text)
-        matches.sort { $0.range.lowerBound < $1.range.lowerBound }
+        // By start; of two matches that start together, the longer first ("una hora y media" before "una hora").
+        matches.sort {
+            $0.range.lowerBound != $1.range.lowerBound
+                ? $0.range.lowerBound < $1.range.lowerBound
+                : $0.range.upperBound > $1.range.upperBound
+        }
         matches = dropOverlaps(matches)
         matches = mergeCombinations(matches, in: text)
 
@@ -115,7 +125,7 @@ enum StepTimerParser {
         return result
     }
 
-    /// Joins "1 Stunde 30 Minuten" and "1 hour and 30 minutes" into one timer.
+    /// Joins "1 Stunde 30 Minuten", "1 hour and 30 minutes" or "1 heure et 30 minutes" into one timer.
     private static func mergeCombinations(_ matches: [Match], in text: String) -> [Match] {
         var result: [Match] = []
         for match in matches {
@@ -136,6 +146,6 @@ enum StepTimerParser {
 
     private static func isJoiner(_ gap: Substring) -> Bool {
         let cleaned = gap.lowercased().trimmingCharacters(in: .whitespaces.union(CharacterSet(charactersIn: ",")))
-        return cleaned.isEmpty || cleaned == "und" || cleaned == "and"
+        return cleaned.isEmpty || ["und", "and", "y", "e", "et"].contains(cleaned)
     }
 }

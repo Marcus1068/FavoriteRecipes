@@ -64,6 +64,45 @@ struct StepTimerParserTests {
         #expect(seconds("12 Stunden ruhen") == [43_200])
     }
 
+    @Test func findsDurationsInSpanishItalianAndFrench() {
+        #expect(seconds("Amasa durante 10 minutos") == [600])
+        #expect(seconds("Cuoci per 8 minuti") == [480])
+        #expect(seconds("Faites cuire 25 minutes") == [1_500])
+        #expect(seconds("Hornea 2 horas") == [7_200])
+        #expect(seconds("Lascia lievitare 1 ora") == [3_600])
+        #expect(seconds("Laissez reposer 2 heures") == [7_200])
+        #expect(seconds("Dora 30 segundos") == [30])
+        #expect(seconds("Rosola per 45 secondi") == [45])
+        #expect(seconds("Saisir 20 secondes") == [20])
+    }
+
+    @Test func understandsRangesAndCombinationsInSpanishItalianAndFrench() {
+        #expect(seconds("Cocina de 10 a 15 minutos") == [600])
+        #expect(seconds("Cuisez 8 à 10 minutes") == [480])
+        #expect(seconds("1 hora y 30 minutos") == [5_400])
+        #expect(seconds("1 ora e 15 minuti") == [4_500])
+        #expect(seconds("1 heure et 20 minutes") == [4_800])
+    }
+
+    @Test func understandsWrittenOutDurationsInSpanishItalianAndFrench() {
+        #expect(seconds("Deja reposar media hora") == [1_800])
+        #expect(seconds("Hornea una hora y media") == [5_400])
+        #expect(seconds("un cuarto de hora") == [900])
+        #expect(seconds("Lascia riposare mezz'ora") == [1_800])
+        #expect(seconds("Cuoci un’ora") == [3_600])
+        #expect(seconds("un quarto d'ora") == [900])
+        #expect(seconds("Laissez lever une demi-heure") == [1_800])
+        #expect(seconds("une heure et demie") == [5_400])
+        #expect(seconds("un quart d'heure") == [900])
+    }
+
+    @Test func ignoresNonDurationsInSpanishItalianAndFrench() {
+        #expect(seconds("Hornea a 250 °C").isEmpty)
+        #expect(seconds("Aggiungi 2 uova e 3 cucchiai di olio").isEmpty)
+        #expect(seconds("Ora aggiungi il sale").isEmpty)
+        #expect(seconds("Ajoutez 2 œufs à la pâte").isEmpty)
+    }
+
     @Test func caseDoesNotMatter() {
         #expect(seconds("10 MINUTEN") == [600])
     }

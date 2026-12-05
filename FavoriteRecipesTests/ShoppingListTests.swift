@@ -68,6 +68,16 @@ struct ShoppingListBuilderTests {
         #expect(list == ["3–4 cloves garlic"])
     }
 
+    @Test func addsUpItalianCountingWordsWithTheirOwnPlural() {
+        #expect(texts([recipe("A", "1 spicchio d'aglio"), recipe("B", "2 spicchi d'aglio")]) == ["3 spicchi d'aglio"])
+        #expect(texts([recipe("A", "1 fetta di pane")]) == ["1 fetta di pane"])
+    }
+
+    @Test func addsUpSpoonsInOtherLanguages() {
+        let list = texts([recipe("A", "2 cucharadas de aceite"), recipe("B", "1 cucharada de aceite")])
+        #expect(list == ["45 ml de aceite"])
+    }
+
     @Test func keepsTheOrderOfFirstAppearance() {
         let list = texts([recipe("A", "1 onion\n2 carrots"), recipe("B", "1 leek\n1 onion")])
         #expect(list == ["2 onion", "2 carrots", "1 leek"])

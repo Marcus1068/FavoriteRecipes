@@ -1,6 +1,7 @@
 import Foundation
 
-/// Reads ingredient lines like "400 g spaghetti", "1½ cups flour" or "2 EL Öl" into amount, unit and name.
+/// Reads ingredient lines like "400 g spaghetti", "1½ cups flour", "2 EL Öl" or "2 cucharadas de aceite"
+/// into amount, unit and name.
 /// Lines that do not start with an amount (e.g. "Salt and pepper") keep their text as the name.
 enum IngredientParser {
 
@@ -152,6 +153,9 @@ enum IngredientParser {
                 return UnitReading(unit: .fluidOunce, unitText: "fl oz", rest: next.dropFirst(second.count))
             }
         }
+        if let spoon = readFrenchSpoon(first: word, rest: rest) {
+            return spoon
+        }
         if let unit = IngredientUnit(word: String(word)) {
             let written = String(word).trimmingCharacters(in: CharacterSet(charactersIn: "."))
             return UnitReading(unit: unit, unitText: written, rest: rest)
@@ -162,6 +166,34 @@ enum IngredientParser {
             return UnitReading(otherUnit: counted, rest: rest)
         }
         return UnitReading(rest: afterSpaces)
+    }
+
+    /// Reads French spoons written as several words: "c. à s.", "cuillère à soupe", "c. à café".
+    private static func readFrenchSpoon(first word: Substring, rest: Substring) -> UnitReading? {
+        let spoonWords: Set<String> = [
+            "c", "cuil", "cuillère", "cuillères", "cuillere", "cuilleres", "cuillerée", "cuillerées"
+        ]
+        guard spoonWords.contains(word.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "."))) else {
+            return nil
+        }
+        var words: [Substring] = []
+        var remaining = rest
+        for _ in 0..<2 {
+            remaining = remaining.drop { $0 == " " }
+            let next = remaining.prefix { $0.isLetter || $0 == "." }
+            guard !next.isEmpty else { return nil }
+            words.append(next)
+            remaining = remaining.dropFirst(next.count)
+        }
+        let connector = words[0].lowercased()
+        guard connector == "à" || connector == "a" else { return nil }
+        let unit: IngredientUnit
+        switch words[1].lowercased().trimmingCharacters(in: CharacterSet(charactersIn: ".")) {
+        case "s", "soupe": unit = .tablespoon
+        case "c", "café", "cafe": unit = .teaspoon
+        default: return nil
+        }
+        return UnitReading(unit: unit, unitText: "\(word) \(words[0]) \(words[1])", rest: remaining)
     }
 }
 

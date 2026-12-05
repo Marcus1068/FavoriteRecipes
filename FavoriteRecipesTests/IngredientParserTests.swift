@@ -39,6 +39,37 @@ struct IngredientParserTests {
         #expect(parse("2 EL Öl").unitText == "EL")
     }
 
+    @Test func readsSpanishItalianAndFrenchUnits() {
+        #expect(parse("2 cucharadas de aceite de oliva").unit == .tablespoon)
+        #expect(parse("1 cdta de sal").unit == .teaspoon)
+        #expect(parse("3 cucchiai di olio").unit == .tablespoon)
+        #expect(parse("1 cucchiaino di zucchero").unit == .teaspoon)
+        #expect(parse("2 c.à.s. d'huile").unit == .tablespoon)
+        #expect(parse("1 tazza di latte").unit == .cup)
+        #expect(parse("500 gramos de harina").unit == .gram)
+        #expect(parse("1 litro de leche").unit == .liter)
+        #expect(parse("2 cucharadas de aceite").name == "de aceite")
+    }
+
+    @Test func readsFrenchSpoonsWrittenAsSeveralWords() {
+        let spoon = parse("2 c. à s. de paprika")
+        #expect(spoon.unit == .tablespoon && spoon.unitText == "c. à s." && spoon.name == "de paprika")
+        #expect(parse("1 cuillère à café de sel").unit == .teaspoon)
+        #expect(parse("3 cuillères à soupe d'huile").unit == .tablespoon)
+        // "c." alone is not a French spoon.
+        #expect(parse("1 c. flour").unit == nil)
+    }
+
+    @Test func keepsSpanishItalianAndFrenchCountingWords() {
+        #expect(parse("2 dientes de ajo").otherUnit == "dientes")
+        #expect(parse("1 pizzico di sale").otherUnit == "pizzico")
+        #expect(parse("2 gousses d'ail").otherUnit == "gousses")
+        #expect(IngredientUnit.canonicalCountingWord("spicchi") == "spicchio")
+        #expect(IngredientUnit.canonicalCountingWord("spicchio") == "spicchio")
+        #expect(IngredientUnit.canonicalCountingWord("gousses") == "gousse")
+        #expect(IngredientUnit.canonicalCountingWord("dientes") == "diente")
+    }
+
     @Test func readsRanges() {
         let result = parse("2-3 cloves garlic")
         #expect(result.amount == 2 && result.amountHigh == 3)
@@ -121,6 +152,11 @@ struct IngredientDisplayTests {
         #expect(show("400 g spaghetti", factor: 1.5) == "600 g spaghetti")
         #expect(show("4 egg yolks", factor: 2) == "8 egg yolks")
         #expect(show("2 EL Öl", factor: 2) == "4 EL Öl")
+    }
+
+    @Test func keepsWrittenSpoonsAndConvertsThem() {
+        #expect(show("2 cucharadas de aceite", factor: 2) == "4 cucharadas de aceite")
+        #expect(show("2 c. à s. d'huile") == "2 c. à s. d'huile")
     }
 
     @Test func cupsArePluralForMoreThanOne() {

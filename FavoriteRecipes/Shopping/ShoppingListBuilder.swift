@@ -78,12 +78,13 @@ enum ShoppingListBuilder {
                 result.unitText = nil
             }
             if first.otherUnit != nil {
-                // One of something uses the shortest form ("clove"), more of it the longest ("cloves").
+                // One of something uses the singular ("clove", "spicchio"), more of it the plural
+                // ("cloves", "spicchi"). A plural is a word whose canonical form is another word.
                 let isSingle = total == 1 && !hasRange
-                let shortest = countingWords.min { $0.count < $1.count }
-                let longest = countingWords.max { $0.count < $1.count }
-                result.otherUnit = isSingle ? shortest : longest
-                    ?? first.otherUnit
+                let isPlural = { (word: String) in IngredientUnit.canonicalCountingWord(word) != word.lowercased() }
+                let singular = countingWords.first { !isPlural($0) } ?? countingWords.min { $0.count < $1.count }
+                let plural = countingWords.first(where: isPlural) ?? countingWords.max { $0.count < $1.count }
+                result.otherUnit = (isSingle ? singular : plural) ?? first.otherUnit
             }
             return result.text(adjusted: true, locale: locale)
         }
