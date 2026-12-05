@@ -29,19 +29,20 @@ final class AppNavigation {
         presentedCount = max(0, presentedCount - 1)
     }
 
-    /// An action for the recipes screen, e.g. from a menu command or an import link.
+    /// An action for a screen, e.g. from a menu command or an import link.
     private(set) var requestedAction: AppAction?
 
-    /// Asks the recipes screen to perform an action, switching to it first.
+    /// Asks the screen that handles the action to perform it, switching to its tab first.
     func request(_ action: AppAction) {
-        selectedTab = .recipes
+        selectedTab = action.tab
         requestedAction = action
     }
 
-    /// Returns the requested action once and clears it.
-    func consumeRequestedAction() -> AppAction? {
-        defer { requestedAction = nil }
-        return requestedAction
+    /// Returns the requested action once and clears it, if it belongs to `tab`.
+    func consumeRequestedAction(on tab: AppTab) -> AppAction? {
+        guard let action = requestedAction, action.tab == tab else { return nil }
+        requestedAction = nil
+        return action
     }
 
     /// Switches to the recipes tab and asks it to show the recipe.

@@ -54,6 +54,7 @@ struct FavoriteRecipesApp: App {
         }
         AppDependencyManager.shared.add(dependency: container)
         AppDependencyManager.shared.add(dependency: navigation)
+        AppDependencyManager.shared.add(dependency: shoppingStore)
     }
 
     var body: some Scene {
@@ -77,6 +78,14 @@ struct FavoriteRecipesApp: App {
                     navigation.request(.importRecipe(address: nil))
                 }
                 .keyboardShortcut("i")
+            }
+            CommandGroup(after: .importExport) {
+                Button(.createBackupMenu, systemImage: "archivebox") {
+                    navigation.request(.createBackup)
+                }
+                Button(.restoreBackupMenu, systemImage: "clock.arrow.circlepath") {
+                    navigation.request(.restoreBackup)
+                }
             }
         }
     }

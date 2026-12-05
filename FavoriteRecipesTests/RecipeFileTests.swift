@@ -165,6 +165,6 @@ struct RecipeFileTests {
         let navigation = AppNavigation()
         let url = URL(filePath: "/tmp/x.favoriterecipe")
         navigation.request(.openRecipeFile(url))
-        #expect(navigation.consumeRequestedAction() == .openRecipeFile(url))
+        #expect(navigation.consumeRequestedAction(on: .recipes) == .openRecipeFile(url))
     }
 }

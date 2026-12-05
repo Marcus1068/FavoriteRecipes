@@ -12,6 +12,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		2CE424C13069A69600D3D8C6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2CF445332F65AA5D009DE620 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2CF4453A2F65AA5D009DE620;
+			remoteInfo = FavoriteRecipes;
+		};
 		8C92637E64B6BA0865EF5AA3 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 2CF445332F65AA5D009DE620 /* Project object */;
@@ -25,13 +32,6 @@
 			proxyType = 1;
 			remoteGlobalIDString = 3A37DFE702393E0FA6C8BBC2;
 			remoteInfo = FavoriteRecipesShare;
-		};
-		2CE424C13069A69600D3D8C6 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2CF445332F65AA5D009DE620 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 2CF4453A2F65AA5D009DE620;
-			remoteInfo = FavoriteRecipes;
 		};
 		E99F73F289509DDDC3EBFFC5 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -452,6 +452,11 @@
 			target = 3A37DFE702393E0FA6C8BBC2 /* FavoriteRecipesShare */;
 			targetProxy = D7450C847008FD8A42518AA1 /* PBXContainerItemProxy */;
 		};
+		2CE424C23069A69600D3D8C6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2CF4453A2F65AA5D009DE620 /* FavoriteRecipes */;
+			targetProxy = 2CE424C13069A69600D3D8C6 /* PBXContainerItemProxy */;
+		};
 		70E2E30BDB0E7AB8D7E349EF /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			platformFilter = ios;
@@ -462,11 +467,6 @@
 			isa = PBXTargetDependency;
 			target = 2CF4453A2F65AA5D009DE620 /* FavoriteRecipes */;
 			targetProxy = E99F73F289509DDDC3EBFFC5 /* PBXContainerItemProxy */;
-		};
-		2CE424C23069A69600D3D8C6 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 2CF4453A2F65AA5D009DE620 /* FavoriteRecipes */;
-			targetProxy = 2CE424C13069A69600D3D8C6 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 

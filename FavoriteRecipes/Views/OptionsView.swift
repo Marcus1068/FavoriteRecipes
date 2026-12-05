@@ -10,6 +10,7 @@ struct OptionsView: View {
     @State private var showConfirmGenerate = false
     @State private var showConfirmDelete   = false
     @State private var generationDone      = false
+    @State private var backup              = BackupModel()
     @AppStorage("inspireMeIncludesFavorites") private var inspireIncludesFavorites = false
 
     var body: some View {
@@ -63,6 +64,9 @@ struct OptionsView: View {
                 }
                 #endif
 
+                // MARK: Backup
+                BackupSection(model: backup)
+
                 // MARK: Data
                 Section {
                     Button(role: .destructive) {
@@ -104,6 +108,7 @@ struct OptionsView: View {
                 }
             }
             .navigationTitle(.options)
+            .backupPresentations(backup)
             .alert(.sampleRecipesGeneratedTitle, isPresented: $generationDone) {
                 Button(.ok, role: .cancel) {}
             } message: {
@@ -117,5 +122,6 @@ struct OptionsView: View {
     OptionsView()
         .environment(AppNavigation())
         .environment(UndoDeleteModel())
+        .environment(ShoppingStore())
         .modelContainer(for: Recipe.self, inMemory: true)
 }

@@ -48,6 +48,28 @@ struct PresentationCountTests {
         #expect(navigation.requestedAction == .newRecipe)
         #expect(!navigation.canPresent)
         navigation.presentationEnded()
-        #expect(navigation.consumeRequestedAction() == .newRecipe)
+        #expect(navigation.consumeRequestedAction(on: .recipes) == .newRecipe)
+    }
+}
+
+@MainActor
+struct AppActionRoutingTests {
+    @Test func backupCommandsGoToTheOptionsTab() {
+        let navigation = AppNavigation()
+        navigation.request(.createBackup)
+        #expect(navigation.selectedTab == .options)
+        // The recipes screen leaves it for the options screen.
+        #expect(navigation.consumeRequestedAction(on: .recipes) == nil)
+        #expect(navigation.consumeRequestedAction(on: .options) == .createBackup)
+        #expect(navigation.requestedAction == nil)
+    }
+
+    @Test func recipeCommandsGoToTheRecipesTab() {
+        let navigation = AppNavigation()
+        navigation.selectedTab = .shopping
+        navigation.request(.newRecipe)
+        #expect(navigation.selectedTab == .recipes)
+        #expect(navigation.consumeRequestedAction(on: .options) == nil)
+        #expect(navigation.consumeRequestedAction(on: .recipes) == .newRecipe)
     }
 }

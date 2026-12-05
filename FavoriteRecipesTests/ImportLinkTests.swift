@@ -29,8 +29,8 @@ struct ImportRequestTests {
         navigation.selectedTab = .options
         navigation.request(.importRecipe(address: "https://example.com"))
         #expect(navigation.selectedTab == .recipes)
-        #expect(navigation.consumeRequestedAction() == .importRecipe(address: "https://example.com"))
-        #expect(navigation.consumeRequestedAction() == nil)
+        #expect(navigation.consumeRequestedAction(on: .recipes) == .importRecipe(address: "https://example.com"))
+        #expect(navigation.consumeRequestedAction(on: .recipes) == nil)
     }
 }
 

@@ -241,7 +241,7 @@ struct RecipesView: View {
     private func performRequestedAction() {
         // Wait until open editors have closed; they close themselves when a request arrives.
         guard navigation.canPresent else { return }
-        switch navigation.consumeRequestedAction() {
+        switch navigation.consumeRequestedAction(on: .recipes) {
         case .newRecipe:
             addNewRecipe()
         case .openRecipeFile(let url):
@@ -249,7 +249,7 @@ struct RecipesView: View {
         case .importRecipe(let address):
             importAddress = address
             showImport = true
-        case nil:
+        case .createBackup, .restoreBackup, nil:
             break
         }
     }

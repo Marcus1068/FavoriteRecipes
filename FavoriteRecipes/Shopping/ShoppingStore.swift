@@ -126,6 +126,30 @@ final class ShoppingStore {
         checkedIDs = checkedIDs.intersection(current)
     }
 
+    // MARK: - Backup
+
+    /// The list for a backup, in the format the app saves it; `nil` when the list is empty.
+    func backupData() -> Data? {
+        guard !recipes.isEmpty else { return nil }
+        return try? JSONEncoder().encode(SavedState(recipes: recipes, checkedIDs: checkedIDs, modified: modified))
+    }
+
+    /// Adds the recipes of a list from a backup that are not on the list yet, and returns how many.
+    /// Ticks from the backup only apply to items that were not on the list before.
+    @discardableResult
+    func merge(backupData: Data) -> Int {
+        guard let state = Self.decode(backupData) else { return 0 }
+        let current = Set(recipes.map(\.id))
+        let added = state.recipes.filter { !current.contains($0.id) && !$0.ingredients.isEmpty }
+        guard !added.isEmpty else { return 0 }
+        let itemsBefore = Set(items.map(\.id))
+        recipes.append(contentsOf: added)
+        checkedIDs.formUnion(state.checkedIDs.subtracting(itemsBefore))
+        pruneChecked()
+        save()
+        return added.count
+    }
+
     // MARK: - Saving
 
     private struct SavedState: Codable {
