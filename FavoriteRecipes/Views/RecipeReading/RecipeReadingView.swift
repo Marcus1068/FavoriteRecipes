@@ -85,6 +85,7 @@ struct RecipeReadingView: View {
                     }
                 }
                 .environment(\.readingScrollTracker, scrollTracker)
+                .flashesScrollBarsOnMac()
                 .onScrollGeometryChange(for: ReadingScrollGeometry.self) { geometry in
                     ReadingScrollGeometry(geometry)
                 } action: { _, geometry in

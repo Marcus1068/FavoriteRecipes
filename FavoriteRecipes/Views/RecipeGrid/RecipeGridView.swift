@@ -49,6 +49,7 @@ struct RecipeGridView: View {
             }
             .padding()
         }
+        .flashesScrollBarsOnMac()
         .safeAreaInset(edge: .bottom) {
             InspireMeButton(candidates: inspirationCandidates, current: selectedRecipe) { recipe in
                 selectedID = recipe.id

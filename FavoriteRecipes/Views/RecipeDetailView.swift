@@ -92,6 +92,7 @@ struct RecipeDetailView: View {
                     }
                 }
             }
+            .flashesScrollBarsOnMac()
             .navigationTitle(recipe.name.isEmpty ? String(localized: .newRecipe) : recipe.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
