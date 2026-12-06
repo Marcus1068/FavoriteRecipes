@@ -7,11 +7,21 @@ import SwiftUI
 /// until the user closes it.
 struct PresentationTracking: ViewModifier {
     let isProtected: Bool
+    /// False for a screen in a Mac window of its own, which never blocks the main window.
+    var isEnabled = true
 
     @Environment(AppNavigation.self) private var navigation
     @Environment(\.dismiss) private var dismiss
 
     func body(content: Content) -> some View {
+        if isEnabled {
+            tracked(content)
+        } else {
+            content
+        }
+    }
+
+    private func tracked(_ content: Content) -> some View {
         content
             .onAppear { navigation.presentationStarted() }
             .onDisappear { navigation.presentationEnded() }
@@ -26,7 +36,7 @@ struct PresentationTracking: ViewModifier {
 
 extension View {
     /// See `PresentationTracking`.
-    func tracksPresentation(isProtected: Bool = false) -> some View {
-        modifier(PresentationTracking(isProtected: isProtected))
+    func tracksPresentation(isProtected: Bool = false, isEnabled: Bool = true) -> some View {
+        modifier(PresentationTracking(isProtected: isProtected, isEnabled: isEnabled))
     }
 }

@@ -29,6 +29,8 @@ final class MacSceneDelegate: NSObject, UIWindowSceneDelegate {
         // Defer one run-loop so the UIWindowScene is fully initialised, but
         // still fires before SwiftUI's first layout pass.
         Task { @MainActor in
+            // Settings, About, recipe and cooking windows size themselves (`MacWindowSizer`).
+            guard !MacWindowManager.isAuxiliary(windowScene) else { return }
             // App Store screenshots use a fixed 16:10 window and leave the saved frame alone.
             let frame = ShowcaseData.isActive
                 ? CGRect(x: 80, y: 60, width: 1280, height: 800)

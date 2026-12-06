@@ -79,30 +79,15 @@ struct FavoriteRecipesApp: App {
             #if targetEnvironment(macCatalyst)
             MacAppCommands()
             #endif
-            // Keyboard shortcuts for iPad and Mac.
-            CommandGroup(replacing: .newItem) {
-                Button(.newRecipeMenu, systemImage: "square.and.pencil") {
-                    navigation.request(.newRecipe)
-                }
-                .keyboardShortcut("n")
-                Button(.importFromWeb, systemImage: "globe") {
-                    navigation.request(.importRecipe(address: nil))
-                }
-                .keyboardShortcut("i")
-            }
-            CommandGroup(after: .importExport) {
-                Button(.createBackupMenu, systemImage: "archivebox") {
-                    navigation.request(.createBackup)
-                }
-                Button(.restoreBackupMenu, systemImage: "clock.arrow.circlepath") {
-                    navigation.request(.restoreBackup)
-                }
-            }
+            // Menus and keyboard shortcuts for iPad and Mac.
+            FileMenuCommands(navigation: navigation)
+            ViewMenuCommands(navigation: navigation)
+            RecipeMenuCommands(shoppingStore: shoppingStore)
         }
 
         #if targetEnvironment(macCatalyst)
-        // Settings and About are separate windows on the Mac. They never handle opened
-        // links or files; those always go to the main window.
+        // Settings, About, recipes and cooking mode can be separate windows on the Mac.
+        // They never handle opened links or files; those always go to the main window.
         WindowGroup(for: MacWindow.self) { $window in
             if let window {
                 MacWindowContent(window: window)

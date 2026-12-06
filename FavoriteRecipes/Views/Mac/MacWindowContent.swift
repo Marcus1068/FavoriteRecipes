@@ -1,18 +1,20 @@
 import SwiftUI
 
-/// The content of a Mac Settings or About window, in the window's fixed size.
+/// The content of one of the Mac's extra windows, in the window's size.
 struct MacWindowContent: View {
     let window: MacWindow
 
     var body: some View {
         Group {
             switch window {
-            case .settings: MacSettingsWindow()
-            case .about:    AboutView()
+            case .settings:         MacSettingsWindow()
+            case .about:            AboutView()
+            case .recipe(let id):   MacRecipeWindow(recipeID: id, isCooking: false)
+            case .cooking(let id):  MacRecipeWindow(recipeID: id, isCooking: true)
             }
         }
         #if targetEnvironment(macCatalyst)
-        .background(MacWindowSizer(size: window.size))
+        .background(MacWindowSizer(size: window.size, minimumSize: window.minimumSize))
         #endif
     }
 }

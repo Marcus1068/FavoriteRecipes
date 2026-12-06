@@ -56,6 +56,7 @@ struct SortFilterMenu: View {
             .frame(minWidth: 44, minHeight: 44)
         }
         .accessibilityIdentifier("sortFilterMenu")
+        .help(Text(.sortAndFilter))
         .accessibilityValue(filter.hasExtraFilters ? Text(.filtersActive) : Text(verbatim: ""))
     }
 }

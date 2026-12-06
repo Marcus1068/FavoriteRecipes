@@ -97,6 +97,7 @@ struct RecipeDetailView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(role: .cancel, action: cancel)
+                        .keyboardShortcut(.cancelAction)
                         .accessibilityIdentifier("editor.cancel")
                         // Attached to the button, so on iPad the popover points at it.
                         .confirmationDialog(

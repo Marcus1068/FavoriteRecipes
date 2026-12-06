@@ -13,6 +13,7 @@ struct RecipeReadingHeader: View {
                     .frame(height: 240)
                     .clipped()
                     .listRowInsets(EdgeInsets())
+                    .macRecipeDrag(recipe)
                     .accessibilityLabel(Text(.recipePhoto))
             }
         }

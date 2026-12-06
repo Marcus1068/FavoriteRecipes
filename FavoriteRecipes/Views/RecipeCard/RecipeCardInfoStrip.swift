@@ -56,6 +56,7 @@ struct RecipeCardInfoStrip: View {
 
                 Button(.cookingMode, systemImage: "frying.pan", action: onCook)
                     .accessibilityIdentifier("card.cook")
+                    .help(Text(.cookingMode))
                     .labelStyle(.iconOnly)
                     .font(.subheadline.weight(.semibold))
                     .padding(9)
@@ -67,6 +68,7 @@ struct RecipeCardInfoStrip: View {
 
                 Button(.editRecipe, systemImage: "pencil", action: onEdit)
                     .accessibilityIdentifier("card.edit")
+                    .help(Text(.editRecipe))
                     .labelStyle(.iconOnly)
                     .font(.subheadline.weight(.semibold))
                     .padding(9)

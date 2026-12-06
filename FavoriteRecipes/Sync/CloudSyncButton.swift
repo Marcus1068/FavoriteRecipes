@@ -23,6 +23,7 @@ struct CloudSyncButton: View {
         .accessibilityLabel(Text(.iCloudSync))
         .accessibilityValue(Text(state.title))
         .accessibilityIdentifier("cloudSyncButton")
+        .help(Text(state.title))
         .popover(isPresented: $isShowingStatus) {
             // The size is only for the popover. On iPhone the popover becomes a sheet, where a
             // minimum height taller than the detent pushes the title and Done button off the top.

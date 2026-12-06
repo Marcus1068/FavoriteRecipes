@@ -67,6 +67,7 @@ struct ShoppingListView: View {
                             Label(.shoppingListTitle, systemImage: "ellipsis.circle")
                         }
                         .accessibilityIdentifier("shopping.menu")
+                        .help(Text(.moreActions))
                         // Attached to the menu button, so on iPad the popover points at it.
                         .confirmationDialog(
                             .shoppingClearAllConfirm, isPresented: $showClearConfirmation, titleVisibility: .visible

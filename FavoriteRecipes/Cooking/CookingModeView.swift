@@ -5,6 +5,8 @@ import SwiftUI
 /// The screen stays awake while it is shown.
 struct CookingModeView: View {
     let recipe: Recipe
+    /// Shown in a Mac window of its own rather than full screen; the window has its own close button.
+    var isInWindow = false
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -12,8 +14,9 @@ struct CookingModeView: View {
     @State private var tab = CookingTab.ingredients
     @State private var isLogging = false
 
-    init(recipe: Recipe) {
+    init(recipe: Recipe, isInWindow: Bool = false) {
         self.recipe = recipe
+        self.isInWindow = isInWindow
         let model = CookingModel(recipe: recipe)
         // The App Store screenshot shows the last step, the one in the oven.
         if ShowcaseData.screen == .cooking {
@@ -63,11 +66,16 @@ struct CookingModeView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(.logCooking, systemImage: "checkmark.circle") { isLogging = true }
+                        .help(Text(.logCooking))
                 }
-                ToolbarItem(placement: .confirmationAction) {
-                    // Closes with an X; the check mark on the left logs the cooking.
-                    Button(role: .close) { dismiss() }
-                        .accessibilityIdentifier("cooking.done")
+                if !isInWindow {
+                    ToolbarItem(placement: .confirmationAction) {
+                        // Closes with an X; the check mark on the left logs the cooking.
+                        Button(role: .close) { dismiss() }
+                            .keyboardShortcut(.cancelAction)
+                            .help(Text(.close))
+                            .accessibilityIdentifier("cooking.done")
+                    }
                 }
             }
             .sheet(isPresented: $isLogging) {
@@ -75,6 +83,6 @@ struct CookingModeView: View {
             }
         }
         .keepScreenAwake()
-        .tracksPresentation()
+        .tracksPresentation(isEnabled: !isInWindow)
     }
 }

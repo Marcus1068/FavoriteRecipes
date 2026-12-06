@@ -28,5 +28,6 @@ struct RecipeReadingMenu: View {
             Label(.moreActions, systemImage: "ellipsis")
         }
         .accessibilityIdentifier("reading.menu")
+        .help(Text(.moreActions))
     }
 }

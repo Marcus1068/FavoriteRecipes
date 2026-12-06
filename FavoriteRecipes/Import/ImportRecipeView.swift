@@ -72,11 +72,13 @@ struct ImportRecipeView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(role: .cancel) { dismiss() }
+                        .keyboardShortcut(.cancelAction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(role: .confirm, action: runImport) {
                         Label(.import, systemImage: "checkmark")
                     }
+                        .keyboardShortcut(.defaultAction)
                         .disabled(!model.canImport)
                 }
             }

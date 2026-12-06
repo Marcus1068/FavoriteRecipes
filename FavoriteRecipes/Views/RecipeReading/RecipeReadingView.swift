@@ -8,6 +8,8 @@ struct RecipeReadingView: View {
     /// The row the reader scrolled to. Kept by the presenting view, because the system rebuilds
     /// this view when the iPhone Duo is unfolded, and the list would start at the top again.
     @Binding var scrollAnchor: ReadingAnchor?
+    /// Shown in a Mac window of its own rather than as a sheet; the window has its own close button.
+    var isInWindow = false
 
     @Environment(\.dismiss) private var dismiss
     @State private var isEditing = false
@@ -92,12 +94,17 @@ struct RecipeReadingView: View {
             .navigationTitle(recipe.displayName)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .close) { dismiss() }
-                        .accessibilityIdentifier("reading.close")
+                if !isInWindow {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(role: .close) { dismiss() }
+                            .keyboardShortcut(.cancelAction)
+                            .help(Text(.close))
+                            .accessibilityIdentifier("reading.close")
+                    }
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button(.editRecipe, systemImage: "pencil") { isEditing = true }
+                        .help(Text(.editRecipe))
                         .accessibilityIdentifier("reading.edit")
                 }
                 ToolbarItem(placement: .primaryAction) {
@@ -118,10 +125,17 @@ struct RecipeReadingView: View {
             RecipeDetailView(recipe: recipe)
         }
         .cookingModeCover(item: $recipeToCook)
+        .recipeCommands(RecipeCommandTarget(
+            recipe: recipe,
+            open: nil,
+            edit: { isEditing = true },
+            cook: { recipeToCook = recipe },
+            delete: nil
+        ), isActive: !isEditing && recipeToCook == nil)
         .task {
-            if ShowcaseData.screen == .cooking { recipeToCook = recipe }
+            if ShowcaseData.screen == .cooking && !isInWindow { recipeToCook = recipe }
         }
-        .tracksPresentation()
+        .tracksPresentation(isEnabled: !isInWindow)
     }
 
     /// Once the (rebuilt) list can scroll, scrolls back to the saved row and starts saving again.

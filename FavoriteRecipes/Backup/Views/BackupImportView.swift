@@ -48,6 +48,7 @@ struct BackupImportView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     // The system's close symbol leaves room for the title.
                     Button(role: .cancel, action: onCancel)
+                        .keyboardShortcut(.cancelAction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(.backupRestoreButton, action: onRestore)

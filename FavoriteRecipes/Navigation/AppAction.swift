@@ -5,6 +5,8 @@ import Foundation
 enum AppAction: Equatable {
     case newRecipe
     case importRecipe(address: String?)
+    /// Choose a `.favoriterecipe` file to import.
+    case importRecipeFile
     /// A `.favoriterecipe` file that was opened in the app (AirDrop, Messages, Files).
     case openRecipeFile(URL)
     /// Create a backup file of all data.
@@ -15,7 +17,7 @@ enum AppAction: Equatable {
     /// The tab that handles the action.
     var tab: AppTab {
         switch self {
-        case .newRecipe, .importRecipe, .openRecipeFile: .recipes
+        case .newRecipe, .importRecipe, .importRecipeFile, .openRecipeFile: .recipes
         case .createBackup, .restoreBackup: .options
         }
     }

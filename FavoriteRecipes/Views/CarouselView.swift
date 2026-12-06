@@ -27,6 +27,7 @@ struct CarouselView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(UndoDeleteModel.self) private var undoDelete
     @Environment(ShoppingStore.self) private var shoppingStore
+    @Environment(AppNavigation.self) private var navigation
     @Environment(\.horizontalSizeClass) private var hSizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @GestureState private var dragOffset: CGFloat = 0
@@ -225,6 +226,14 @@ struct CarouselView: View {
                 RecipeDetailView(recipe: copy, isNew: true)
             }
             .cookingModeCover(item: $recipeToCook)
+            .modifier(CenterCardCommands(
+                recipe: recipes[safe: safeIndex],
+                isActive: navigation.canPresent && navigation.selectedTab == .recipes,
+                recipeToRead: $recipeToRead,
+                recipeToEdit: $recipeToEdit,
+                recipeToCook: $recipeToCook,
+                recipeToDelete: $recipeToDelete
+            ))
         }
     }
 }

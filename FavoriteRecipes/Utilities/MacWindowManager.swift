@@ -10,26 +10,45 @@ enum MacWindowManager {
     private static let userDefaultsKey = "mac.windowFrame"
     private static let autosaveName    = "FavoriteRecipesMain"
 
-    // MARK: - Settings and About windows
+    // MARK: - Settings, About, recipe and cooking windows
 
-    /// Sessions of the Settings and About windows. Their frames are fixed and never saved,
-    /// so they can't replace the main window's saved frame.
+    /// Sessions of the extra windows. Their frames are never saved, so they can't replace
+    /// the main window's saved frame.
     private static var auxiliarySessionIDs: Set<String> = []
 
     static func isAuxiliary(_ scene: UIWindowScene) -> Bool {
         auxiliarySessionIDs.contains(scene.session.persistentIdentifier)
     }
 
-    /// Gives a Settings or About window its fixed size, centred on the screen.
-    static func configureAuxiliary(_ scene: UIWindowScene, size: CGSize) {
-        auxiliarySessionIDs.insert(scene.session.persistentIdentifier)
-        scene.sizeRestrictions?.minimumSize = size
-        scene.sizeRestrictions?.maximumSize = size
-        scene.sizeRestrictions?.allowsFullScreen = false
+    /// Gives an extra window its size, centred on the screen. With a `minimumSize` the user
+    /// can resize it; without one it keeps `size`. Each further window opens a little lower
+    /// and to the right, so windows don't hide each other exactly.
+    static func configureAuxiliary(_ scene: UIWindowScene, size: CGSize, minimumSize: CGSize? = nil) {
+        // Only the first time: the view also moves between windows when the window is rebuilt.
+        guard auxiliarySessionIDs.insert(scene.session.persistentIdentifier).inserted else { return }
+        let restrictions = scene.sizeRestrictions
+        restrictions?.minimumSize = minimumSize ?? size
+        restrictions?.maximumSize = minimumSize == nil
+            ? size
+            : CGSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
+        restrictions?.allowsFullScreen = minimumSize != nil
         let screen = scene.screen.bounds
-        let frame = CGRect(x: (screen.width - size.width) / 2, y: (screen.height - size.height) / 3,
-                           width: size.width, height: size.height)
-        scene.requestGeometryUpdate(UIWindowScene.GeometryPreferences.Mac(systemFrame: frame), errorHandler: nil)
+        let cascade = CGFloat(openAuxiliaryCount(besides: scene) % 8) * 26
+        let frame = CGRect(x: max(0, (screen.width - size.width) / 2) + cascade,
+                           y: max(0, (screen.height - size.height) / 3) + cascade,
+                           width: min(size.width, screen.width), height: min(size.height, screen.height))
+        // After the scene delegate's own first update, which would otherwise win.
+        Task { @MainActor in
+            scene.requestGeometryUpdate(UIWindowScene.GeometryPreferences.Mac(systemFrame: frame), errorHandler: nil)
+        }
+    }
+
+    /// How many other extra windows are open right now.
+    private static func openAuxiliaryCount(besides scene: UIWindowScene) -> Int {
+        UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .filter { $0 !== scene && isAuxiliary($0) }
+            .count
     }
 
     // MARK: - Frame persistence

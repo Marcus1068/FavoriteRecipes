@@ -12,5 +12,6 @@ struct RecipeShareButton: View {
         }
         .accessibilityLabel(Text(.share))
         .accessibilityIdentifier("card.share")
+        .help(Text(.share))
     }
 }

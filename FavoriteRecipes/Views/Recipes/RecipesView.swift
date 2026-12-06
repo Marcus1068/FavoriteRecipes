@@ -136,6 +136,7 @@ struct RecipesView: View {
             }
             .recipeSearchable(text: $filter.searchText)
             .searchFocused($isSearchFocused)
+            .recipesScreenCommands(filter: $filter, isSearchFocused: $isSearchFocused)
             .onChange(of: filter.sort) { UserDefaults.standard.set(filter.sort.rawValue, forKey: "recipeSort") }
             .onChange(of: filter) {
                 withAnimation(.carouselPaging(reduceMotion: reduceMotion)) { currentIndex = 0 }
@@ -170,6 +171,7 @@ struct RecipesView: View {
                             .frame(minWidth: 44, minHeight: 44)
                     }
                     .accessibilityIdentifier("addMenu")
+                    .help(Text(.addRecipe))
                 }
             }
             .fileImporter(isPresented: $showFileImport, allowedContentTypes: [.favoriteRecipe]) { result in
@@ -253,6 +255,8 @@ struct RecipesView: View {
         case .importRecipe(let address):
             importAddress = address
             showImport = true
+        case .importRecipeFile:
+            showFileImport = true
         case .createBackup, .restoreBackup, nil:
             break
         }

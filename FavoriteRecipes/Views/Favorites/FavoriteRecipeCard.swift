@@ -51,6 +51,8 @@ struct FavoriteRecipeCard: View {
             }
         }
         .buttonStyle(.plain)
+        .hoverEffect(.lift)
+        .macRecipeDrag(recipe)
         .accessibilityElement(children: .combine)
         .contextMenu {
             Button {

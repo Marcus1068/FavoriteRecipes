@@ -75,6 +75,7 @@ struct CloudSyncStatusView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(.done) { dismiss() }
+                        .keyboardShortcut(.cancelAction)
                 }
             }
         }
