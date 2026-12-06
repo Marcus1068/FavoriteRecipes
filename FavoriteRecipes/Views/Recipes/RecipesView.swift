@@ -47,6 +47,7 @@ struct RecipesView: View {
         // Filter once per body pass instead of on every access.
         let favorites = favoriteRecipes
         let regular = regularRecipes
+        let countSummary = RecipeCountSummary(shown: favorites.count + regular.count, total: allRecipes.count)
 
         NavigationStack {
             // ── Layout root is VStack + .background, NOT ZStack ──────────────
@@ -140,11 +141,14 @@ struct RecipesView: View {
                 withAnimation(.carouselPaging(reduceMotion: reduceMotion)) { currentIndex = 0 }
             }
             .navigationTitle(.myRecipes)
-            .navigationSubtitle(
-                RecipeCountSummary(shown: favorites.count + regular.count, total: allRecipes.count).text
-            )
+            .navigationSubtitle(countSummary.text)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                #if targetEnvironment(macCatalyst)
+                ToolbarItem(placement: .principal) {
+                    RecipesTitle(summary: countSummary)
+                }
+                #endif
                 ToolbarItem(placement: .topBarLeading) {
                     SortFilterMenu(filter: $filter, availableTags: TagList.all(in: allRecipes))
                 }
