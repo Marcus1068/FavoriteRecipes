@@ -100,7 +100,7 @@ Favoriten erscheinen in einer eigenen Leiste über dem Karussell und sind so imm
 - **Filter** nach Kategorie, Mindestbewertung und Tag.
 - **Sortierung** nach neuesten, ältesten, Name, Bewertung oder zuletzt gekocht.
 
-Kategorien: Fleisch · Nudeln · Fisch · Vegetarisch · Vegan · Kuchen · Kekse · Suppe · Getränke.
+Kategorien: Fleisch · Nudeln · Fisch · Vegetarisch · Vegan · Salat · Suppe · Brot · Frühstück · Kuchen · Kekse · Desserts · Getränke.
 
 ### Inspirier mich
 Keine Idee? **Inspirier mich** wählt ein zufälliges Rezept. In den Optionen legst du fest, ob Favoriten dabei sein sollen.

@@ -1,6 +1,6 @@
 # App Store texts
 
-Texts for App Store Connect. All five languages are up to date for version 1.0.18. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
+Texts for App Store Connect. All five languages are up to date for version 1.0.20. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
 
 ---
 
@@ -32,7 +32,7 @@ COLLECT
 
 BROWSE
 • Swipe through large photo cards and see a whole recipe at a glance.
-• Keep favorites close. Search, filter by category, rating and tag, and sort the way you like.
+• Keep favorites close. Search, filter by category (from breakfast and salad to desserts), rating and tag, and sort the way you like.
 • Can't decide? "Inspire Me" picks a dish for you.
 
 COOK
@@ -75,6 +75,7 @@ cookbook,ingredients,shopping list,grocery,meal,dinner,baking,kitchen,timer,scan
 • The number of recipes now appears under "My Recipes", such as "12 recipes", or "3 of 12 recipes" while you search or filter.
 • Cooking mode now animates the steps: a knife chops, a pot boils, a pan sizzles, a spoon stirs and the oven glows, with small animations for kneading, whisking, draining and more. Works with recipes in all five languages. Turn it off in Options under "Animate Steps".
 • The cooking animations now appear larger below each step and adapt to the available space, so nothing is cut off on small screens. A step with only a temperature, such as "Bake at 250 °C", shows the oven.
+• Four new categories: Salad, Bread, Breakfast and Desserts. Importing from the web picks them automatically, for example for a potato salad, focaccia, pancakes or tiramisu.
 • Many smaller fixes and improvements.
 ```
 
@@ -113,7 +114,7 @@ SAMMELN
 
 STÖBERN
 • Durch große Fotokarten wischen und jedes Rezept auf einen Blick sehen.
-• Favoriten griffbereit haben, suchen, nach Kategorie, Bewertung und Tag filtern und sortieren.
+• Favoriten griffbereit haben, suchen, nach Kategorie (von Frühstück und Salat bis Dessert), Bewertung und Tag filtern und sortieren.
 • Keine Idee? „Inspirier mich“ wählt ein Gericht für dich.
 
 KOCHEN
@@ -156,6 +157,7 @@ kochbuch,zutaten,einkaufsliste,einkaufen,essen,gericht,abendessen,backen,küche,
 • Unter „Meine Rezepte“ steht jetzt die Anzahl deiner Rezepte, etwa „12 Rezepte“, oder „3 von 12 Rezepten“, während du suchst oder filterst.
 • Der Kochmodus animiert jetzt die Schritte: Ein Messer schneidet, ein Topf kocht, eine Pfanne brutzelt, ein Löffel rührt und der Backofen glüht, dazu kleine Animationen fürs Kneten, Schlagen, Abgießen und mehr. Funktioniert mit Rezepten in allen fünf Sprachen. Abschaltbar in den Optionen unter „Schritte animieren“.
 • Die Kochanimationen erscheinen jetzt größer unter dem jeweiligen Schritt und passen sich dem verfügbaren Platz an, sodass auf kleinen Bildschirmen nichts abgeschnitten wird. Ein Schritt, der nur eine Temperatur nennt, etwa „Bei 250 °C garen“, zeigt den Backofen.
+• Vier neue Kategorien: Salat, Brot, Frühstück und Desserts. Der Web-Import wählt sie automatisch, etwa für Kartoffelsalat, Focaccia, Pfannkuchen oder Tiramisu.
 • Viele kleinere Fehlerbehebungen und Verbesserungen.
 ```
 
@@ -194,7 +196,7 @@ REÚNE
 
 EXPLORA
 • Desliza entre grandes tarjetas con foto y ve una receta completa de un vistazo.
-• Ten tus favoritas a mano. Busca, filtra por categoría, valoración y etiqueta, y ordena como prefieras.
+• Ten tus favoritas a mano. Busca, filtra por categoría (del desayuno y las ensaladas a los postres), valoración y etiqueta, y ordena como prefieras.
 • ¿No sabes qué cocinar? «Inspírame» elige un plato por ti.
 
 COCINA
@@ -237,6 +239,7 @@ recetario,ingredientes,lista,supermercado,comida,cena,repostería,horno,temporiz
 • Bajo «Mis recetas» aparece ahora el número de recetas, como «12 recetas», o «3 de 12 recetas» mientras buscas o filtras.
 • El modo cocina ahora anima los pasos: un cuchillo corta, una olla hierve, una sartén chisporrotea, una cuchara remueve y el horno brilla, con pequeñas animaciones para amasar, batir, escurrir y más. Funciona con recetas en los cinco idiomas. Se desactiva en Opciones, en «Animar pasos».
 • Las animaciones de cocina ahora aparecen más grandes debajo de cada paso y se adaptan al espacio disponible, así que nada se corta en pantallas pequeñas. Un paso que solo indica una temperatura, como «Cocinar a 250 °C», muestra el horno.
+• Cuatro categorías nuevas: Ensaladas, Panes, Desayunos y Postres. La importación desde la web las elige automáticamente, por ejemplo para una ensalada de patata, una focaccia, unas tortitas o un tiramisú.
 • Muchas pequeñas correcciones y mejoras.
 ```
 
@@ -275,7 +278,7 @@ RACCOGLI
 
 SFOGLIA
 • Scorri grandi schede con foto e vedi un'intera ricetta a colpo d'occhio.
-• Tieni a portata di mano le preferite. Cerca, filtra per categoria, valutazione ed etichetta e ordina come preferisci.
+• Tieni a portata di mano le preferite. Cerca, filtra per categoria (dalla colazione e le insalate ai dessert), valutazione ed etichetta e ordina come preferisci.
 • Non sai cosa cucinare? «Ispirami» sceglie un piatto per te.
 
 CUCINA
@@ -318,6 +321,7 @@ ricettario,ingredienti,lista,supermercato,pranzo,cena,dolci,forno,timer,scansion
 • Sotto «Le mie ricette» ora compare il numero di ricette, ad esempio «12 ricette», oppure «3 di 12 ricette» mentre cerchi o filtri.
 • La modalità cucina ora anima i passaggi: un coltello taglia, una pentola bolle, una padella sfrigola, un cucchiaio mescola e il forno si accende, con piccole animazioni per impastare, montare, scolare e altro. Funziona con ricette in tutte e cinque le lingue. Si disattiva in Opzioni, alla voce «Anima i passaggi».
 • Le animazioni di cucina ora appaiono più grandi sotto ogni passaggio e si adattano allo spazio disponibile, così sugli schermi piccoli non viene tagliato nulla. Un passaggio che indica solo una temperatura, come «Cuoci a 250 °C», mostra il forno.
+• Quattro nuove categorie: Insalate, Pane, Colazione e Dessert. L'importazione dal web le sceglie da sola, ad esempio per un'insalata di riso, una focaccia, i pancake o il tiramisù.
 • Molte piccole correzioni e migliorie.
 ```
 
@@ -356,7 +360,7 @@ RASSEMBLER
 
 PARCOURIR
 • Faites défiler de grandes cartes avec photo et voyez une recette entière d'un coup d'œil.
-• Gardez vos favorites à portée de main. Cherchez, filtrez par catégorie, note et étiquette, et triez comme vous le souhaitez.
+• Gardez vos favorites à portée de main. Cherchez, filtrez par catégorie (du petit-déjeuner et des salades aux desserts), note et étiquette, et triez comme vous le souhaitez.
 • Pas d'idée ? « Inspirez-moi » choisit un plat pour vous.
 
 CUISINER
@@ -399,6 +403,7 @@ ingrédients,liste,repas,dîner,pâtisserie,minuteur,scanner,importer,sauvegarde
 • Le nombre de recettes s'affiche désormais sous « Mes recettes », par exemple « 12 recettes », ou « 3 sur 12 recettes » pendant une recherche ou un filtre.
 • Le mode cuisine anime désormais les étapes : un couteau coupe, une casserole bout, une poêle grésille, une cuillère remue et le four rougeoie, avec de petites animations pour pétrir, fouetter, égoutter et plus encore. Fonctionne avec des recettes dans les cinq langues. Désactivable dans Options, sous « Animer les étapes ».
 • Les animations de cuisine s'affichent désormais en plus grand sous chaque étape et s'adaptent à la place disponible, pour que rien ne soit coupé sur les petits écrans. Une étape qui n'indique qu'une température, comme « Faites cuire à 250 °C », affiche le four.
+• Quatre nouvelles catégories : Salades, Pains, Petit-déjeuner et Desserts. L'import depuis le web les choisit tout seul, par exemple pour une salade de pommes de terre, une focaccia, des pancakes ou un tiramisu.
 • De nombreuses petites corrections et améliorations.
 ```
 

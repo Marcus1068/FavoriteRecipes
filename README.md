@@ -100,7 +100,7 @@ Favorite recipes appear in their own strip above the carousel, so they are alway
 - **Filter** by category, minimum rating and tag.
 - **Sort** by newest, oldest, name, rating or last cooked.
 
-Categories: Meat · Noodles · Fish · Vegetarian · Vegan · Cake · Cookies · Soup · Drinks.
+Categories: Meat · Noodles · Fish · Vegetarian · Vegan · Salad · Soup · Bread · Breakfast · Cake · Cookies · Desserts · Drinks.
 
 ### Inspire Me
 Can't decide? **Inspire Me** picks a random recipe. In Options you can choose whether favorites are included.

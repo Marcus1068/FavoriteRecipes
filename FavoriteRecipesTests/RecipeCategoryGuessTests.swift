@@ -27,6 +27,8 @@ struct RecipeCategoryGuessTests {
         Example(hints: [], name: "Bananenbrot", expected: .bread),
         Example(hints: [], name: "Focaccia", expected: .bread),
         Example(hints: [], name: "Tiramisu", expected: .dessert),
+        Example(hints: [], name: "Tiramisù al caffè", expected: .dessert),
+        Example(hints: [], name: "Tortitas americanas", expected: .breakfast),
         Example(hints: ["Postres"], name: "Arroz con leche", expected: .dessert),
         Example(hints: [], name: "Flank Steak", expected: .meat),
         Example(hints: [], name: "Avocado Toast", expected: nil)
