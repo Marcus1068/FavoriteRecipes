@@ -37,6 +37,7 @@ BROWSE
 
 COOK
 • Cooking mode shows one step at a time in large type and keeps the screen on.
+• Small animations show what each step is about: chopping, boiling, frying, stirring, baking and more.
 • Times in a step become timers, with a Live Activity on the Lock Screen and in the Dynamic Island.
 • Scale servings, switch between metric and imperial units, and note when you cooked a dish.
 
@@ -116,6 +117,7 @@ STÖBERN
 
 KOCHEN
 • Der Kochmodus zeigt einen Schritt nach dem anderen in großer Schrift und hält den Bildschirm an.
+• Kleine Animationen zeigen, worum es im Schritt geht: Schneiden, Kochen, Braten, Rühren, Backen und mehr.
 • Zeitangaben werden zu Timern, mit Live Activity auf dem Sperrbildschirm und in der Dynamic Island.
 • Portionen umrechnen, zwischen metrischen und imperialen Einheiten wechseln und festhalten, wann du ein Gericht gekocht hast.
 
@@ -195,6 +197,7 @@ EXPLORA
 
 COCINA
 • El modo cocina muestra un paso cada vez en letra grande y mantiene la pantalla encendida.
+• Pequeñas animaciones muestran de qué trata cada paso: cortar, hervir, freír, remover, hornear y más.
 • Los tiempos de un paso se convierten en temporizadores, con una Actividad en Directo en la pantalla bloqueada y en la Dynamic Island.
 • Ajusta las raciones, cambia entre unidades métricas e imperiales y anota cuándo cocinaste un plato.
 
@@ -274,6 +277,7 @@ SFOGLIA
 
 CUCINA
 • La modalità cucina mostra un passaggio alla volta a caratteri grandi e tiene lo schermo acceso.
+• Piccole animazioni mostrano di cosa tratta ogni passaggio: tagliare, bollire, friggere, mescolare, infornare e altro.
 • I tempi di un passaggio diventano timer, con un'attività in tempo reale sulla schermata di blocco e nella Dynamic Island.
 • Adatta le porzioni, passa tra unità metriche e imperiali e annota quando hai cucinato un piatto.
 
@@ -353,6 +357,7 @@ PARCOURIR
 
 CUISINER
 • Le mode cuisine affiche une étape à la fois en grands caractères et garde l'écran allumé.
+• De petites animations montrent de quoi parle chaque étape : couper, bouillir, frire, remuer, enfourner et plus encore.
 • Les durées d'une étape deviennent des minuteurs, avec une activité en direct sur l'écran verrouillé et dans la Dynamic Island.
 • Adaptez les portions, passez des unités métriques aux unités impériales et notez quand vous avez cuisiné un plat.
 
