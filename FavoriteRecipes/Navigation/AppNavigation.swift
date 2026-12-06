@@ -32,9 +32,13 @@ final class AppNavigation {
     /// An action for a screen, e.g. from a menu command or an import link.
     private(set) var requestedAction: AppAction?
 
-    /// Asks the screen that handles the action to perform it, switching to its tab first.
+    /// Asks the screen that handles the action to perform it, switching to its tab first
+    /// when that tab is shown. Backup actions are handled by the window itself, so on the
+    /// Mac, where Options is a separate window, the current tab stays.
     func request(_ action: AppAction) {
-        selectedTab = action.tab
+        if action.tab.isShownAsTab {
+            selectedTab = action.tab
+        }
         requestedAction = action
     }
 

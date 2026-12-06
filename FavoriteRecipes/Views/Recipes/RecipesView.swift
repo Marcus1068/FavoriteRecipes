@@ -141,14 +141,10 @@ struct RecipesView: View {
                 withAnimation(.carouselPaging(reduceMotion: reduceMotion)) { currentIndex = 0 }
             }
             .navigationTitle(.myRecipes)
+            // The Mac title bar doesn't show subtitles; there the sidebar shows the count.
             .navigationSubtitle(countSummary.text)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                #if targetEnvironment(macCatalyst)
-                ToolbarItem(placement: .principal) {
-                    RecipesTitle(summary: countSummary)
-                }
-                #endif
                 ToolbarItem(placement: .topBarLeading) {
                     SortFilterMenu(filter: $filter, availableTags: TagList.all(in: allRecipes))
                 }

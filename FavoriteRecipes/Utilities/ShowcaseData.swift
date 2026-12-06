@@ -10,9 +10,10 @@ enum ShowcaseData {
     static var isActive: Bool { CommandLine.arguments.contains("-ui-showcase") }
 
     /// A screen to open right after launch, for platforms where UI tests cannot tap
-    /// through the app (Mac): `-ui-showcase-screen reading|cooking|shopping`.
+    /// through the app (Mac): `-ui-showcase-screen reading|cooking|shopping`, and on the Mac
+    /// also `settings|about` for the Settings and About windows.
     enum Screen: String {
-        case reading, cooking, shopping
+        case reading, cooking, shopping, settings, about
     }
 
     static var screen: Screen? {

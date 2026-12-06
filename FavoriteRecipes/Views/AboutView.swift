@@ -48,7 +48,11 @@ struct AboutView: View {
                 .padding(.top, 56)
                 .padding(.bottom)
             }
+            #if targetEnvironment(macCatalyst)
+            .navigationTitle(.aboutAppMenu)
+            #else
             .navigationTitle(.about)
+            #endif
         }
     }
 }

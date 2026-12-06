@@ -45,6 +45,10 @@ struct InspireMeButton: View {
             .clipShape(.capsule)
             .shadow(color: Color(red: 0.50, green: 0.20, blue: 0.90).opacity(0.45), radius: 14, y: 7)
         }
+        #if targetEnvironment(macCatalyst)
+        // The label is the whole button; the Mac's default style would draw a frame around it.
+        .buttonStyle(.plain)
+        #endif
         .scaleEffect(isSpinning && !reduceMotion ? 0.94 : 1.0)
         .animation(.spring(response: 0.2), value: isSpinning)
         .sensoryFeedback(.selection, trigger: isSpinning) { _, spinning in spinning }

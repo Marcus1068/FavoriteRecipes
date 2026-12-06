@@ -10,6 +10,9 @@ struct BackupPresentations: ViewModifier {
     @Environment(ShoppingStore.self) private var shoppingStore
     @Environment(AppNavigation.self) private var navigation
     let model: BackupModel
+    /// Whether this window performs the backup commands of the menu. Only the main window
+    /// does, so a command doesn't run twice when the Mac Settings window is open too.
+    let handlesMenuCommands: Bool
 
     func body(content: Content) -> some View {
         @Bindable var model = model
@@ -63,6 +66,7 @@ struct BackupPresentations: ViewModifier {
 
     /// The backup commands of the Mac and iPad menu.
     private func performRequestedAction() {
+        guard handlesMenuCommands else { return }
         switch navigation.consumeRequestedAction(on: .options) {
         case .createBackup:
             Task { await model.create(container: modelContext.container, shopping: shoppingStore) }
@@ -76,7 +80,7 @@ struct BackupPresentations: ViewModifier {
 
 extension View {
     /// Adds the dialogs and alerts for creating and restoring backups.
-    func backupPresentations(_ model: BackupModel) -> some View {
-        modifier(BackupPresentations(model: model))
+    func backupPresentations(_ model: BackupModel, handlesMenuCommands: Bool = true) -> some View {
+        modifier(BackupPresentations(model: model, handlesMenuCommands: handlesMenuCommands))
     }
 }

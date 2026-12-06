@@ -7,6 +7,7 @@ struct ContentView: View {
     @Environment(TimerCenter.self) private var timerCenter
     @Environment(ShoppingStore.self) private var shoppingStore
     @Environment(\.modelContext) private var modelContext
+    @Query private var recipes: [Recipe]
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     /// Lives here, not in the Options tab: a tab that is not shown is detached from the window,
     /// and on the Mac a file dialog presented from it left later sheets unable to close.
@@ -18,16 +19,21 @@ struct ContentView: View {
             Tab(.recipes, systemImage: "fork.knife", value: AppTab.recipes) {
                 RecipesView()
             }
+            .badge(MacSidebarBadge.count(recipes.count))
             Tab(.shopping, systemImage: "cart", value: AppTab.shopping) {
                 ShoppingListView()
             }
+            #if !targetEnvironment(macCatalyst)
             Tab(.options, systemImage: "gear", value: AppTab.options) {
                 OptionsView()
             }
             Tab(.about, systemImage: "info.circle", value: AppTab.about) {
                 AboutView()
             }
+            #endif
         }
+        .macSidebar()
+        .showcaseMacWindow()
         .environment(backup)
         .backupPresentations(backup)
         // Short notices sit above the tab bar, where they cover no toolbar buttons.

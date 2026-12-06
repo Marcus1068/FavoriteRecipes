@@ -119,7 +119,11 @@ struct OptionsView: View {
                     Label(.statistics, systemImage: "chart.bar")
                 }
             }
+            #if targetEnvironment(macCatalyst)
+            .navigationTitle(.settingsTitle)
+            #else
             .navigationTitle(.options)
+            #endif
             .alert(.sampleRecipesGeneratedTitle, isPresented: $generationDone) {
                 Button(.ok, role: .cancel) {}
             } message: {

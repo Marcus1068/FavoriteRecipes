@@ -76,6 +76,9 @@ struct FavoriteRecipesApp: App {
         }
         .modelContainer(sharedModelContainer)
         .commands {
+            #if targetEnvironment(macCatalyst)
+            MacAppCommands()
+            #endif
             // Keyboard shortcuts for iPad and Mac.
             CommandGroup(replacing: .newItem) {
                 Button(.newRecipeMenu, systemImage: "square.and.pencil") {
@@ -96,5 +99,22 @@ struct FavoriteRecipesApp: App {
                 }
             }
         }
+
+        #if targetEnvironment(macCatalyst)
+        // Settings and About are separate windows on the Mac. They never handle opened
+        // links or files; those always go to the main window.
+        WindowGroup(for: MacWindow.self) { $window in
+            if let window {
+                MacWindowContent(window: window)
+                    .environment(navigation)
+                    .environment(undoDelete)
+                    .environment(shoppingStore)
+                    .environment(timerCenter)
+                    .environment(cloudSync)
+            }
+        }
+        .modelContainer(sharedModelContainer)
+        .handlesExternalEvents(matching: [])
+        #endif
     }
 }

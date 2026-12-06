@@ -10,12 +10,35 @@ enum MacWindowManager {
     private static let userDefaultsKey = "mac.windowFrame"
     private static let autosaveName    = "FavoriteRecipesMain"
 
+    // MARK: - Settings and About windows
+
+    /// Sessions of the Settings and About windows. Their frames are fixed and never saved,
+    /// so they can't replace the main window's saved frame.
+    private static var auxiliarySessionIDs: Set<String> = []
+
+    static func isAuxiliary(_ scene: UIWindowScene) -> Bool {
+        auxiliarySessionIDs.contains(scene.session.persistentIdentifier)
+    }
+
+    /// Gives a Settings or About window its fixed size, centred on the screen.
+    static func configureAuxiliary(_ scene: UIWindowScene, size: CGSize) {
+        auxiliarySessionIDs.insert(scene.session.persistentIdentifier)
+        scene.sizeRestrictions?.minimumSize = size
+        scene.sizeRestrictions?.maximumSize = size
+        scene.sizeRestrictions?.allowsFullScreen = false
+        let screen = scene.screen.bounds
+        let frame = CGRect(x: (screen.width - size.width) / 2, y: (screen.height - size.height) / 3,
+                           width: size.width, height: size.height)
+        scene.requestGeometryUpdate(UIWindowScene.GeometryPreferences.Mac(systemFrame: frame), errorHandler: nil)
+    }
+
     // MARK: - Frame persistence
 
     /// Saves the current window frame.  Reads from `effectiveGeometry`,
     /// which is in the same coordinate space as the `systemFrame` we pass
     /// to `requestGeometryUpdate`.
     static func saveFrame(for scene: UIWindowScene) {
+        guard !isAuxiliary(scene) else { return }
         let frame = scene.effectiveGeometry.systemFrame
 
         guard frame.width >= minSize.width, frame.height >= minSize.height else { return }
@@ -58,6 +81,7 @@ enum MacWindowManager {
     /// changes automatically.  Uses safe selector checks — never crashes even
     /// if the API changes in a future SDK.
     static func registerNSWindowAutosave(for scene: UIWindowScene) {
+        guard !isAuxiliary(scene) else { return }
         guard let uiWindow = scene.windows.first else { return }
         let getSel = NSSelectorFromString("nsWindow")
         guard uiWindow.responds(to: getSel),
