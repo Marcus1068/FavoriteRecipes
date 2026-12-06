@@ -422,15 +422,45 @@ ingrédients,liste,repas,dîner,pâtisserie,minuteur,scanner,importer,sauvegarde
 
 ### Notes for App Review
 ```
-FavoriteRecipes needs no account or login.
+1. SCREEN RECORDING
+A screen recording, captured on a physical iPhone running the latest iOS version, is attached to the reply in App Store Connect. It begins with launching the app and shows the typical flow: creating a recipe, importing a recipe from a web page, opening the reading view, cooking mode with a step timer and its Live Activity, and the shopping list.
+FavoriteRecipes has no account registration or login, no user-generated content shared with other users, and no paid content. So the recording contains no such flows.
 
-To try the main features:
-1. Recipes tab: tap the "+" button. Choose "New Recipe" to type one in, or "Import from Web" and paste a link to a recipe page from a large recipe website; ingredients and steps are filled in automatically.
+2. PURPOSE AND TARGET AUDIENCE
+FavoriteRecipes is a personal recipe collection for home cooks. It solves the problem of recipes being scattered across websites, screenshots, notes and paper cards. Users keep all their recipes in one place, in a consistent and readable format, available on iPhone, iPad and Mac.
+The app provides:
+- Import of recipes from web pages, typed input, and photos of printed recipes
+- Ingredient amounts that scale with the number of servings and convert between metric and US units
+- A cooking mode that shows one step at a time, with timers and Live Activities
+- A shopping list built from the ingredients
+The target audience is anyone who cooks at home. The app is suitable for all ages (4+).
+
+3. SETUP AND MAIN FEATURES
+No account, login, or sample files are needed. The app works right after installation.
+1. Recipes tab: tap "+". Choose "New Recipe" to enter a recipe, or "Import from Web" and paste a link to a recipe page from a large recipe website. Ingredients and steps are filled in automatically.
 2. Tap a recipe card to open the reading view. Long-press a card for quick actions.
-3. In the reading view, start cooking mode. Steps that mention a time ("simmer for 10 minutes") show a timer button; starting it shows a Live Activity.
-4. Add a recipe to the shopping list from the card's menu, then open the Shopping tab. "Add to Reminders" asks for Reminders access.
+3. In the reading view, start cooking mode. Steps that mention a time (for example "simmer for 10 minutes") show a timer button. Starting the timer shows a Live Activity.
+4. From a recipe card's menu, add the recipe to the shopping list, then open the Shopping tab. "Add to Reminders" asks for Reminders access.
+5. Optional: in Options, back up all data to a ZIP file and restore it.
 
-Apple Intelligence features (tidying up scanned text) only appear on devices that support Apple Intelligence. Everything else works without it.
+4. EXTERNAL SERVICES
+The app uses no third-party services, SDKs, analytics, advertising, or authentication providers. It uses only Apple frameworks:
+- iCloud / CloudKit: syncs the user's recipes and shopping list through their private iCloud database. Without iCloud, data stays on the device.
+- Apple Intelligence (Foundation Models framework, on-device): optional tidying of recipe text and suggestions. It runs entirely on the device.
+- Vision framework (on-device): recognizes text in photos of printed recipes.
+- EventKit: adds shopping items to Reminders, only when the user asks for it.
+- ActivityKit, App Intents, Spotlight: Live Activities for timers, Shortcuts, and search.
+When the user imports a recipe, the app loads only the web page whose link the user entered, for that user's personal use. No data is sent to the developer or to anyone else.
 
-Recipes sync through the user's private iCloud database (CloudKit). Without iCloud, data is stored on the device only.
+5. REGIONAL DIFFERENCES
+The app works the same way in all regions. The only exception is the optional Apple Intelligence features. They appear only on devices and in regions and languages where Apple Intelligence is available. All other features work without them. The app is localized into English, German, Spanish, Italian, and French.
+
+6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not applicable. The app does not operate in a regulated industry and does not include protected third-party material. It ships with no recipe content. Users add their own recipes.
+
+7. IN-APP PURCHASES
+None. The app is free and has no In-App Purchases, subscriptions, or advertising.
+
+Website: https://marcus1068.github.io/FavoriteRecipes/
+Support: https://github.com/Marcus1068/FavoriteRecipes/blob/main/SUPPORT.md
 ```
