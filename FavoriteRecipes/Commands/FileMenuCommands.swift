@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// New recipe, imports, export and backup in the File menu.
+/// New recipe, imports, export, backup and printing in the File menu.
 struct FileMenuCommands: Commands {
     let navigation: AppNavigation
 
@@ -32,6 +32,13 @@ struct FileMenuCommands: Commands {
             Button(.restoreBackupMenu, systemImage: "clock.arrow.circlepath") {
                 navigation.request(.restoreBackup)
             }
+        }
+        CommandGroup(replacing: .printItem) {
+            Button(.printMenu, systemImage: "printer") {
+                if let recipe = target?.recipe { RecipePrinter.print(recipe) }
+            }
+            .keyboardShortcut("p")
+            .disabled(target == nil)
         }
     }
 }

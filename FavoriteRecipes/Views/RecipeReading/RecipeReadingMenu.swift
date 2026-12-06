@@ -23,6 +23,10 @@ struct RecipeReadingMenu: View {
 
             Section {
                 RecipeShareLinks(recipe: recipe)
+                Button(.printRecipe, systemImage: "printer") {
+                    RecipePrinter.print(recipe)
+                }
+                .accessibilityIdentifier("reading.print")
             }
         } label: {
             Label(.moreActions, systemImage: "ellipsis")
