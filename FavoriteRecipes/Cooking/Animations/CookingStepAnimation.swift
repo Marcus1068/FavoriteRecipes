@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The animation above a cooking step. It stays away when the setting is off, when the step
+/// The animation below a cooking step's text. It stays away when the setting is off, when the step
 /// names no known action, and when space is tight (large text, iPhone in landscape).
 /// With Reduce Motion it shows a still picture.
 struct CookingStepAnimation: View {
@@ -10,14 +10,14 @@ struct CookingStepAnimation: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.verticalSizeClass) private var verticalSizeClass
-    @ScaledMetric(relativeTo: .largeTitle) private var size: CGFloat = 110
+    @ScaledMetric(relativeTo: .largeTitle) private var size: CGFloat = 190
 
     var body: some View {
         if isEnabled, !dynamicTypeSize.isAccessibilitySize, verticalSizeClass != .compact,
            let action = CookingActionClassifier.action(in: step) {
             CookingActionView(
                 action: action,
-                size: min(size, 150),
+                size: min(size, 250),
                 isAnimating: !reduceMotion,
                 temperature: action == .oven ? CookingActionClassifier.ovenTemperature(in: step) : nil
             )

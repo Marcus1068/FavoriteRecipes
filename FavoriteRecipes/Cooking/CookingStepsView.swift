@@ -15,17 +15,18 @@ struct CookingStepsView: View {
             }
         } else {
             VStack {
-                CookingStepAnimation(step: model.steps[model.currentStep])
-                    .id(model.currentStep)
-                    .transition(.opacity.combined(with: .scale(scale: 0.8)))
-
                 TabView(selection: $model.currentStep) {
                     ForEach(model.steps.indices, id: \.self) { index in
                         ScrollView {
-                            Text(model.steps[index])
-                                .font(.title)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding()
+                            VStack(spacing: 0) {
+                                Text(model.steps[index])
+                                    .font(.title)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding()
+
+                                CookingStepAnimation(step: model.steps[index])
+                                    .padding(.top)
+                            }
                         }
                         .tag(index)
                     }
@@ -47,7 +48,6 @@ struct CookingStepsView: View {
                 CookingStepButtons(model: model)
                     .padding()
             }
-            .animation(.smooth, value: model.currentStep)
             .sensoryFeedback(.selection, trigger: model.currentStep)
         }
     }
