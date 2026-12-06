@@ -20,6 +20,7 @@ enum UITestSupport {
         defaults.removeObject(forKey: "recipeSort")
         defaults.removeObject(forKey: "unitSystem")
         defaults.set(false, forKey: "inspireMeIncludesFavorites")
+        defaults.removeObject(forKey: CookingAnimationSettings.key)
     }
 
     /// A shopping list that starts empty and is kept apart from the real one.

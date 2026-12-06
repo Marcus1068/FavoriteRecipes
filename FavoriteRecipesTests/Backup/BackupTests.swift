@@ -114,6 +114,7 @@ struct BackupTests: BackupTesting {
         let sourceDefaults = try makeDefaults()
         sourceDefaults.set("metric", forKey: "unitSystem")
         sourceDefaults.set(true, forKey: "inspireMeIncludesFavorites")
+        sourceDefaults.set(false, forKey: CookingAnimationSettings.key)
         let url = try await backup(of: source, shopping: sourceShopping, defaults: sourceDefaults)
 
         let shopping = try makeShopping()
@@ -136,6 +137,7 @@ struct BackupTests: BackupTesting {
         #expect(again.shoppingRecipesAdded == 0)
         #expect(defaults.string(forKey: "unitSystem") == "metric")
         #expect(defaults.bool(forKey: "inspireMeIncludesFavorites"))
+        #expect(defaults.object(forKey: CookingAnimationSettings.key) as? Bool == false)
     }
 
     // MARK: - Refused files

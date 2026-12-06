@@ -12,6 +12,7 @@ struct OptionsView: View {
     @State private var showConfirmDelete   = false
     @State private var generationDone      = false
     @AppStorage("inspireMeIncludesFavorites") private var inspireIncludesFavorites = false
+    @AppStorage(CookingAnimationSettings.key) private var cookingAnimations = CookingAnimationSettings.defaultValue
 
     var body: some View {
         let categoryCounts = recipes.reduce(into: [RecipeCategory: Int]()) { $0[$1.category, default: 0] += 1 }
@@ -27,6 +28,17 @@ struct OptionsView: View {
                     Label(.inspireMe, systemImage: "sparkles")
                 } footer: {
                     Text(.inspireMeFooter)
+                }
+
+                // MARK: Cooking Mode
+                Section {
+                    Toggle(isOn: $cookingAnimations) {
+                        Label(.cookingAnimationsToggle, systemImage: "play.circle")
+                    }
+                } header: {
+                    Label(.cookingMode, systemImage: "frying.pan")
+                } footer: {
+                    Text(.cookingAnimationsFooter)
                 }
 
                 // MARK: Introduction

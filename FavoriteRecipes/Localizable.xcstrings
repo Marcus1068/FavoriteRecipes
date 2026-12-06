@@ -3023,6 +3023,78 @@
         }
       }
     },
+    "cookingAnimationsFooter" : {
+      "extractionState" : "manual",
+      "comment" : "Options: footer under the cooking mode animation switch.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows a small animation for steps like chopping, boiling or baking. With Reduce Motion, the picture stays still."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt bei Schritten wie Schneiden, Kochen oder Backen eine kleine Animation. Mit „Bewegung reduzieren“ bleibt das Bild ruhig."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra una pequeña animación en pasos como cortar, hervir u hornear. Con «Reducir movimiento», la imagen se queda quieta."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra una piccola animazione per passaggi come tagliare, bollire o infornare. Con «Riduci movimento» l'immagine resta ferma."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche une petite animation pour les étapes comme couper, faire bouillir ou enfourner. Avec « Réduire les animations », l'image reste immobile."
+          }
+        }
+      }
+    },
+    "cookingAnimationsToggle" : {
+      "extractionState" : "manual",
+      "comment" : "Options: switch that turns the cooking mode animations on or off.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animate Steps"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schritte animieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animar pasos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anima i passaggi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animer les étapes"
+          }
+        }
+      }
+    },
     "cookingHistory" : {
       "extractionState" : "manual",
       "localizations" : {
