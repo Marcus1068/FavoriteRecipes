@@ -1,6 +1,6 @@
 # App Store texts
 
-Texts for App Store Connect. All five languages are up to date for version 1.0.15. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
+Texts for App Store Connect. All five languages are up to date for version 1.0.16. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
 
 ---
 
@@ -71,6 +71,7 @@ cookbook,ingredients,shopping list,grocery,meal,dinner,baking,kitchen,timer,scan
 • On iPad and Mac, the editor and the reading view open page-sized.
 • The About tab now links to the website, the support page and the source code on GitHub.
 • On iPhone, the iCloud status shows its title and Done button in full again.
+• The number of recipes now appears under "My Recipes", such as "12 recipes", or "3 of 12 recipes" while you search or filter.
 • Many smaller fixes and improvements.
 ```
 
@@ -148,6 +149,7 @@ kochbuch,zutaten,einkaufsliste,einkaufen,essen,gericht,abendessen,backen,küche,
 • Auf iPad und Mac öffnen sich Editor und Leseansicht seitengroß.
 • Der Info-Tab verlinkt jetzt auf die Website, die Support-Seite und den Quellcode auf GitHub.
 • Auf dem iPhone zeigt der iCloud-Status Titel und „Fertig“ wieder vollständig an.
+• Unter „Meine Rezepte“ steht jetzt die Anzahl deiner Rezepte, etwa „12 Rezepte“, oder „3 von 12 Rezepten“, während du suchst oder filterst.
 • Viele kleinere Fehlerbehebungen und Verbesserungen.
 ```
 
@@ -225,6 +227,7 @@ recetario,ingredientes,lista,supermercado,comida,cena,repostería,horno,temporiz
 • En iPad y Mac, el editor y la vista de lectura se abren a tamaño de página.
 • La pestaña Información ahora enlaza a la web, la página de soporte y el código fuente en GitHub.
 • En el iPhone, el estado de iCloud vuelve a mostrar completos el título y el botón OK.
+• Bajo «Mis recetas» aparece ahora el número de recetas, como «12 recetas», o «3 de 12 recetas» mientras buscas o filtras.
 • Muchas pequeñas correcciones y mejoras.
 ```
 
@@ -302,6 +305,7 @@ ricettario,ingredienti,lista,supermercato,pranzo,cena,dolci,forno,timer,scansion
 • Su iPad e Mac l'editor e la vista di lettura si aprono in formato pagina.
 • La scheda Info ora rimanda al sito web, alla pagina di supporto e al codice sorgente su GitHub.
 • Su iPhone lo stato di iCloud mostra di nuovo per intero il titolo e il pulsante Fine.
+• Sotto «Le mie ricette» ora compare il numero di ricette, ad esempio «12 ricette», oppure «3 di 12 ricette» mentre cerchi o filtri.
 • Molte piccole correzioni e migliorie.
 ```
 
@@ -379,6 +383,7 @@ ingrédients,liste,repas,dîner,pâtisserie,minuteur,scanner,importer,sauvegarde
 • Sur iPad et Mac, l'éditeur et la vue de lecture s'ouvrent au format page.
 • L'onglet À propos renvoie désormais au site web, à la page d'assistance et au code source sur GitHub.
 • Sur iPhone, l'état iCloud affiche de nouveau en entier son titre et le bouton Terminé.
+• Le nombre de recettes s'affiche désormais sous « Mes recettes », par exemple « 12 recettes », ou « 3 sur 12 recettes » pendant une recherche ou un filtre.
 • De nombreuses petites corrections et améliorations.
 ```
 
