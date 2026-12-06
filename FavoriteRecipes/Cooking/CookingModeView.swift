@@ -14,7 +14,12 @@ struct CookingModeView: View {
 
     init(recipe: Recipe) {
         self.recipe = recipe
-        _model = State(initialValue: CookingModel(recipe: recipe))
+        let model = CookingModel(recipe: recipe)
+        // The App Store screenshot shows the last step, the one in the oven.
+        if ShowcaseData.screen == .cooking {
+            model.currentStep = max(model.steps.count - 1, 0)
+        }
+        _model = State(initialValue: model)
         // Recipes without ingredients text go straight to the steps.
         let hasIngredients = !CookingParser.ingredients(from: recipe.ingredientsText).isEmpty
         _tab = State(initialValue: hasIngredients ? .ingredients : .steps)

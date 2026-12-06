@@ -94,6 +94,12 @@ struct CookingActionClassifierTests {
         #expect(CookingActionClassifier.action(in: "Abgießen und mit Pesto vermischen.") == .drain)
     }
 
+    @Test func aTemperatureAloneMeansTheOven() {
+        #expect(CookingActionClassifier.action(in: "Cuoci a 250 °C per 8 minuti.") == .oven)
+        #expect(CookingActionClassifier.action(in: "Faites cuire à 250 °C pendant 8 minutes.") == .oven)
+        #expect(CookingActionClassifier.action(in: "Frire à 180 °C.") == .fry)
+    }
+
     @Test func similarWordsAreNotActions() {
         #expect(CookingActionClassifier.action(in: "Tagliatelle mit Lachs") == nil)
         #expect(CookingActionClassifier.action(in: "Add four eggs.") == nil)

@@ -17,18 +17,8 @@ struct CookingStepsView: View {
             VStack {
                 TabView(selection: $model.currentStep) {
                     ForEach(model.steps.indices, id: \.self) { index in
-                        ScrollView {
-                            VStack(spacing: 0) {
-                                Text(model.steps[index])
-                                    .font(.title)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding()
-
-                                CookingStepAnimation(step: model.steps[index])
-                                    .padding(.top)
-                            }
-                        }
-                        .tag(index)
+                        CookingStepPage(step: model.steps[index])
+                            .tag(index)
                     }
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))

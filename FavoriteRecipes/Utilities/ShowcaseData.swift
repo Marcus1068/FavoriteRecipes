@@ -39,9 +39,9 @@ enum ShowcaseData {
             navigation.selectedTab = .shopping
         case .cooking:
             if let featured = recipes.first {
-                let length = Duration.seconds(600)
+                let length = Duration.seconds(480)
                     .formatted(.units(allowed: [.hours, .minutes, .seconds], width: .abbreviated))
-                _ = timers.start(seconds: 600, title: "\(featured.displayName) · \(length)")
+                _ = timers.start(seconds: 480, title: "\(featured.displayName) · \(length)")
             }
         default:
             break

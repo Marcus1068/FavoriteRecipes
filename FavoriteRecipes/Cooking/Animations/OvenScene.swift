@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// An oven glows inside and gives off rising heat, with the step's temperature beside it.
+/// An oven glows inside and gives off rising heat, with the step's temperature below it.
 struct OvenScene: View {
     let size: CGFloat
     let isAnimating: Bool
@@ -12,7 +12,7 @@ struct OvenScene: View {
             let time = AnimationClock.time(context.date, isAnimating: isAnimating)
             let glow = 0.5 + 0.5 * sin(time * 2.4)
 
-            HStack(alignment: .bottom) {
+            VStack(spacing: 0) {
                 ZStack {
                     // Behind the symbol, so it shines through the oven window.
                     Circle()
@@ -41,13 +41,12 @@ struct OvenScene: View {
 
                 if let temperature {
                     Text(verbatim: temperature)
-                        .font(.title2.bold())
+                        .font(.title.bold())
                         .monospacedDigit()
                         .foregroundStyle(.orange)
                         .fixedSize()
                 }
             }
-            .frame(height: size)
         }
     }
 }

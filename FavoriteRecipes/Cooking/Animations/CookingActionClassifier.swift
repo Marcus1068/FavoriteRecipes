@@ -5,7 +5,8 @@ import Foundation
 nonisolated enum CookingActionClassifier {
     /// The step's main action, or nil when no known action is mentioned.
     /// The oven wins whenever it is mentioned, because it runs for the whole step;
-    /// otherwise the action mentioned first.
+    /// otherwise the action mentioned first. A step that names no action but a temperature,
+    /// such as "Cuoci a 250 °C", is taken as baking.
     static func action(in step: String) -> CookingAction? {
         let text = fold(step)
         if firstMatch(of: .oven, in: text) != nil { return .oven }
@@ -16,7 +17,8 @@ nonisolated enum CookingActionClassifier {
             if let current = best, current.offset <= offset { continue }
             best = (action, offset)
         }
-        return best?.action
+        if let best { return best.action }
+        return text.firstMatch(of: temperaturePattern) != nil ? .oven : nil
     }
 
     /// An oven temperature in the step, such as "180 °C" or "350 °F".
