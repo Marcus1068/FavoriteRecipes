@@ -1,6 +1,6 @@
 # App Store texts
 
-Texts for App Store Connect. All five languages are up to date for version 1.0.16. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
+Texts for App Store Connect. All five languages are up to date for version 1.0.17. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
 
 ---
 
@@ -72,6 +72,7 @@ cookbook,ingredients,shopping list,grocery,meal,dinner,baking,kitchen,timer,scan
 • The About tab now links to the website, the support page and the source code on GitHub.
 • On iPhone, the iCloud status shows its title and Done button in full again.
 • The number of recipes now appears under "My Recipes", such as "12 recipes", or "3 of 12 recipes" while you search or filter.
+• Cooking mode now animates the steps: a knife chops, a pot boils, a pan sizzles, a spoon stirs and the oven glows, with small animations for kneading, whisking, draining and more. Works with recipes in all five languages. Turn it off in Options under "Animate Steps".
 • Many smaller fixes and improvements.
 ```
 
@@ -150,6 +151,7 @@ kochbuch,zutaten,einkaufsliste,einkaufen,essen,gericht,abendessen,backen,küche,
 • Der Info-Tab verlinkt jetzt auf die Website, die Support-Seite und den Quellcode auf GitHub.
 • Auf dem iPhone zeigt der iCloud-Status Titel und „Fertig“ wieder vollständig an.
 • Unter „Meine Rezepte“ steht jetzt die Anzahl deiner Rezepte, etwa „12 Rezepte“, oder „3 von 12 Rezepten“, während du suchst oder filterst.
+• Der Kochmodus animiert jetzt die Schritte: Ein Messer schneidet, ein Topf kocht, eine Pfanne brutzelt, ein Löffel rührt und der Backofen glüht, dazu kleine Animationen fürs Kneten, Schlagen, Abgießen und mehr. Funktioniert mit Rezepten in allen fünf Sprachen. Abschaltbar in den Optionen unter „Schritte animieren“.
 • Viele kleinere Fehlerbehebungen und Verbesserungen.
 ```
 
@@ -228,6 +230,7 @@ recetario,ingredientes,lista,supermercado,comida,cena,repostería,horno,temporiz
 • La pestaña Información ahora enlaza a la web, la página de soporte y el código fuente en GitHub.
 • En el iPhone, el estado de iCloud vuelve a mostrar completos el título y el botón OK.
 • Bajo «Mis recetas» aparece ahora el número de recetas, como «12 recetas», o «3 de 12 recetas» mientras buscas o filtras.
+• El modo cocina ahora anima los pasos: un cuchillo corta, una olla hierve, una sartén chisporrotea, una cuchara remueve y el horno brilla, con pequeñas animaciones para amasar, batir, escurrir y más. Funciona con recetas en los cinco idiomas. Se desactiva en Opciones, en «Animar pasos».
 • Muchas pequeñas correcciones y mejoras.
 ```
 
@@ -306,6 +309,7 @@ ricettario,ingredienti,lista,supermercato,pranzo,cena,dolci,forno,timer,scansion
 • La scheda Info ora rimanda al sito web, alla pagina di supporto e al codice sorgente su GitHub.
 • Su iPhone lo stato di iCloud mostra di nuovo per intero il titolo e il pulsante Fine.
 • Sotto «Le mie ricette» ora compare il numero di ricette, ad esempio «12 ricette», oppure «3 di 12 ricette» mentre cerchi o filtri.
+• La modalità cucina ora anima i passaggi: un coltello taglia, una pentola bolle, una padella sfrigola, un cucchiaio mescola e il forno si accende, con piccole animazioni per impastare, montare, scolare e altro. Funziona con ricette in tutte e cinque le lingue. Si disattiva in Opzioni, alla voce «Anima i passaggi».
 • Molte piccole correzioni e migliorie.
 ```
 
@@ -384,6 +388,7 @@ ingrédients,liste,repas,dîner,pâtisserie,minuteur,scanner,importer,sauvegarde
 • L'onglet À propos renvoie désormais au site web, à la page d'assistance et au code source sur GitHub.
 • Sur iPhone, l'état iCloud affiche de nouveau en entier son titre et le bouton Terminé.
 • Le nombre de recettes s'affiche désormais sous « Mes recettes », par exemple « 12 recettes », ou « 3 sur 12 recettes » pendant une recherche ou un filtre.
+• Le mode cuisine anime désormais les étapes : un couteau coupe, une casserole bout, une poêle grésille, une cuillère remue et le four rougeoie, avec de petites animations pour pétrir, fouetter, égoutter et plus encore. Fonctionne avec des recettes dans les cinq langues. Désactivable dans Options, sous « Animer les étapes ».
 • De nombreuses petites corrections et améliorations.
 ```
 
