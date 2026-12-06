@@ -4,6 +4,7 @@ import SwiftUI
 /// the status card (a popover on iPad and Mac, a sheet on iPhone).
 struct CloudSyncButton: View {
     @Environment(CloudSyncMonitor.self) private var monitor
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var isShowingStatus = false
 
     var body: some View {
@@ -23,8 +24,13 @@ struct CloudSyncButton: View {
         .accessibilityValue(Text(state.title))
         .accessibilityIdentifier("cloudSyncButton")
         .popover(isPresented: $isShowingStatus) {
+            // The size is only for the popover. On iPhone the popover becomes a sheet, where a
+            // minimum height taller than the detent pushes the title and Done button off the top.
+            let isPopover = horizontalSizeClass == .regular
             CloudSyncStatusView()
-                .frame(minWidth: 380, idealWidth: 400, minHeight: 560)
+                .frame(minWidth: isPopover ? 380 : nil,
+                       idealWidth: isPopover ? 400 : nil,
+                       minHeight: isPopover ? 560 : nil)
                 .presentationDetents([.medium, .large])
         }
     }
