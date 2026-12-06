@@ -18,6 +18,17 @@ struct RecipeCategoryGuessTests {
         Example(hints: [], name: "Kürbissuppe", expected: .soup),
         Example(hints: ["Cocktail"], name: "Mojito", expected: .drinks),
         Example(hints: [], name: "Spaghetti Carbonara", expected: .noodles),
+        Example(hints: [], name: "Chicken Caesar Salad", expected: .salad),
+        Example(hints: [], name: "Kartoffelsalat", expected: .salad),
+        Example(hints: [], name: "Insalata di riso", expected: .salad),
+        Example(hints: [], name: "Fluffy Pancakes", expected: .breakfast),
+        Example(hints: [], name: "Pfannkuchen", expected: .breakfast),
+        Example(hints: ["Frühstück"], name: "Rührei", expected: .breakfast),
+        Example(hints: [], name: "Bananenbrot", expected: .bread),
+        Example(hints: [], name: "Focaccia", expected: .bread),
+        Example(hints: [], name: "Tiramisu", expected: .dessert),
+        Example(hints: ["Postres"], name: "Arroz con leche", expected: .dessert),
+        Example(hints: [], name: "Flank Steak", expected: .meat),
         Example(hints: [], name: "Avocado Toast", expected: nil)
     ])
     func guessesCategories(example: Example) {

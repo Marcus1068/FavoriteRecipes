@@ -7,9 +7,13 @@ enum RecipeCategory: String, Codable, CaseIterable, Identifiable {
     case fish        = "Fish"
     case vegetarian  = "Vegetarian"
     case vegan       = "Vegan"
+    case salad       = "Salad"
+    case soup        = "Soup"
+    case bread       = "Bread"
+    case breakfast   = "Breakfast"
     case cake        = "Cake"
     case cookies     = "Cookies"
-    case soup        = "Soup"
+    case dessert     = "Dessert"
     case drinks      = "Drinks"
 
     var id: Self { self }
@@ -22,9 +26,13 @@ enum RecipeCategory: String, Codable, CaseIterable, Identifiable {
         case .fish:        .categoryFish
         case .vegetarian:  .categoryVegetarian
         case .vegan:       .categoryVegan
+        case .salad:       .categorySalad
+        case .soup:        .categorySoup
+        case .bread:       .categoryBread
+        case .breakfast:   .categoryBreakfast
         case .cake:        .categoryCake
         case .cookies:     .categoryCookies
-        case .soup:        .categorySoup
+        case .dessert:     .categoryDessert
         case .drinks:      .categoryDrinks
         }
     }
@@ -34,11 +42,15 @@ enum RecipeCategory: String, Codable, CaseIterable, Identifiable {
         case .meat:        "🥩"
         case .noodles:     "🍝"
         case .fish:        "🐟"
-        case .vegetarian:  "🥗"
+        case .vegetarian:  "🥦"
         case .vegan:       "🌱"
+        case .salad:       "🥗"
+        case .soup:        "🍲"
+        case .bread:       "🍞"
+        case .breakfast:   "🥞"
         case .cake:        "🎂"
         case .cookies:     "🍪"
-        case .soup:        "🍲"
+        case .dessert:     "🍨"
         case .drinks:      "🥤"
         }
     }
@@ -50,9 +62,13 @@ enum RecipeCategory: String, Codable, CaseIterable, Identifiable {
         case .fish:        .blue
         case .vegetarian:  .green
         case .vegan:       .mint
+        case .salad:       Color(red: 0.55, green: 0.72, blue: 0.15)
+        case .soup:        Color(red: 0.85, green: 0.55, blue: 0.15)
+        case .bread:       Color(red: 0.78, green: 0.60, blue: 0.35)
+        case .breakfast:   .yellow
         case .cake:        .pink
         case .cookies:     Color(red: 0.72, green: 0.45, blue: 0.20)
-        case .soup:        Color(red: 0.85, green: 0.55, blue: 0.15)
+        case .dessert:     .purple
         case .drinks:      .teal
         }
     }

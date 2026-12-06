@@ -129,7 +129,7 @@ extension ShowcaseData {
         Entry(
             image: "sample_margherita",
             name: ShowcaseLocalized(en: "Chicken Caesar Salad", de: "Caesar Salad mit Hähnchen", es: "Ensalada César con pollo", it: "Insalata Caesar con pollo", fr: "Salade César au poulet"),
-            category: .meat, rating: 4, isFavorite: true, servings: 2, prep: 15, cook: 10,
+            category: .salad, rating: 4, isFavorite: true, servings: 2, prep: 15, cook: 10,
             ingredients: ShowcaseLocalized(
                 en: "1 romaine lettuce\n2 chicken breasts\n50 g Parmesan\nCroutons",
                 de: "1 Römersalat\n2 Hähnchenbrüste\n50 g Parmesan\nCroutons",
@@ -173,7 +173,7 @@ extension ShowcaseData {
         Entry(
             image: "sample_mushroom_risotto",
             name: ShowcaseLocalized(en: "Eggs Benedict", de: "Eggs Benedict", es: "Huevos Benedict", it: "Uova alla Benedict", fr: "Œufs Bénédicte"),
-            category: .meat, rating: 4, servings: 2, prep: 10, cook: 15,
+            category: .breakfast, rating: 4, servings: 2, prep: 10, cook: 15,
             tags: ShowcaseLocalized(["brunch"]),
             ingredients: ShowcaseLocalized(
                 en: "4 eggs\n2 English muffins\n4 slices ham\n100 g butter",
@@ -211,7 +211,7 @@ extension ShowcaseData {
         Entry(
             image: "sample_tikka_masala",
             name: ShowcaseLocalized(en: "Breakfast Sandwich", de: "Frühstücks-Sandwich", es: "Sándwich de desayuno", it: "Panino per la colazione", fr: "Sandwich du petit-déjeuner"),
-            category: .meat, rating: 3, servings: 1, prep: 10,
+            category: .breakfast, rating: 3, servings: 1, prep: 10,
             tags: ShowcaseLocalized(["brunch"]),
             ingredients: ShowcaseLocalized(
                 en: "1 baguette\n2 eggs\n2 slices ham\nLettuce",

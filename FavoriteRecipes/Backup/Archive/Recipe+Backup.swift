@@ -49,7 +49,7 @@ extension Recipe {
     /// finds the recipes unchanged.
     func restore(_ backup: BackupRecipe, images: BackupImages) {
         name = backup.name
-        category = RecipeCategory(rawValue: backup.category) ?? .meat
+        category = RecipeCategory(rawValue: backup.category) ?? .fallback
         createdAt = backup.createdAt
         isFavorite = backup.isFavorite
         rating = min(5, max(0, backup.rating))

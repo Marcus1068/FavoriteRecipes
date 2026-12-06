@@ -27,7 +27,7 @@ extension RecipeFile {
     func makeDraft() -> Recipe {
         let recipe = Recipe(
             name: name.trimmingCharacters(in: .whitespacesAndNewlines),
-            category: RecipeCategory(rawValue: category) ?? .meat
+            category: RecipeCategory(rawValue: category) ?? .fallback
         )
         recipe.ingredientsType = IngredientsType(rawValue: ingredientsType) ?? .text
         recipe.ingredientsText = Self.cleaned(ingredientsText)

@@ -2,8 +2,8 @@ import FoundationModels
 
 /// Categories the language model may choose from; mirrors `RecipeCategory`.
 @Generable
-enum SuggestedCategory {
-    case meat, noodles, fish, vegetarian, vegan, cake, cookies, soup, drinks
+enum SuggestedCategory: CaseIterable {
+    case meat, noodles, fish, vegetarian, vegan, salad, soup, bread, breakfast, cake, cookies, dessert, drinks
 
     var recipeCategory: RecipeCategory {
         switch self {
@@ -12,9 +12,13 @@ enum SuggestedCategory {
         case .fish:       .fish
         case .vegetarian: .vegetarian
         case .vegan:      .vegan
+        case .salad:      .salad
+        case .soup:       .soup
+        case .bread:      .bread
+        case .breakfast:  .breakfast
         case .cake:       .cake
         case .cookies:    .cookies
-        case .soup:       .soup
+        case .dessert:    .dessert
         case .drinks:     .drinks
         }
     }
