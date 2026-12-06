@@ -15,6 +15,13 @@ struct FavoriteRecipesApp: App {
     @State private var cloudSync: CloudSyncMonitor
 
     init() {
+        #if DEBUG
+        // Developer tool: creates the full CloudKit schema in Development, then quits.
+        if CloudKitSchemaInitializer.isRequested {
+            CloudKitSchemaInitializer.runAndExit(for: [Recipe.self])
+        }
+        #endif
+
         let schema = Schema([Recipe.self])
         if UITestSupport.isActive { UITestSupport.prepareDefaults() }
         let prepared = UITestSupport.isActive
