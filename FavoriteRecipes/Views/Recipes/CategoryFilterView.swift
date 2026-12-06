@@ -24,8 +24,9 @@ struct CategoryFilterView: View {
                 }
             }
             .padding(.horizontal, 16)
+            .padding(.bottom, ScrollBarSpace.horizontal)
         }
-        .scrollIndicators(.hidden)
+        .scrollIndicatorsHiddenOnTouch()
         // Scroll content otherwise draws into the trailing safe area, where devices
         // with a side status column (e.g. iPhone Duo) cover the last visible chip.
         .clipped()

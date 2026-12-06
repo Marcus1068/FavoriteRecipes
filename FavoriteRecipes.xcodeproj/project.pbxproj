@@ -81,7 +81,6 @@
 		2CBA86FA30C629B700D9E8C8 /* Exceptions for "FavoriteRecipesQuickLook" folder in "FavoriteRecipesQuickLook" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				FavoriteRecipesQuickLook.entitlements,
 				Info.plist,
 			);
 			target = 2CBA86E630C629B600D9E8C8 /* FavoriteRecipesQuickLook */;

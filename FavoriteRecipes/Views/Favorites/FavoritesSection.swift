@@ -30,9 +30,9 @@ struct FavoritesSection: View {
                     }
                 }
                 .padding(.horizontal, 20)
-                .padding(.bottom, 4)
+                .padding(.bottom, max(4, ScrollBarSpace.horizontal))
             }
-            .scrollIndicators(.hidden)
+            .scrollIndicatorsHiddenOnTouch()
         }
     }
 }

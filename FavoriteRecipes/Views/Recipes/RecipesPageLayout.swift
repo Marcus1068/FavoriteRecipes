@@ -26,7 +26,7 @@ struct RecipesPageLayout<Content: View>: View {
                 .frame(height: visibleHeight > 0 ? max(visibleHeight, minimumHeight) : nil)
         }
         .scrollDisabled(!isShort)
-        .scrollIndicators(.hidden)
+        .scrollIndicatorsHiddenOnTouch()
         .scrollBounceBehavior(.basedOnSize)
         .onGeometryChange(for: CGFloat.self) { proxy in
             proxy.size.height
