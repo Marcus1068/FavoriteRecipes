@@ -1,6 +1,6 @@
 # App Store texts
 
-Texts for App Store Connect. English and German are up to date for version 1.0.14; Spanish, Italian and French still describe version 1.0. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
+Texts for App Store Connect. English and German are up to date for version 1.0.15; Spanish, Italian and French still describe version 1.0. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
 
 ---
 
@@ -70,6 +70,7 @@ cookbook,ingredients,shopping list,grocery,meal,dinner,baking,kitchen,timer,scan
 • Better on iPhone Duo: folding and unfolding keeps cooking mode, your place in the recipe and the search.
 • On iPad and Mac, the editor and the reading view open page-sized.
 • The About tab now links to the website, the support page and the source code on GitHub.
+• On iPhone, the iCloud status shows its title and Done button in full again.
 • Many smaller fixes and improvements.
 ```
 
@@ -146,6 +147,7 @@ kochbuch,zutaten,einkaufsliste,einkaufen,essen,gericht,abendessen,backen,küche,
 • Besser auf dem iPhone Duo: Beim Auf- und Zuklappen bleiben Kochmodus, deine Stelle im Rezept und die Suche erhalten.
 • Auf iPad und Mac öffnen sich Editor und Leseansicht seitengroß.
 • Der Info-Tab verlinkt jetzt auf die Website, die Support-Seite und den Quellcode auf GitHub.
+• Auf dem iPhone zeigt der iCloud-Status Titel und „Fertig“ wieder vollständig an.
 • Viele kleinere Fehlerbehebungen und Verbesserungen.
 ```
 
