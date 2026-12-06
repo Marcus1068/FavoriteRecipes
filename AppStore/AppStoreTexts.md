@@ -1,6 +1,6 @@
 # App Store texts
 
-Texts for App Store Connect. All five languages are up to date for version 1.0.20. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
+Texts for App Store Connect. All five languages are up to date for version 1.1. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
 
 ---
 
