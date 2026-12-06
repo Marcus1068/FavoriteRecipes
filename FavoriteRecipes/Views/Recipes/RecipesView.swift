@@ -140,6 +140,9 @@ struct RecipesView: View {
                 withAnimation(.carouselPaging(reduceMotion: reduceMotion)) { currentIndex = 0 }
             }
             .navigationTitle(.myRecipes)
+            .navigationSubtitle(
+                RecipeCountSummary(shown: favorites.count + regular.count, total: allRecipes.count).text
+            )
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
