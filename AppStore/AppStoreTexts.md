@@ -1,6 +1,6 @@
 # App Store texts
 
-Texts for App Store Connect. English and German are up to date for version 1.0.15; Spanish, Italian and French still describe version 1.0. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
+Texts for App Store Connect. All five languages are up to date for version 1.0.15. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
 
 ---
 
@@ -167,74 +167,65 @@ FavoriteRecipes
 
 ### Subtítulo
 ```
-Guarda recetas y cocina
+Recetas, cocina y compra
 ```
 
 ### Texto promocional
 ```
-Ahora en cinco idiomas. Importa recetas de cualquier web, escanea páginas de libros de cocina y cocina paso a paso con temporizadores en la pantalla bloqueada.
+Tu recetario personal: importa recetas de cualquier web, cocina paso a paso con temporizadores y compra con una sola lista. Nuevo: copias de seguridad en ZIP.
 ```
 
 ### Descripción
 ```
-FavoriteRecipes es tu recetario personal para iPhone, iPad y Mac. Reúne recetas de webs, libros de cocina y amigos, explóralas como bonitas tarjetas con foto y deja que la app te ayude mientras cocinas y haces la compra.
+FavoriteRecipes es tu recetario personal para iPhone, iPad y Mac. Reúne recetas de cualquier lugar, explóralas como tarjetas con foto y deja que la app te guíe mientras cocinas y haces la compra.
 
-REÚNE RECETAS DE CUALQUIER LUGAR
-• Importar de la web: pega un enlace o comparte una página desde Safari. Ingredientes, pasos, tiempos y raciones se rellenan solos.
-• Escanear: fotografía una página de un libro de cocina o una nota escrita a mano, o añade un PDF. El texto se reconoce en el propio dispositivo.
-• Apple Intelligence: en los dispositivos compatibles, el texto escaneado se ordena en ingredientes y pasos, con sugerencias de correcciones, título y categoría. Tú revisas cada cambio.
-• Archivos de receta: envía una receta con su foto por AirDrop, Mensajes o Mail. Al abrir el archivo, la receta se añade a la colección.
+REÚNE
+• Importa de cualquier web: pega un enlace o comparte una página desde Safari. Ingredientes, pasos, tiempos y raciones se rellenan solos.
+• Escanea páginas de libros de cocina, notas a mano o PDF. El texto se reconoce en el dispositivo y, en los dispositivos compatibles, Apple Intelligence lo ordena en ingredientes y pasos.
+• Comparte recetas con su foto por AirDrop, Mensajes o Mail.
 
-EXPLORA CON GUSTO
-• Desliza entre tus recetas como grandes tarjetas con foto.
-• Toca una tarjeta para ver la receta completa de un vistazo: foto, valoración, etiquetas, raciones, tiempos, ingredientes, pasos numerados, notas y fuente.
-• Tus favoritas tienen su propia fila, siempre a un toque.
-• Busca por nombre, ingredientes, notas y etiquetas. Filtra por categoría, valoración y etiqueta. Ordena por fecha, nombre, valoración o por la última vez que cocinaste.
-• ¿No sabes qué hacer? «Inspírame» elige una receta por ti.
+EXPLORA
+• Desliza entre grandes tarjetas con foto y ve una receta completa de un vistazo.
+• Ten tus favoritas a mano. Busca, filtra por categoría, valoración y etiqueta, y ordena como prefieras.
+• ¿No sabes qué cocinar? «Inspírame» elige un plato por ti.
 
-COCINA SIN ESTRÉS
+COCINA
 • El modo cocina muestra un paso cada vez en letra grande y mantiene la pantalla encendida.
-• Marca los ingredientes a medida que avanzas.
-• Ajusta cualquier receta al número de raciones que necesites y cambia entre unidades métricas e imperiales.
-• Los tiempos de un paso se convierten en temporizadores, con avisos y una Actividad en Directo en la pantalla bloqueada y en la Dynamic Island.
-• Anota cuándo cocinaste un plato, con una nota para la próxima vez.
+• Los tiempos de un paso se convierten en temporizadores, con una Actividad en Directo en la pantalla bloqueada y en la Dynamic Island.
+• Ajusta las raciones, cambia entre unidades métricas e imperiales y anota cuándo cocinaste un plato.
 
-COMPRA CON CABEZA
-• Pon varias recetas en una sola lista de la compra. Los ingredientes iguales se suman automáticamente.
-• Marca los productos en la tienda, comparte la lista o envíala a Recordatorios.
+COMPRA
+• Pon varias recetas en una sola lista de la compra. Los ingredientes iguales se suman.
+• La lista se sincroniza con iCloud en todos tus dispositivos o se envía a Recordatorios.
 
-HECHA PARA DISPOSITIVOS APPLE
-• Se sincroniza con iCloud entre iPhone, iPad y Mac.
-• Siri y Atajos: «Inspírame con FavoriteRecipes» o «Abre Carbonara en FavoriteRecipes».
-• Encuentra recetas en Spotlight.
-• Atajos de teclado en iPad y Mac.
-• Disponible en español, inglés, alemán, italiano y francés.
-• Accesible: VoiceOver, texto dinámico, reducción de movimiento y contraste claro.
+EN TODOS TUS DISPOSITIVOS
+• Sincronización con iCloud entre iPhone, iPad y Mac, con el estado en la barra de herramientas.
+• Hecha para el iPhone Duo, con atajos de teclado en iPad y Mac.
+• Siri, Atajos y Spotlight.
+• En español, inglés, alemán, italiano y francés.
+• VoiceOver, texto dinámico y reducción de movimiento.
 
-PRIVACIDAD DESDE EL PRINCIPIO
-Tus recetas se quedan en tus dispositivos y en tu propia cuenta de iCloud. El reconocimiento de texto y Apple Intelligence funcionan en el dispositivo. Sin cuenta, sin anuncios, sin rastreo.
+PRIVADA Y SEGURA
+• Sin cuenta, sin anuncios, sin rastreo. Tus recetas se quedan en tus dispositivos y en tu propio iCloud.
+• Guarda una copia de seguridad de todo en un archivo ZIP y restáurala con una vista previa de los cambios.
 ```
 
 ### Palabras clave
 ```
-receta,recetario,cocinar,ingredientes,lista de la compra,temporizador,cocina,repostería,cena,menú
+recetario,ingredientes,lista,supermercado,comida,cena,repostería,horno,temporizador,escanear,menú
 ```
 
 ### Novedades de esta versión
 ```
-FavoriteRecipes 1.0 es una gran actualización:
-
-• Importa recetas de webs, directamente desde Safari o con un atajo.
-• Escanea páginas de libros de cocina y PDF; en los dispositivos compatibles, Apple Intelligence los ordena en ingredientes y pasos.
-• Nueva vista de lectura: toca una tarjeta para ver la receta completa.
-• Modo cocina con temporizadores por paso y Actividad en Directo.
-• Ajusta las raciones y cambia de unidades.
-• Lista de la compra que suma ingredientes y se envía a Recordatorios.
-• Historial de cocina con notas.
-• Comparte recetas como archivo.
-• Siri, Atajos y Spotlight.
-• Ahora en español, inglés, alemán, italiano y francés.
-• Accesibilidad mejorada.
+• Copia de seguridad y restauración: guarda todas las recetas con fotos, la lista de la compra y tus ajustes en un archivo ZIP. Al restaurar, una vista previa muestra los cambios y tú decides qué pasa con las recetas modificadas. También en el menú Archivo del Mac y como acción de Atajos.
+• La lista de la compra ahora se sincroniza con iCloud entre tus dispositivos.
+• Un nuevo símbolo de iCloud en la barra de recetas muestra si todo está sincronizado.
+• Los temporizadores y las unidades ahora entienden recetas en español, italiano y francés, como «10 minutos», «mezz'ora» o «2 c. à s.».
+• Mejor en el iPhone Duo: al plegarlo y desplegarlo se mantienen el modo cocina, tu posición en la receta y la búsqueda.
+• En iPad y Mac, el editor y la vista de lectura se abren a tamaño de página.
+• La pestaña Información ahora enlaza a la web, la página de soporte y el código fuente en GitHub.
+• En el iPhone, el estado de iCloud vuelve a mostrar completos el título y el botón OK.
+• Muchas pequeñas correcciones y mejoras.
 ```
 
 ### URLs
@@ -253,74 +244,65 @@ FavoriteRecipes
 
 ### Sottotitolo
 ```
-Raccogli ricette e cucina
+Ricette, cucina e spesa
 ```
 
 ### Testo promozionale
 ```
-Ora in cinque lingue. Importa ricette da qualsiasi sito, scansiona pagine di libri di cucina e cucina passo dopo passo con i timer sulla schermata di blocco.
+Il tuo ricettario personale: importa ricette da qualsiasi sito, cucina passo dopo passo con i timer e fai la spesa con un'unica lista. Novità: backup in un file ZIP.
 ```
 
 ### Descrizione
 ```
-FavoriteRecipes è il tuo ricettario personale per iPhone, iPad e Mac. Raccogli ricette dal web, dai libri di cucina e dagli amici, sfogliale come belle schede con foto e lascia che l'app ti aiuti mentre cucini e fai la spesa.
+FavoriteRecipes è il tuo ricettario personale per iPhone, iPad e Mac. Raccogli ricette da ovunque, sfogliale come schede con foto e lascia che l'app ti guidi mentre cucini e fai la spesa.
 
-RACCOGLI RICETTE OVUNQUE
-• Importa dal web: incolla un link o condividi una pagina da Safari. Ingredienti, passaggi, tempi e porzioni vengono compilati per te.
-• Scansiona: fotografa la pagina di un libro di cucina o un appunto scritto a mano, oppure aggiungi un PDF. Il testo viene riconosciuto direttamente sul dispositivo.
-• Apple Intelligence: sui dispositivi compatibili, il testo scansionato viene diviso in ingredienti e passaggi, con suggerimenti di correzioni, titolo e categoria. Ogni modifica la controlli tu.
-• File di ricetta: invia una ricetta con la sua foto tramite AirDrop, Messaggi o Mail. Aprendo il file, la ricetta entra nella raccolta.
+RACCOGLI
+• Importa da qualsiasi sito: incolla un link o condividi una pagina da Safari. Ingredienti, passaggi, tempi e porzioni vengono compilati per te.
+• Scansiona pagine di libri di cucina, appunti scritti a mano o PDF. Il testo viene riconosciuto sul dispositivo e, sui dispositivi compatibili, Apple Intelligence lo ordina in ingredienti e passaggi.
+• Condividi le ricette con la loro foto tramite AirDrop, Messaggi o Mail.
 
-SFOGLIA CON PIACERE
-• Scorri le tue ricette come grandi schede con foto.
-• Tocca una scheda per vedere tutta la ricetta a colpo d'occhio: foto, valutazione, tag, porzioni, tempi, ingredienti, passaggi numerati, note e fonte.
-• I preferiti hanno una loro fila, sempre a portata di tocco.
-• Cerca per nome, ingredienti, note e tag. Filtra per categoria, valutazione e tag. Ordina per data, nome, valutazione o per l'ultima volta che hai cucinato.
-• Non sai cosa preparare? «Ispirami» sceglie una ricetta per te.
+SFOGLIA
+• Scorri grandi schede con foto e vedi un'intera ricetta a colpo d'occhio.
+• Tieni a portata di mano le preferite. Cerca, filtra per categoria, valutazione ed etichetta e ordina come preferisci.
+• Non sai cosa cucinare? «Ispirami» sceglie un piatto per te.
 
-CUCINA SENZA STRESS
-• La modalità cucina mostra un passaggio alla volta a caratteri grandi e tiene acceso lo schermo.
-• Spunta gli ingredienti man mano che procedi.
-• Adatta qualsiasi ricetta al numero di porzioni che ti serve e passa dalle unità metriche a quelle imperiali.
-• I tempi indicati in un passaggio diventano timer, con notifiche e un'Attività Live sulla schermata di blocco e nella Dynamic Island.
-• Annota quando hai cucinato un piatto, con una nota per la prossima volta.
+CUCINA
+• La modalità cucina mostra un passaggio alla volta a caratteri grandi e tiene lo schermo acceso.
+• I tempi di un passaggio diventano timer, con un'attività in tempo reale sulla schermata di blocco e nella Dynamic Island.
+• Adatta le porzioni, passa tra unità metriche e imperiali e annota quando hai cucinato un piatto.
 
-FAI LA SPESA CON INTELLIGENZA
-• Metti più ricette in un'unica lista della spesa. Gli ingredienti uguali vengono sommati automaticamente.
-• Spunta gli articoli al supermercato, condividi la lista o inviala a Promemoria.
+FAI LA SPESA
+• Metti più ricette in un'unica lista della spesa. Gli ingredienti uguali vengono sommati.
+• La lista si sincronizza con iCloud su tutti i tuoi dispositivi o finisce in Promemoria.
 
-PENSATA PER I DISPOSITIVI APPLE
-• Si sincronizza con iCloud tra iPhone, iPad e Mac.
-• Siri e Comandi Rapidi: «Ispirami con FavoriteRecipes» o «Apri Carbonara in FavoriteRecipes».
-• Trova le ricette con Spotlight.
-• Abbreviazioni da tastiera su iPad e Mac.
-• Disponibile in italiano, inglese, tedesco, spagnolo e francese.
-• Accessibile: VoiceOver, testo dinamico, riduzione del movimento e contrasto chiaro.
+SU TUTTI I TUOI DISPOSITIVI
+• Sincronizzazione iCloud tra iPhone, iPad e Mac, con lo stato nella barra degli strumenti.
+• Pensata per iPhone Duo, con abbreviazioni da tastiera su iPad e Mac.
+• Siri, Comandi Rapidi e Spotlight.
+• In italiano, inglese, tedesco, spagnolo e francese.
+• VoiceOver, Testo dinamico e Riduci movimento.
 
-PRIVACY FIN DALL'INIZIO
-Le tue ricette restano sui tuoi dispositivi e nel tuo account iCloud. Il riconoscimento del testo e Apple Intelligence funzionano sul dispositivo. Nessun account, nessuna pubblicità, nessun tracciamento.
+PRIVATA E SICURA
+• Nessun account, nessuna pubblicità, nessun tracciamento. Le tue ricette restano sui tuoi dispositivi e nel tuo iCloud.
+• Fai il backup di tutto in un file ZIP e ripristinalo con un'anteprima delle modifiche.
 ```
 
 ### Parole chiave
 ```
-ricetta,ricettario,cucinare,ingredienti,lista della spesa,timer,cucina,dolci,cena,menu,scansione
+ricettario,ingredienti,lista,supermercato,pranzo,cena,dolci,forno,timer,scansione,backup,menu,cibo
 ```
 
 ### Novità di questa versione
 ```
-FavoriteRecipes 1.0 è un grande aggiornamento:
-
-• Importa ricette dai siti web, direttamente da Safari o con un comando rapido.
-• Scansiona pagine di libri di cucina e PDF; sui dispositivi compatibili Apple Intelligence li divide in ingredienti e passaggi.
-• Nuova vista di lettura: tocca una scheda per vedere tutta la ricetta.
-• Modalità cucina con timer per ogni passaggio e Attività Live.
-• Adatta le porzioni e cambia unità di misura.
-• Lista della spesa che somma gli ingredienti e si invia a Promemoria.
-• Cronologia di cucina con note.
-• Condividi ricette come file.
-• Siri, Comandi Rapidi e Spotlight.
-• Ora in italiano, inglese, tedesco, spagnolo e francese.
-• Accessibilità migliorata.
+• Backup e ripristino: salva tutte le ricette con le foto, la lista della spesa e le tue impostazioni in un file ZIP. Durante il ripristino un'anteprima mostra le modifiche e tu decidi cosa succede alle ricette cambiate. Anche nel menu File del Mac e come azione di Comandi Rapidi.
+• La lista della spesa ora si sincronizza con iCloud tra i tuoi dispositivi.
+• Un nuovo simbolo iCloud nella barra delle ricette mostra se è tutto sincronizzato.
+• Timer e unità ora capiscono anche le ricette in spagnolo, italiano e francese, come «10 minutos», «mezz'ora» o «2 c. à s.».
+• Meglio su iPhone Duo: piegando e aprendo il dispositivo restano la modalità cucina, il punto della ricetta e la ricerca.
+• Su iPad e Mac l'editor e la vista di lettura si aprono in formato pagina.
+• La scheda Info ora rimanda al sito web, alla pagina di supporto e al codice sorgente su GitHub.
+• Su iPhone lo stato di iCloud mostra di nuovo per intero il titolo e il pulsante Fine.
+• Molte piccole correzioni e migliorie.
 ```
 
 ### URLs
@@ -339,74 +321,65 @@ FavoriteRecipes
 
 ### Sous-titre
 ```
-Vos recettes, du web au plat
+Recettes, cuisine et courses
 ```
 
 ### Texte promotionnel
 ```
-Désormais en cinq langues. Importez des recettes de n'importe quel site, scannez vos livres de cuisine et cuisinez pas à pas avec des minuteurs.
+Votre livre de recettes : importez depuis n'importe quel site, cuisinez pas à pas avec des minuteurs et faites vos courses avec une seule liste. Nouveau : sauvegarde ZIP.
 ```
 
 ### Description
 ```
-FavoriteRecipes est votre livre de cuisine personnel pour iPhone, iPad et Mac. Rassemblez des recettes du web, de vos livres de cuisine et de vos amis, parcourez-les sous forme de belles cartes illustrées et laissez l'app vous aider en cuisine comme pour les courses.
+FavoriteRecipes est votre livre de recettes personnel pour iPhone, iPad et Mac. Rassemblez des recettes de partout, parcourez-les sous forme de cartes avec photo et laissez l'app vous guider en cuisine et pendant les courses.
 
-RASSEMBLEZ VOS RECETTES
-• Importer depuis le web : collez un lien ou partagez une page depuis Safari. Ingrédients, étapes, temps et nombre de portions sont remplis pour vous.
-• Scanner : photographiez une page de livre de cuisine ou une note manuscrite, ou ajoutez un PDF. Le texte est reconnu directement sur l'appareil.
-• Apple Intelligence : sur les appareils compatibles, le texte scanné est réparti en ingrédients et en étapes, avec des suggestions de corrections, de titre et de catégorie. Vous validez chaque modification.
-• Fichiers de recette : envoyez une recette et sa photo par AirDrop, Messages ou Mail. En ouvrant le fichier, la recette rejoint la collection.
+RASSEMBLER
+• Importez depuis n'importe quel site : collez un lien ou partagez une page depuis Safari. Ingrédients, étapes, temps et portions sont remplis pour vous.
+• Scannez des pages de livres de cuisine, des notes manuscrites ou des PDF. Le texte est reconnu sur l'appareil et, sur les appareils compatibles, Apple Intelligence le range en ingrédients et étapes.
+• Partagez vos recettes avec leur photo par AirDrop, Messages ou Mail.
 
-PARCOUREZ AVEC PLAISIR
-• Faites défiler vos recettes sous forme de grandes cartes illustrées.
-• Touchez une carte pour voir toute la recette d'un coup d'œil : photo, note, tags, portions, temps, ingrédients, étapes numérotées, remarques et source.
-• Vos favoris ont leur propre rangée, toujours à portée de doigt.
-• Recherchez par nom, ingrédients, remarques et tags. Filtrez par catégorie, note et tag. Triez par date, nom, note ou dernière préparation.
-• En panne d'idées ? « Inspirez-moi » choisit une recette pour vous.
+PARCOURIR
+• Faites défiler de grandes cartes avec photo et voyez une recette entière d'un coup d'œil.
+• Gardez vos favorites à portée de main. Cherchez, filtrez par catégorie, note et étiquette, et triez comme vous le souhaitez.
+• Pas d'idée ? « Inspirez-moi » choisit un plat pour vous.
 
-CUISINEZ SEREINEMENT
+CUISINER
 • Le mode cuisine affiche une étape à la fois en grands caractères et garde l'écran allumé.
-• Cochez les ingrédients au fur et à mesure.
-• Adaptez chaque recette au nombre de portions voulu et passez des unités métriques aux unités impériales.
-• Les durées indiquées dans une étape deviennent des minuteurs, avec notifications et une Activité en direct sur l'écran verrouillé et dans la Dynamic Island.
-• Notez quand vous avez préparé un plat, avec une remarque pour la prochaine fois.
+• Les durées d'une étape deviennent des minuteurs, avec une activité en direct sur l'écran verrouillé et dans la Dynamic Island.
+• Adaptez les portions, passez des unités métriques aux unités impériales et notez quand vous avez cuisiné un plat.
 
-FAITES VOS COURSES MALIN
-• Ajoutez plusieurs recettes à une seule liste de courses. Les ingrédients identiques sont additionnés automatiquement.
-• Cochez les articles au magasin, partagez la liste ou envoyez-la dans Rappels.
+FAIRE LES COURSES
+• Mettez plusieurs recettes sur une seule liste de courses. Les ingrédients identiques sont additionnés.
+• La liste se synchronise via iCloud sur tous vos appareils ou part dans Rappels.
 
-CONÇUE POUR LES APPAREILS APPLE
-• Synchronisation iCloud entre iPhone, iPad et Mac.
-• Siri et Raccourcis : « Inspire-moi avec FavoriteRecipes » ou « Ouvre Carbonara dans FavoriteRecipes ».
-• Retrouvez vos recettes dans Spotlight.
-• Raccourcis clavier sur iPad et Mac.
-• Disponible en français, anglais, allemand, espagnol et italien.
-• Accessible : VoiceOver, Taille dynamique du texte, Réduire les animations et contrastes nets.
+SUR TOUS VOS APPAREILS
+• Synchronisation iCloud entre iPhone, iPad et Mac, avec l'état dans la barre d'outils.
+• Conçue pour l'iPhone Duo, avec des raccourcis clavier sur iPad et Mac.
+• Siri, Raccourcis et Spotlight.
+• En français, anglais, allemand, espagnol et italien.
+• VoiceOver, Taille du texte dynamique et Réduire les animations.
 
-LA CONFIDENTIALITÉ D'ABORD
-Vos recettes restent sur vos appareils et dans votre propre compte iCloud. La reconnaissance de texte et Apple Intelligence fonctionnent sur l'appareil. Pas de compte, pas de publicité, pas de suivi.
+PRIVÉE ET SÛRE
+• Pas de compte, pas de publicité, pas de suivi. Vos recettes restent sur vos appareils et dans votre propre iCloud.
+• Sauvegardez tout dans un fichier ZIP et restaurez-le avec un aperçu des changements.
 ```
 
 ### Mots-clés
 ```
-recette,livre de cuisine,cuisiner,ingrédients,liste de courses,minuteur,cuisine,pâtisserie,repas
+ingrédients,liste,repas,dîner,pâtisserie,minuteur,scanner,importer,sauvegarde,menu,épicerie,plat
 ```
 
 ### Nouveautés de cette version
 ```
-FavoriteRecipes 1.0 est une mise à jour majeure :
-
-• Importez des recettes depuis des sites web, directement depuis Safari ou avec un raccourci.
-• Scannez des pages de livres de cuisine et des PDF ; sur les appareils compatibles, Apple Intelligence les répartit en ingrédients et en étapes.
-• Nouvelle vue de lecture : touchez une carte pour voir toute la recette.
-• Mode cuisine avec minuteurs par étape et Activité en direct.
-• Adaptez les portions et changez d'unités.
-• Liste de courses qui additionne les ingrédients et s'envoie dans Rappels.
-• Historique de cuisine avec remarques.
-• Partagez des recettes sous forme de fichier.
-• Siri, Raccourcis et Spotlight.
-• Désormais en français, anglais, allemand, espagnol et italien.
-• Accessibilité améliorée.
+• Sauvegarde et restauration : enregistrez toutes les recettes avec leurs photos, la liste de courses et vos réglages dans un fichier ZIP. Lors de la restauration, un aperçu montre les changements et vous décidez du sort des recettes modifiées. Aussi dans le menu Fichier du Mac et comme action Raccourcis.
+• La liste de courses se synchronise désormais via iCloud entre vos appareils.
+• Un nouveau symbole iCloud dans la barre des recettes indique si tout est synchronisé.
+• Les minuteurs d'étape et les unités comprennent désormais les recettes en espagnol, italien et français, comme « 10 minutos », « mezz'ora » ou « 2 c. à s. ».
+• Mieux sur l'iPhone Duo : quand vous le pliez ou le dépliez, le mode cuisine, votre position dans la recette et la recherche sont conservés.
+• Sur iPad et Mac, l'éditeur et la vue de lecture s'ouvrent au format page.
+• L'onglet À propos renvoie désormais au site web, à la page d'assistance et au code source sur GitHub.
+• Sur iPhone, l'état iCloud affiche de nouveau en entier son titre et le bouton Terminé.
+• De nombreuses petites corrections et améliorations.
 ```
 
 ### URLs
