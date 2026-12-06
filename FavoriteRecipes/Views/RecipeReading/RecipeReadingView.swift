@@ -12,6 +12,7 @@ struct RecipeReadingView: View {
     var isInWindow = false
 
     @Environment(\.dismiss) private var dismiss
+    private let appModels = AppModels()
     @State private var isEditing = false
     @State private var recipeToCook: Recipe?
     @State private var scrollTracker = ReadingScrollTracker()
@@ -122,7 +123,9 @@ struct RecipeReadingView: View {
         // Room for a whole recipe on iPad and the Mac; on iPhone it stays a full-height sheet.
         .presentationSizing(.page)
         .sheet(isPresented: $isEditing, onDismiss: closeIfDeleted) {
+            // Handed on explicitly: on the Mac this nested sheet doesn't inherit them.
             RecipeDetailView(recipe: recipe)
+                .environment(appModels)
         }
         .cookingModeCover(item: $recipeToCook)
         .recipeCommands(RecipeCommandTarget(
@@ -134,6 +137,7 @@ struct RecipeReadingView: View {
         ), isActive: !isEditing && recipeToCook == nil)
         .task {
             if ShowcaseData.screen == .cooking && !isInWindow { recipeToCook = recipe }
+            if ShowcaseData.screen == .editor && !isInWindow { isEditing = true }
         }
         .tracksPresentation(isEnabled: !isInWindow)
     }

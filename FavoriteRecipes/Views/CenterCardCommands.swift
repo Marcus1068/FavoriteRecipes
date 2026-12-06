@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Makes the carousel's centre card the recipe of the Recipe menu.
+/// Makes the carousel's centre card, or the recipe selected in the grid, the recipe of the Recipe menu.
 struct CenterCardCommands: ViewModifier {
     let recipe: Recipe?
     let isActive: Bool

@@ -13,7 +13,7 @@ enum ShowcaseData {
     /// through the app (Mac): `-ui-showcase-screen reading|cooking|shopping`, and on the Mac
     /// also `settings|about` for the Settings and About windows.
     enum Screen: String {
-        case reading, cooking, shopping, settings, about
+        case reading, cooking, editor, shopping, settings, about
     }
 
     static var screen: Screen? {
@@ -24,7 +24,7 @@ enum ShowcaseData {
     }
 
     /// Whether the recipes screen should open the featured recipe on launch.
-    static var opensRecipe: Bool { screen == .reading || screen == .cooking }
+    static var opensRecipe: Bool { screen == .reading || screen == .cooking || screen == .editor }
 
     /// Fills the shopping list with the first two recipes, starts a timer for the cooking
     /// screen and picks the tab to show.

@@ -5,6 +5,7 @@ struct ViewMenuCommands: Commands {
     let navigation: AppNavigation
 
     @FocusedBinding(\.recipeFilter) private var filter
+    @AppStorage(RecipeLayout.storageKey) private var layout = RecipeLayout.carousel
     @FocusedValue(\.recipesScreen) private var screen
 
     var body: some Commands {
@@ -15,6 +16,16 @@ struct ViewMenuCommands: Commands {
                 .keyboardShortcut("2")
 
             Divider()
+
+            if RecipeLayout.isGridAvailable {
+                Picker(.recipeLayout, selection: $layout) {
+                    ForEach(RecipeLayout.allCases) { layout in
+                        Label(layout.localizedName, systemImage: layout.systemImage).tag(layout)
+                    }
+                }
+                .pickerStyle(.inline)
+                Divider()
+            }
 
             Button(.searchMenu, systemImage: "magnifyingglass") { screen?.focusSearch() }
                 .keyboardShortcut("f")

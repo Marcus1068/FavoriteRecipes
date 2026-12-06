@@ -5,6 +5,7 @@ struct RecipesView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(AppNavigation.self) private var navigation
     @AppStorage("inspireMeIncludesFavorites") private var inspireIncludesFavorites = false
+    @AppStorage(RecipeLayout.storageKey) private var storedLayout = RecipeLayout.carousel
     @Environment(\.horizontalSizeClass) private var hSizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -39,6 +40,11 @@ struct RecipesView: View {
     /// Recipes Inspire Me may pick from; favorites only if enabled in Options.
     var inspirationCandidates: [Recipe] {
         inspireIncludesFavorites ? regularRecipes + favoriteRecipes : regularRecipes
+    }
+
+    /// The grid instead of the favorites strip and carousel (Mac only).
+    private var isShowingGrid: Bool {
+        RecipeLayout.effective(storedLayout) == .grid
     }
 
     // MARK: - Body
@@ -100,6 +106,13 @@ struct RecipesView: View {
                             inspirationCandidates: inspirationCandidates,
                             onPick: show
                         )
+                    } else if isShowingGrid {
+                        // Favorites first; the grid marks them with a heart.
+                        RecipeGridView(
+                            recipes: favorites + regular,
+                            inspirationCandidates: inspirationCandidates,
+                            onPick: show
+                        )
                     } else {
                         // Favorites strip — fixed ~150 pt, horizontal scroll inside
                         if !favorites.isEmpty {
@@ -151,6 +164,11 @@ struct RecipesView: View {
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     CloudSyncButton()
+                }
+                if RecipeLayout.isGridAvailable {
+                    ToolbarItem(placement: .primaryAction) {
+                        RecipeLayoutPicker(layout: $storedLayout)
+                    }
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Menu {
@@ -231,8 +249,8 @@ struct RecipesView: View {
     /// Scrolls the carousel to the recipe, or opens it if it isn't in the carousel
     /// (a favorite, or hidden by the current filter or search).
     private func show(_ recipe: Recipe) {
-        if dynamicTypeSize.isAccessibilitySize {
-            // The list has no carousel position to scroll to.
+        if dynamicTypeSize.isAccessibilitySize || isShowingGrid {
+            // The list and the grid have no carousel position to scroll to.
             openedRecipe = recipe
         } else if let index = regularRecipes.firstIndex(where: { $0.id == recipe.id }) {
             withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.50, dampingFraction: 0.62)) {

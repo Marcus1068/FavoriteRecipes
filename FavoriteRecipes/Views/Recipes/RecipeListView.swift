@@ -10,7 +10,6 @@ struct RecipeListView: View {
 
     @Environment(\.modelContext) private var modelContext
     @Environment(UndoDeleteModel.self) private var undoDelete
-    @Environment(ShoppingStore.self) private var shoppingStore
     @State private var recipeToEdit: Recipe?
     @State private var copyToEdit: Recipe?
     @State private var recipeToRead: Recipe?
@@ -37,22 +36,13 @@ struct RecipeListView: View {
                             .tint(.orange)
                     }
                     .contextMenu {
-                        Button(
-                            recipe.isFavorite ? .removeFromFavorites : .addToFavorites,
-                            systemImage: recipe.isFavorite ? "heart.slash" : "heart"
-                        ) { recipe.isFavorite.toggle() }
-                        Button(.cookingMode, systemImage: "frying.pan") { recipeToCook = recipe }
-                        Button(.addToShoppingList, systemImage: "cart.badge.plus") {
-                            shoppingStore.add(recipe.shoppingRecipe)
-                        }
-                        Button(.editRecipe, systemImage: "pencil") { recipeToEdit = recipe }
-                        Button(.duplicate, systemImage: "plus.square.on.square") {
-                            copyToEdit = recipe.duplicateDraft
-                        }
-                        Divider()
-                        Button(.deleteRecipe, systemImage: "trash", role: .destructive) {
-                            recipeToDelete = recipe
-                        }
+                        RecipeActionsMenu(
+                            recipe: recipe,
+                            onCook: { recipeToCook = recipe },
+                            onEdit: { recipeToEdit = recipe },
+                            onDuplicate: { copyToEdit = recipe.duplicateDraft },
+                            onDelete: { recipeToDelete = recipe }
+                        )
                     }
             }
         }
