@@ -464,3 +464,48 @@ None. The app is free and has no In-App Purchases, subscriptions, or advertising
 Website: https://marcus1068.github.io/FavoriteRecipes/
 Support: https://github.com/Marcus1068/FavoriteRecipes/blob/main/SUPPORT.md
 ```
+
+### Notes for App Review – Deutsch (nur zur Referenz, App Review erhält die englische Fassung)
+```
+1. BILDSCHIRMAUFNAHME
+Eine Bildschirmaufnahme, aufgenommen auf einem echten iPhone mit der neuesten iOS-Version, ist der Antwort in App Store Connect beigefügt. Sie beginnt mit dem Start der App und zeigt den typischen Ablauf: ein Rezept anlegen, ein Rezept von einer Webseite importieren, die Leseansicht öffnen, den Kochmodus mit einem Schritt-Timer und seiner Live Activity sowie die Einkaufsliste.
+FavoriteRecipes hat keine Registrierung und keine Anmeldung, keine Inhalte, die mit anderen Nutzern geteilt werden, und keine kostenpflichtigen Inhalte. Deshalb enthält die Aufnahme keine solchen Abläufe.
+
+2. ZWECK UND ZIELGRUPPE
+FavoriteRecipes ist eine persönliche Rezeptsammlung für alle, die zu Hause kochen. Sie löst das Problem, dass Rezepte über Webseiten, Screenshots, Notizen und Karteikarten verstreut sind. Nutzer haben alle Rezepte an einem Ort, einheitlich und gut lesbar, auf iPhone, iPad und Mac.
+Die App bietet:
+- Import von Rezepten aus Webseiten, per Eingabe und aus Fotos gedruckter Rezepte
+- Zutatenmengen, die sich der Portionenzahl anpassen und zwischen metrischen und US-Einheiten umrechnen
+- Einen Kochmodus, der einen Schritt nach dem anderen zeigt, mit Timern und Live Activities
+- Eine Einkaufsliste aus den Zutaten
+Die Zielgruppe sind alle, die zu Hause kochen. Die App ist für alle Altersgruppen geeignet (4+).
+
+3. EINRICHTUNG UND HAUPTFUNKTIONEN
+Es sind kein Konto, keine Anmeldung und keine Beispieldateien nötig. Die App funktioniert direkt nach der Installation.
+1. Tab „Rezepte“: auf „+“ tippen. „Neues Rezept“ wählen, um ein Rezept einzugeben, oder „Aus dem Web importieren“ und einen Link zu einer Rezeptseite einer großen Rezept-Website einfügen. Zutaten und Schritte werden automatisch ausgefüllt.
+2. Auf eine Rezeptkarte tippen, um die Leseansicht zu öffnen. Lange auf eine Karte drücken für Schnellaktionen.
+3. In der Leseansicht den Kochmodus starten. Schritte mit einer Zeitangabe (etwa „10 Minuten köcheln“) zeigen eine Timer-Taste. Ein gestarteter Timer zeigt eine Live Activity.
+4. Über das Menü einer Rezeptkarte das Rezept zur Einkaufsliste hinzufügen und dann den Tab „Einkauf“ öffnen. „Zu Erinnerungen hinzufügen“ fragt nach dem Zugriff auf Erinnerungen.
+5. Optional: In den Optionen alle Daten als ZIP-Datei sichern und wiederherstellen.
+
+4. EXTERNE DIENSTE
+Die App nutzt keine Dienste oder SDKs von Drittanbietern, keine Analyse, keine Werbung und keine Anmeldedienste. Sie nutzt nur Frameworks von Apple:
+- iCloud / CloudKit: synchronisiert Rezepte und Einkaufsliste über die private iCloud-Datenbank des Nutzers. Ohne iCloud bleiben die Daten auf dem Gerät.
+- Apple Intelligence (Foundation Models, auf dem Gerät): optionales Aufräumen von Rezepttexten und Vorschläge. Läuft vollständig auf dem Gerät.
+- Vision (auf dem Gerät): erkennt Text in Fotos gedruckter Rezepte.
+- EventKit: überträgt Einkaufsartikel in Erinnerungen, nur wenn der Nutzer es möchte.
+- ActivityKit, App Intents, Spotlight: Live Activities für Timer, Kurzbefehle und Suche.
+Beim Import lädt die App nur die Webseite, deren Link der Nutzer eingegeben hat, für dessen persönlichen Gebrauch. Es werden keine Daten an den Entwickler oder an andere gesendet.
+
+5. REGIONALE UNTERSCHIEDE
+Die App funktioniert in allen Regionen gleich. Einzige Ausnahme sind die optionalen Apple-Intelligence-Funktionen. Sie erscheinen nur auf Geräten und in Regionen und Sprachen, in denen Apple Intelligence verfügbar ist. Alle anderen Funktionen arbeiten ohne sie. Die App ist auf Englisch, Deutsch, Spanisch, Italienisch und Französisch lokalisiert.
+
+6. REGULIERTE BRANCHE / GESCHÜTZTE INHALTE DRITTER
+Trifft nicht zu. Die App gehört zu keiner regulierten Branche und enthält keine geschützten Inhalte Dritter. Sie wird ohne Rezepte ausgeliefert. Die Nutzer fügen ihre eigenen Rezepte hinzu.
+
+7. IN-APP-KÄUFE
+Keine. Die App ist kostenlos und hat keine In-App-Käufe, keine Abos und keine Werbung.
+
+Website: https://marcus1068.github.io/FavoriteRecipes/de/
+Support: https://github.com/Marcus1068/FavoriteRecipes/blob/main/SUPPORT.de.md
+```
