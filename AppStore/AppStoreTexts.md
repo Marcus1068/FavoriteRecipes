@@ -80,6 +80,8 @@ cookbook,ingredients,shopping list,grocery,meal,dinner,baking,kitchen,timer,scan
 • Print recipes with photo, ingredients, steps and notes, from the recipe's More menu or with ⌘P on the Mac.
 • Quick Look previews recipe files in the Finder and the Files app before you import them.
 • Fixed a crash on the Mac when editing a recipe from the open recipe.
+• Recipe sheets on the Mac now fit inside the window, even when it is small.
+• The stirring animation shown while a recipe is added uses far less energy, on iPhone, iPad and Mac.
 • Many smaller fixes and improvements.
 ```
 
@@ -166,6 +168,8 @@ kochbuch,zutaten,einkaufsliste,einkaufen,essen,gericht,abendessen,backen,küche,
 • Rezepte drucken, mit Foto, Zutaten, Schritten und Notizen, über das Mehr-Menü des Rezepts oder auf dem Mac mit ⌘P.
 • Quick Look zeigt Rezeptdateien im Finder und in der Dateien-App als Vorschau, bevor du sie importierst.
 • Ein Absturz auf dem Mac beim Bearbeiten aus dem geöffneten Rezept ist behoben.
+• Rezeptblätter passen auf dem Mac jetzt ins Fenster, auch wenn es klein ist.
+• Die Rühr-Animation beim Hinzufügen eines Rezepts braucht deutlich weniger Energie, auf iPhone, iPad und Mac.
 • Viele kleinere Fehlerbehebungen und Verbesserungen.
 ```
 
@@ -252,6 +256,8 @@ recetario,ingredientes,lista,supermercado,comida,cena,repostería,horno,temporiz
 • Imprime recetas con foto, ingredientes, pasos y notas, desde el menú Más de la receta o con ⌘P en el Mac.
 • Vista Rápida muestra los archivos de receta en el Finder y en la app Archivos antes de importarlos.
 • Corregido un cierre inesperado en el Mac al editar desde la receta abierta.
+• En el Mac, las hojas de receta ahora caben en la ventana, aunque sea pequeña.
+• La animación de remover al añadir una receta consume mucha menos energía, en iPhone, iPad y Mac.
 • Muchas pequeñas correcciones y mejoras.
 ```
 
@@ -338,6 +344,8 @@ ricettario,ingredienti,lista,supermercato,pranzo,cena,dolci,forno,timer,scansion
 • Stampa le ricette con foto, ingredienti, passaggi e note, dal menu Altro della ricetta o con ⌘P sul Mac.
 • Quick Look mostra l'anteprima dei file ricetta nel Finder e nell'app File prima di importarli.
 • Risolto un arresto anomalo sul Mac durante la modifica dalla ricetta aperta.
+• Sul Mac i fogli delle ricette ora entrano nella finestra, anche quando è piccola.
+• L'animazione del mescolare quando aggiungi una ricetta consuma molta meno energia, su iPhone, iPad e Mac.
 • Tante piccole correzioni e miglioramenti.
 ```
 
@@ -424,6 +432,8 @@ ingrédients,liste,repas,dîner,pâtisserie,minuteur,scanner,importer,sauvegarde
 • Imprimez vos recettes avec photo, ingrédients, étapes et notes, depuis le menu Plus de la recette ou avec ⌘P sur Mac.
 • Coup d'œil affiche un aperçu des fichiers de recette dans le Finder et l'app Fichiers avant de les importer.
 • Correction d'un plantage sur Mac lors de la modification depuis la recette ouverte.
+• Sur Mac, les feuilles de recette tiennent désormais dans la fenêtre, même petite.
+• L'animation de mélange lors de l'ajout d'une recette consomme beaucoup moins d'énergie, sur iPhone, iPad et Mac.
 • De nombreuses petites corrections et améliorations.
 ```
 
