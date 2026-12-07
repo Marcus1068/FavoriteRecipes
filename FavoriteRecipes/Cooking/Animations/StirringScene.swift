@@ -15,12 +15,7 @@ struct StirringScene: View {
                 Ellipse()
                     .fill(.yellow.opacity(0.8))
                     .frame(width: size * 0.68, height: size * 0.14)
-                Ellipse()
-                    .stroke(.white.opacity(0.8), style: StrokeStyle(
-                        lineWidth: size * 0.015, lineCap: .round,
-                        dash: [size * 0.06, size * 0.05], dashPhase: -time * size * 0.25
-                    ))
-                    .frame(width: size * 0.38, height: size * 0.07)
+                Swirl(size: size, time: time)
 
                 Spoon(size: size)
                     .rotationEffect(.degrees(18 * cos(angle)))
@@ -34,6 +29,33 @@ struct StirringScene: View {
             }
             .offset(y: size * 0.04)
             .frame(width: size * 1.4, height: size)
+        }
+    }
+}
+
+/// Short strokes going round on the surface. Moving shapes instead of animating a dashed
+/// stroke's phase: on the Mac, a dash phase that changed every frame kept the WindowServer
+/// fully busy.
+private struct Swirl: View {
+    let size: CGFloat
+    let time: TimeInterval
+
+    private static let strokeCount = 7
+
+    var body: some View {
+        let radiusX = size * 0.19
+        let radiusY = size * 0.035
+        ZStack {
+            ForEach(0..<Self.strokeCount, id: \.self) { index in
+                let angle = time * 2 + Double(index) / Double(Self.strokeCount) * 2 * .pi
+                // Along the ellipse, so each stroke follows the swirl.
+                let tangent = atan2(radiusY * cos(angle), -radiusX * sin(angle))
+                Capsule()
+                    .fill(.white.opacity(0.8))
+                    .frame(width: size * 0.06, height: size * 0.015)
+                    .rotationEffect(.radians(tangent))
+                    .offset(x: cos(angle) * radiusX, y: sin(angle) * radiusY)
+            }
         }
     }
 }
