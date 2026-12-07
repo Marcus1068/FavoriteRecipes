@@ -1,6 +1,6 @@
 # App Store texts
 
-Texts for App Store Connect. All five languages are up to date for version 1.1; What's New is for version 1.1.2. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
+Texts for App Store Connect. All five languages are up to date for version 1.1.2. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
 
 ---
 
@@ -18,7 +18,7 @@ Collect recipes, cook & shop
 
 ### Promotional Text
 ```
-Your personal cookbook: import recipes from any website, cook step by step with timers and shop with one list. New: backups as a ZIP file and shopping list sync.
+Your personal cookbook: import recipes from any website, cook step by step with timers and shop with one list. New: a true Mac app with menus, windows and printing.
 ```
 
 ### Description
@@ -29,6 +29,7 @@ COLLECT
 • Import from any website: paste a link or share a page from Safari. Ingredients, steps, times and servings are filled in for you.
 • Scan cookbook pages, handwritten notes or PDFs. The text is recognized on your device, and on supported devices Apple Intelligence sorts it into ingredients and steps.
 • Share recipes with their photo via AirDrop, Messages or Mail.
+• Print recipes with photo, ingredients and steps, and preview recipe files with Quick Look.
 
 BROWSE
 • Swipe through large photo cards and see a whole recipe at a glance.
@@ -51,6 +52,12 @@ ON ALL YOUR DEVICES
 • Siri, Shortcuts and Spotlight.
 • In English, German, Spanish, Italian and French.
 • VoiceOver, Dynamic Type and Reduce Motion.
+
+ON THE MAC
+• A real Mac app: a sidebar, Settings and About windows, and File, View and Recipe menus with keyboard shortcuts.
+• Open recipes in their own window and cook in a window beside the recipe.
+• Browse your recipes as a carousel or as a grid of photo cards.
+• Drag recipes out as files, or drop links and recipe files into the window to import them.
 
 PRIVATE AND SAFE
 • No account, no ads, no tracking. Your recipes stay on your devices and in your own iCloud.
@@ -97,7 +104,7 @@ Rezepte sammeln und kochen
 
 ### Werbetext
 ```
-Dein persönliches Kochbuch: Rezepte aus dem Web importieren, Schritt für Schritt mit Timern kochen und mit einer Liste einkaufen. Neu: Backup als ZIP und Listen-Sync.
+Dein persönliches Kochbuch: Rezepte aus dem Web importieren, Schritt für Schritt mit Timern kochen und mit einer Liste einkaufen. Neu: echte Mac-App und Drucken.
 ```
 
 ### Beschreibung
@@ -108,6 +115,7 @@ SAMMELN
 • Von jeder Website importieren: Link einfügen oder eine Seite aus Safari teilen. Zutaten, Schritte, Zeiten und Portionen werden übernommen.
 • Kochbuchseiten, handschriftliche Zettel oder PDFs scannen. Der Text wird auf dem Gerät erkannt, und auf unterstützten Geräten sortiert Apple Intelligence ihn in Zutaten und Schritte.
 • Rezepte samt Foto per AirDrop, Nachrichten oder Mail teilen.
+• Rezepte mit Foto, Zutaten und Schritten drucken und Rezeptdateien mit Quick Look ansehen.
 
 STÖBERN
 • Durch große Fotokarten wischen und jedes Rezept auf einen Blick sehen.
@@ -130,6 +138,12 @@ AUF ALLEN GERÄTEN
 • Siri, Kurzbefehle und Spotlight.
 • Auf Deutsch, Englisch, Spanisch, Italienisch und Französisch.
 • VoiceOver, Dynamic Type und „Bewegung reduzieren“.
+
+AUF DEM MAC
+• Eine echte Mac-App: Seitenleiste, eigene Fenster für Einstellungen und „Über“ sowie die Menüs Ablage, Darstellung und Rezept mit Tastenkürzeln.
+• Rezepte in eigenen Fenstern öffnen und im Fenster neben dem Rezept kochen.
+• Rezepte als Karussell oder als Raster aus Fotokarten durchsehen.
+• Rezepte als Datei herausziehen oder Links und Rezeptdateien zum Importieren ins Fenster ziehen.
 
 PRIVAT UND SICHER
 • Kein Konto, keine Werbung, kein Tracking. Deine Rezepte bleiben auf deinen Geräten und in deinem eigenen iCloud-Konto.
@@ -176,7 +190,7 @@ Recetas, cocina y compra
 
 ### Texto promocional
 ```
-Tu recetario personal: importa recetas de cualquier web, cocina paso a paso con temporizadores y compra con una sola lista. Nuevo: copias de seguridad en ZIP.
+Tu recetario personal: importa recetas de cualquier web, cocina paso a paso con temporizadores y compra con una sola lista. Nuevo: app nativa para Mac e impresión.
 ```
 
 ### Descripción
@@ -187,6 +201,7 @@ REÚNE
 • Importa de cualquier web: pega un enlace o comparte una página desde Safari. Ingredientes, pasos, tiempos y raciones se rellenan solos.
 • Escanea páginas de libros de cocina, notas a mano o PDF. El texto se reconoce en el dispositivo y, en los dispositivos compatibles, Apple Intelligence lo ordena en ingredientes y pasos.
 • Comparte recetas con su foto por AirDrop, Mensajes o Mail.
+• Imprime recetas con foto, ingredientes y pasos, y previsualiza archivos de receta con Vista Rápida.
 
 EXPLORA
 • Desliza entre grandes tarjetas con foto y ve una receta completa de un vistazo.
@@ -209,6 +224,12 @@ EN TODOS TUS DISPOSITIVOS
 • Siri, Atajos y Spotlight.
 • En español, inglés, alemán, italiano y francés.
 • VoiceOver, texto dinámico y reducción de movimiento.
+
+EN EL MAC
+• Una app de Mac de verdad: barra lateral, ventanas propias para Ajustes y Acerca de, y menús Archivo, Visualización y Receta con atajos de teclado.
+• Abre recetas en su propia ventana y cocina en una ventana junto a la receta.
+• Explora tus recetas como carrusel o como cuadrícula de fotos.
+• Arrastra recetas como archivos, o suelta enlaces y archivos de receta en la ventana para importarlos.
 
 PRIVADA Y SEGURA
 • Sin cuenta, sin anuncios, sin rastreo. Tus recetas se quedan en tus dispositivos y en tu propio iCloud.
@@ -255,7 +276,7 @@ Ricette, cucina e spesa
 
 ### Testo promozionale
 ```
-Il tuo ricettario personale: importa ricette da qualsiasi sito, cucina passo dopo passo con i timer e fai la spesa con un'unica lista. Novità: backup in un file ZIP.
+Il tuo ricettario personale: importa ricette da qualsiasi sito, cucina passo dopo passo con i timer e fai la spesa con un'unica lista. Novità: app per Mac e stampa.
 ```
 
 ### Descrizione
@@ -266,6 +287,7 @@ RACCOGLI
 • Importa da qualsiasi sito: incolla un link o condividi una pagina da Safari. Ingredienti, passaggi, tempi e porzioni vengono compilati per te.
 • Scansiona pagine di libri di cucina, appunti scritti a mano o PDF. Il testo viene riconosciuto sul dispositivo e, sui dispositivi compatibili, Apple Intelligence lo ordina in ingredienti e passaggi.
 • Condividi le ricette con la loro foto tramite AirDrop, Messaggi o Mail.
+• Stampa le ricette con foto, ingredienti e passaggi, e guarda in anteprima i file ricetta con Quick Look.
 
 SFOGLIA
 • Scorri grandi schede con foto e vedi un'intera ricetta a colpo d'occhio.
@@ -288,6 +310,12 @@ SU TUTTI I TUOI DISPOSITIVI
 • Siri, Comandi Rapidi e Spotlight.
 • In italiano, inglese, tedesco, spagnolo e francese.
 • VoiceOver, Testo dinamico e Riduci movimento.
+
+SUL MAC
+• Una vera app per Mac: barra laterale, finestre proprie per Impostazioni e Informazioni, e menu File, Vista e Ricetta con scorciatoie da tastiera.
+• Apri le ricette in una finestra propria e cucina in una finestra accanto alla ricetta.
+• Sfoglia le ricette come carosello o come griglia di foto.
+• Trascina fuori le ricette come file, oppure rilascia link e file ricetta nella finestra per importarli.
 
 PRIVATA E SICURA
 • Nessun account, nessuna pubblicità, nessun tracciamento. Le tue ricette restano sui tuoi dispositivi e nel tuo iCloud.
@@ -334,7 +362,7 @@ Recettes, cuisine et courses
 
 ### Texte promotionnel
 ```
-Votre livre de recettes : importez depuis n'importe quel site, cuisinez pas à pas avec des minuteurs et faites vos courses avec une seule liste. Nouveau : sauvegarde ZIP.
+Votre livre de recettes : importez de tout site, cuisinez pas à pas avec des minuteurs et faites vos courses avec une seule liste. Nouveau : vraie app Mac et impression.
 ```
 
 ### Description
@@ -345,6 +373,7 @@ RASSEMBLER
 • Importez depuis n'importe quel site : collez un lien ou partagez une page depuis Safari. Ingrédients, étapes, temps et portions sont remplis pour vous.
 • Scannez des pages de livres de cuisine, des notes manuscrites ou des PDF. Le texte est reconnu sur l'appareil et, sur les appareils compatibles, Apple Intelligence le range en ingrédients et étapes.
 • Partagez vos recettes avec leur photo par AirDrop, Messages ou Mail.
+• Imprimez vos recettes avec photo, ingrédients et étapes, et prévisualisez les fichiers de recette avec Coup d'œil.
 
 PARCOURIR
 • Faites défiler de grandes cartes avec photo et voyez une recette entière d'un coup d'œil.
@@ -367,6 +396,12 @@ SUR TOUS VOS APPAREILS
 • Siri, Raccourcis et Spotlight.
 • En français, anglais, allemand, espagnol et italien.
 • VoiceOver, Taille du texte dynamique et Réduire les animations.
+
+SUR MAC
+• Une vraie app Mac : barre latérale, fenêtres dédiées pour Réglages et À propos, et menus Fichier, Présentation et Recette avec raccourcis clavier.
+• Ouvrez les recettes dans leur propre fenêtre et cuisinez dans une fenêtre à côté de la recette.
+• Parcourez vos recettes en carrousel ou en grille de photos.
+• Faites glisser des recettes en tant que fichiers, ou déposez des liens et des fichiers de recette dans la fenêtre pour les importer.
 
 PRIVÉE ET SÛRE
 • Pas de compte, pas de publicité, pas de suivi. Vos recettes restent sur vos appareils et dans votre propre iCloud.
