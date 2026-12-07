@@ -82,6 +82,7 @@ cookbook,ingredients,shopping list,grocery,meal,dinner,baking,kitchen,timer,scan
 • Fixed a crash on the Mac when editing a recipe from the open recipe.
 • Recipe sheets on the Mac now fit inside the window, even when it is small.
 • The stirring animation shown while a recipe is added uses far less energy, on iPhone, iPad and Mac.
+• In the Mac cooking window, the last step has a Close button, and Done Cooking closes the window once you have logged the meal.
 • Many smaller fixes and improvements.
 ```
 
@@ -170,6 +171,7 @@ kochbuch,zutaten,einkaufsliste,einkaufen,essen,gericht,abendessen,backen,küche,
 • Ein Absturz auf dem Mac beim Bearbeiten aus dem geöffneten Rezept ist behoben.
 • Rezeptblätter passen auf dem Mac jetzt ins Fenster, auch wenn es klein ist.
 • Die Rühr-Animation beim Hinzufügen eines Rezepts braucht deutlich weniger Energie, auf iPhone, iPad und Mac.
+• Im Kochfenster auf dem Mac gibt es beim letzten Schritt einen Knopf zum Schließen, und „Fertig gekocht“ schließt das Fenster, sobald du das Kochen eingetragen hast.
 • Viele kleinere Fehlerbehebungen und Verbesserungen.
 ```
 
@@ -258,6 +260,7 @@ recetario,ingredientes,lista,supermercado,comida,cena,repostería,horno,temporiz
 • Corregido un cierre inesperado en el Mac al editar desde la receta abierta.
 • En el Mac, las hojas de receta ahora caben en la ventana, aunque sea pequeña.
 • La animación de remover al añadir una receta consume mucha menos energía, en iPhone, iPad y Mac.
+• En la ventana de cocina del Mac, el último paso tiene un botón Cerrar, y Terminado cierra la ventana en cuanto registras lo que has cocinado.
 • Muchas pequeñas correcciones y mejoras.
 ```
 
@@ -346,6 +349,7 @@ ricettario,ingredienti,lista,supermercato,pranzo,cena,dolci,forno,timer,scansion
 • Risolto un arresto anomalo sul Mac durante la modifica dalla ricetta aperta.
 • Sul Mac i fogli delle ricette ora entrano nella finestra, anche quando è piccola.
 • L'animazione del mescolare quando aggiungi una ricetta consuma molta meno energia, su iPhone, iPad e Mac.
+• Nella finestra di cucina sul Mac, l'ultimo passaggio ha un pulsante Chiudi, e Fatto chiude la finestra appena registri il piatto cucinato.
 • Tante piccole correzioni e miglioramenti.
 ```
 
@@ -434,6 +438,7 @@ ingrédients,liste,repas,dîner,pâtisserie,minuteur,scanner,importer,sauvegarde
 • Correction d'un plantage sur Mac lors de la modification depuis la recette ouverte.
 • Sur Mac, les feuilles de recette tiennent désormais dans la fenêtre, même petite.
 • L'animation de mélange lors de l'ajout d'une recette consomme beaucoup moins d'énergie, sur iPhone, iPad et Mac.
+• Dans la fenêtre de cuisine sur Mac, la dernière étape propose un bouton Fermer, et Terminé ferme la fenêtre dès que vous avez noté le plat cuisiné.
 • De nombreuses petites corrections et améliorations.
 ```
 
