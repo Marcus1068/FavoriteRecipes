@@ -448,43 +448,41 @@ ingrédients,liste,repas,dîner,pâtisserie,minuteur,scanner,importer,sauvegarde
 ### Notes for App Review
 ```
 1. SCREEN RECORDING
-A screen recording, captured on a physical iPhone running the latest iOS version, is attached to the reply in App Store Connect. It begins with launching the app and shows the typical flow: creating a recipe, importing a recipe from a web page, opening the reading view, cooking mode with a step timer and its Live Activity, and the shopping list.
-FavoriteRecipes has no account registration or login, no user-generated content shared with other users, and no paid content. So the recording contains no such flows.
+Recordings on a physical iPhone (latest iOS) and a physical Mac (latest macOS) are attached to the reply. Each starts with launching the app and shows creating a recipe, importing one from a web page, the reading view, cooking mode with a step timer, and the shopping list.
+The app has no accounts or login, no content shared with other users, and no paid content, so there are no such flows to show.
 
 2. PURPOSE AND TARGET AUDIENCE
-FavoriteRecipes is a personal recipe collection for home cooks. It solves the problem of recipes being scattered across websites, screenshots, notes and paper cards. Users keep all their recipes in one place, in a consistent and readable format, available on iPhone, iPad and Mac.
-The app provides:
-- Import of recipes from web pages, typed input, and photos of printed recipes
-- Ingredient amounts that scale with the number of servings and convert between metric and US units
-- A cooking mode that shows one step at a time, with timers and Live Activities
-- A shopping list built from the ingredients
-The target audience is anyone who cooks at home. The app is suitable for all ages (4+).
+FavoriteRecipes is a personal recipe collection for anyone who cooks at home (4+). Recipes scattered across websites, screenshots, notes and paper cards end up in one place, in one readable format, on iPhone, iPad and Mac. It imports recipes from web pages, typed text and photos, scales servings and converts units, guides cooking step by step with timers, builds a shopping list, and prints or shares recipes as files.
 
 3. SETUP AND MAIN FEATURES
 No account, login, or sample files are needed. The app works right after installation.
-1. Recipes tab: tap "+". Choose "New Recipe" to enter a recipe, or "Import from Web" and paste a link to a recipe page from a large recipe website. Ingredients and steps are filled in automatically.
+iPhone and iPad:
+1. Recipes tab: tap "+", then "New Recipe", or "Import from Web" with a link to a recipe page from a large recipe website. Sharing a recipe page from Safari also imports it.
 2. Tap a recipe card to open the reading view. Long-press a card for quick actions.
-3. In the reading view, start cooking mode. Steps that mention a time (for example "simmer for 10 minutes") show a timer button. Starting the timer shows a Live Activity.
-4. From a recipe card's menu, add the recipe to the shopping list, then open the Shopping tab. "Add to Reminders" asks for Reminders access.
-5. Optional: in Options, back up all data to a ZIP file and restore it.
+3. In the reading view, start cooking mode. Steps with a time ("simmer for 10 minutes") show a timer button; a running timer shows a Live Activity.
+4. From a card's menu, add the recipe to the shopping list, then open the Shopping tab. "Add to Reminders" asks for Reminders access.
+5. The reading view's More menu prints the recipe or shares it as a file.
+6. Options: back up all data to a ZIP file and restore it.
+Mac:
+The same features with a sidebar instead of tabs; Options are in Settings (Command-comma). The File, View and Recipe menus list every action with its shortcut, e.g. New Recipe (Command-N), Print (Command-P), Cooking Mode (Command-K). Cooking mode opens in its own window. The toolbar switches between carousel and grid. Recipe files show a Quick Look preview in the Finder.
 
 4. EXTERNAL SERVICES
-The app uses no third-party services, SDKs, analytics, advertising, or authentication providers. It uses only Apple frameworks:
-- iCloud / CloudKit: syncs the user's recipes and shopping list through their private iCloud database. Without iCloud, data stays on the device.
-- Apple Intelligence (Foundation Models framework, on-device): optional tidying of recipe text and suggestions. It runs entirely on the device.
-- Vision framework (on-device): recognizes text in photos of printed recipes.
-- EventKit: adds shopping items to Reminders, only when the user asks for it.
-- ActivityKit, App Intents, Spotlight: Live Activities for timers, Shortcuts, and search.
-When the user imports a recipe, the app loads only the web page whose link the user entered, for that user's personal use. No data is sent to the developer or to anyone else.
+No third-party services, SDKs, analytics, advertising or sign-in providers. Only Apple frameworks:
+- iCloud/CloudKit: syncs recipes and the shopping list through the user's private iCloud database.
+- Foundation Models (Apple Intelligence, on-device): optional tidying of recipe text and suggestions.
+- Vision (on-device): text recognition in photos of printed recipes.
+- EventKit: Reminders, only when the user asks.
+- ActivityKit, App Intents, Spotlight, WebKit (printing), Quick Look, Share extension.
+For an import, the app loads only the web page the user chose. No data goes to the developer or anyone else.
 
 5. REGIONAL DIFFERENCES
-The app works the same way in all regions. The only exception is the optional Apple Intelligence features. They appear only on devices and in regions and languages where Apple Intelligence is available. All other features work without them. The app is localized into English, German, Spanish, Italian, and French.
+The app works the same in all regions. Only the optional Apple Intelligence features depend on device, region and language availability; everything else works without them. Localized into English, German, Spanish, Italian and French.
 
 6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
-Not applicable. The app does not operate in a regulated industry and does not include protected third-party material. It ships with no recipe content. Users add their own recipes.
+Not applicable. No regulated industry and no protected third-party material; the app ships without recipes and users add their own.
 
 7. IN-APP PURCHASES
-None. The app is free and has no In-App Purchases, subscriptions, or advertising.
+None. The app is free, with no In-App Purchases, subscriptions or ads.
 
 Website: https://marcus1068.github.io/FavoriteRecipes/
 Support: https://github.com/Marcus1068/FavoriteRecipes/blob/main/SUPPORT.md
@@ -493,8 +491,8 @@ Support: https://github.com/Marcus1068/FavoriteRecipes/blob/main/SUPPORT.md
 ### Notes for App Review – Deutsch (nur zur Referenz, App Review erhält die englische Fassung)
 ```
 1. BILDSCHIRMAUFNAHME
-Eine Bildschirmaufnahme, aufgenommen auf einem echten iPhone mit der neuesten iOS-Version, ist der Antwort in App Store Connect beigefügt. Sie beginnt mit dem Start der App und zeigt den typischen Ablauf: ein Rezept anlegen, ein Rezept von einer Webseite importieren, die Leseansicht öffnen, den Kochmodus mit einem Schritt-Timer und seiner Live Activity sowie die Einkaufsliste.
-FavoriteRecipes hat keine Registrierung und keine Anmeldung, keine Inhalte, die mit anderen Nutzern geteilt werden, und keine kostenpflichtigen Inhalte. Deshalb enthält die Aufnahme keine solchen Abläufe.
+Bildschirmaufnahmen auf echten Geräten mit den neuesten Betriebssystemen sind der Antwort in App Store Connect beigefügt: eine auf einem iPhone mit der neuesten iOS-Version und eine auf einem Mac mit der neuesten macOS-Version. Jede beginnt mit dem Start der App und zeigt den typischen Ablauf: ein Rezept anlegen, ein Rezept von einer Webseite importieren, die Leseansicht öffnen, den Kochmodus mit einem Schritt-Timer (auf dem iPhone mit seiner Live Activity) sowie die Einkaufsliste.
+FavoriteRecipes hat keine Registrierung und keine Anmeldung, keine Inhalte, die mit anderen Nutzern geteilt werden, und keine kostenpflichtigen Inhalte. Deshalb enthalten die Aufnahmen keine solchen Abläufe.
 
 2. ZWECK UND ZIELGRUPPE
 FavoriteRecipes ist eine persönliche Rezeptsammlung für alle, die zu Hause kochen. Sie löst das Problem, dass Rezepte über Webseiten, Screenshots, Notizen und Karteikarten verstreut sind. Nutzer haben alle Rezepte an einem Ort, einheitlich und gut lesbar, auf iPhone, iPad und Mac.
@@ -503,15 +501,20 @@ Die App bietet:
 - Zutatenmengen, die sich der Portionenzahl anpassen und zwischen metrischen und US-Einheiten umrechnen
 - Einen Kochmodus, der einen Schritt nach dem anderen zeigt, mit Timern und Live Activities
 - Eine Einkaufsliste aus den Zutaten
+- Rezepte drucken und als Datei teilen, die andere Nutzer der App importieren können
 Die Zielgruppe sind alle, die zu Hause kochen. Die App ist für alle Altersgruppen geeignet (4+).
 
 3. EINRICHTUNG UND HAUPTFUNKTIONEN
 Es sind kein Konto, keine Anmeldung und keine Beispieldateien nötig. Die App funktioniert direkt nach der Installation.
-1. Tab „Rezepte“: auf „+“ tippen. „Neues Rezept“ wählen, um ein Rezept einzugeben, oder „Aus dem Web importieren“ und einen Link zu einer Rezeptseite einer großen Rezept-Website einfügen. Zutaten und Schritte werden automatisch ausgefüllt.
+iPhone und iPad:
+1. Tab „Rezepte“: auf „+“ tippen. „Neues Rezept“ wählen, um ein Rezept einzugeben, oder „Aus dem Web importieren“ und einen Link zu einer Rezeptseite einer großen Rezept-Website einfügen. Zutaten und Schritte werden automatisch ausgefüllt. Eine Rezeptseite aus Safari an FavoriteRecipes zu teilen, importiert sie ebenfalls.
 2. Auf eine Rezeptkarte tippen, um die Leseansicht zu öffnen. Lange auf eine Karte drücken für Schnellaktionen.
 3. In der Leseansicht den Kochmodus starten. Schritte mit einer Zeitangabe (etwa „10 Minuten köcheln“) zeigen eine Timer-Taste. Ein gestarteter Timer zeigt eine Live Activity.
 4. Über das Menü einer Rezeptkarte das Rezept zur Einkaufsliste hinzufügen und dann den Tab „Einkauf“ öffnen. „Zu Erinnerungen hinzufügen“ fragt nach dem Zugriff auf Erinnerungen.
-5. Optional: In den Optionen alle Daten als ZIP-Datei sichern und wiederherstellen.
+5. Im Mehr-Menü der Leseansicht das Rezept drucken oder als Rezeptdatei teilen.
+6. Optional: In den Optionen alle Daten als ZIP-Datei sichern und wiederherstellen.
+Mac:
+Dieselben Funktionen, mit einer Seitenleiste (Rezepte, Einkauf) statt Tabs. Die Optionen stehen in den Einstellungen (Befehl-Komma). Die Menüs Ablage, Darstellung und Rezept zeigen jede Aktion mit ihrem Tastenkürzel, etwa Neues Rezept (Befehl-N), Web-Import (Befehl-I), Drucken (Befehl-P) und Kochmodus (Befehl-K). Der Kochmodus öffnet sich in einem eigenen Fenster. Das Menü Darstellung oder die Symbolleiste wechselt zwischen Karussell und Raster. Rezeptdateien zeigen im Finder eine Quick-Look-Vorschau.
 
 4. EXTERNE DIENSTE
 Die App nutzt keine Dienste oder SDKs von Drittanbietern, keine Analyse, keine Werbung und keine Anmeldedienste. Sie nutzt nur Frameworks von Apple:
@@ -520,6 +523,8 @@ Die App nutzt keine Dienste oder SDKs von Drittanbietern, keine Analyse, keine W
 - Vision (auf dem Gerät): erkennt Text in Fotos gedruckter Rezepte.
 - EventKit: überträgt Einkaufsartikel in Erinnerungen, nur wenn der Nutzer es möchte.
 - ActivityKit, App Intents, Spotlight: Live Activities für Timer, Kurzbefehle und Suche.
+- WebKit und UIKit-Druck: setzen ein Rezept auf dem Gerät für den Druck.
+- Quick Look und eine Teilen-Erweiterung: Vorschau von Rezeptdateien und Import von Rezepten, die aus Safari geteilt werden.
 Beim Import lädt die App nur die Webseite, deren Link der Nutzer eingegeben hat, für dessen persönlichen Gebrauch. Es werden keine Daten an den Entwickler oder an andere gesendet.
 
 5. REGIONALE UNTERSCHIEDE
