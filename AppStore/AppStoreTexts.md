@@ -1,6 +1,6 @@
 # App Store texts
 
-Texts for App Store Connect. All five languages are up to date for version 1.1. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
+Texts for App Store Connect. All five languages are up to date for version 1.1; What's New is for version 1.1.2. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
 
 ---
 
@@ -64,18 +64,15 @@ cookbook,ingredients,shopping list,grocery,meal,dinner,baking,kitchen,timer,scan
 
 ### What's New in This Version
 ```
-• Back up and restore: save all recipes with photos, the shopping list and your settings as a ZIP file. Restoring shows a preview and lets you choose what happens to recipes that changed. Also in the Mac File menu and as a Shortcut action.
-• The shopping list now syncs through iCloud across your devices.
-• A new iCloud symbol in the recipes toolbar shows whether everything is synced.
-• Step timers and units now understand Spanish, Italian and French recipes, such as "10 minutos", "mezz'ora" or "2 c. à s.".
-• Better on iPhone Duo: folding and unfolding keeps cooking mode, your place in the recipe and the search.
-• On iPad and Mac, the editor and the reading view open page-sized.
-• The About tab now links to the website, the support page and the source code on GitHub.
-• On iPhone, the iCloud status shows its title and Done button in full again.
-• The number of recipes now appears under "My Recipes", such as "12 recipes", or "3 of 12 recipes" while you search or filter.
-• Cooking mode now animates the steps: a knife chops, a pot boils, a pan sizzles, a spoon stirs and the oven glows, with small animations for kneading, whisking, draining and more. Works with recipes in all five languages. Turn it off in Options under "Animate Steps".
-• The cooking animations now appear larger below each step and adapt to the available space, so nothing is cut off on small screens. A step with only a temperature, such as "Bake at 250 °C", shows the oven.
-• Four new categories: Salad, Bread, Breakfast and Desserts. Importing from the web picks them automatically, for example for a potato salad, focaccia, pancakes or tiramisu.
+• FavoriteRecipes now feels at home on the Mac: a sidebar with your recipe count replaces the tab bar, and Settings (⌘,) and About open in their own windows.
+• New File, View and Recipe menus with keyboard shortcuts, for example ⌘N for a new recipe, ⌘E to edit, ⌘K for cooking mode and ⌘F to search.
+• On the Mac, recipes can open in their own window, and cooking mode opens in a window beside the recipe.
+• New grid layout on the Mac: switch between the carousel and a grid of photo cards in the toolbar or the View menu. The search field sits in the toolbar.
+• Drag and drop on the Mac: drag a recipe out as a file, or drop a link or a recipe file into the window to import it. Icon buttons show tooltips, and Escape closes sheets.
+• On the Mac, scroll bars follow your system setting and briefly appear when a long recipe opens, so you can see there is more below.
+• Print recipes with photo, ingredients, steps and notes, from the recipe's More menu or with ⌘P on the Mac.
+• Quick Look previews recipe files in the Finder and the Files app before you import them.
+• Fixed a crash on the Mac when editing a recipe from the open recipe.
 • Many smaller fixes and improvements.
 ```
 
@@ -146,18 +143,15 @@ kochbuch,zutaten,einkaufsliste,einkaufen,essen,gericht,abendessen,backen,küche,
 
 ### Neuerungen dieser Version
 ```
-• Sichern und Wiederherstellen: alle Rezepte mit Fotos, die Einkaufsliste und deine Einstellungen als ZIP-Datei speichern. Beim Wiederherstellen zeigt eine Vorschau, was sich ändert, und du entscheidest, was mit geänderten Rezepten passiert. Auch im Ablage-Menü auf dem Mac und als Kurzbefehl-Aktion.
-• Die Einkaufsliste synchronisiert jetzt über iCloud zwischen deinen Geräten.
-• Ein neues iCloud-Symbol in der Rezeptübersicht zeigt, ob alles synchronisiert ist.
-• Schritt-Timer und Einheiten verstehen jetzt auch spanische, italienische und französische Rezepte, etwa „10 minutos“, „mezz'ora“ oder „2 c. à s.“.
-• Besser auf dem iPhone Duo: Beim Auf- und Zuklappen bleiben Kochmodus, deine Stelle im Rezept und die Suche erhalten.
-• Auf iPad und Mac öffnen sich Editor und Leseansicht seitengroß.
-• Der Info-Tab verlinkt jetzt auf die Website, die Support-Seite und den Quellcode auf GitHub.
-• Auf dem iPhone zeigt der iCloud-Status Titel und „Fertig“ wieder vollständig an.
-• Unter „Meine Rezepte“ steht jetzt die Anzahl deiner Rezepte, etwa „12 Rezepte“, oder „3 von 12 Rezepten“, während du suchst oder filterst.
-• Der Kochmodus animiert jetzt die Schritte: Ein Messer schneidet, ein Topf kocht, eine Pfanne brutzelt, ein Löffel rührt und der Backofen glüht, dazu kleine Animationen fürs Kneten, Schlagen, Abgießen und mehr. Funktioniert mit Rezepten in allen fünf Sprachen. Abschaltbar in den Optionen unter „Schritte animieren“.
-• Die Kochanimationen erscheinen jetzt größer unter dem jeweiligen Schritt und passen sich dem verfügbaren Platz an, sodass auf kleinen Bildschirmen nichts abgeschnitten wird. Ein Schritt, der nur eine Temperatur nennt, etwa „Bei 250 °C garen“, zeigt den Backofen.
-• Vier neue Kategorien: Salat, Brot, Frühstück und Desserts. Der Web-Import wählt sie automatisch, etwa für Kartoffelsalat, Focaccia, Pfannkuchen oder Tiramisu.
+• FavoriteRecipes fühlt sich jetzt auf dem Mac zu Hause: Eine Seitenleiste mit der Anzahl deiner Rezepte ersetzt die Tab-Leiste, Einstellungen (⌘,) und „Über“ öffnen sich in eigenen Fenstern.
+• Neue Menüs Ablage, Darstellung und Rezept mit Tastenkürzeln, etwa ⌘N für ein neues Rezept, ⌘E zum Bearbeiten, ⌘K für den Kochmodus und ⌘F zum Suchen.
+• Auf dem Mac öffnen sich Rezepte auf Wunsch in einem eigenen Fenster, der Kochmodus in einem Fenster neben dem Rezept.
+• Neue Rasteransicht auf dem Mac: In der Symbolleiste oder im Menü Darstellung wechselst du zwischen Karussell und einem Raster aus Fotokarten. Das Suchfeld sitzt in der Symbolleiste.
+• Drag & Drop auf dem Mac: Ziehe ein Rezept als Datei heraus, oder ziehe einen Link oder eine Rezeptdatei ins Fenster, um sie zu importieren. Symbolknöpfe zeigen Tooltips, und Escape schließt Fenster-Blätter.
+• Auf dem Mac folgen die Scrollbalken deiner Systemeinstellung und blenden sich beim Öffnen eines langen Rezepts kurz ein, damit du siehst, dass weiter unten noch mehr kommt.
+• Rezepte drucken, mit Foto, Zutaten, Schritten und Notizen, über das Mehr-Menü des Rezepts oder auf dem Mac mit ⌘P.
+• Quick Look zeigt Rezeptdateien im Finder und in der Dateien-App als Vorschau, bevor du sie importierst.
+• Ein Absturz auf dem Mac beim Bearbeiten aus dem geöffneten Rezept ist behoben.
 • Viele kleinere Fehlerbehebungen und Verbesserungen.
 ```
 
@@ -228,18 +222,15 @@ recetario,ingredientes,lista,supermercado,comida,cena,repostería,horno,temporiz
 
 ### Novedades de esta versión
 ```
-• Copia de seguridad y restauración: guarda todas las recetas con fotos, la lista de la compra y tus ajustes en un archivo ZIP. Al restaurar, una vista previa muestra los cambios y tú decides qué pasa con las recetas modificadas. También en el menú Archivo del Mac y como acción de Atajos.
-• La lista de la compra ahora se sincroniza con iCloud entre tus dispositivos.
-• Un nuevo símbolo de iCloud en la barra de recetas muestra si todo está sincronizado.
-• Los temporizadores y las unidades ahora entienden recetas en español, italiano y francés, como «10 minutos», «mezz'ora» o «2 c. à s.».
-• Mejor en el iPhone Duo: al plegarlo y desplegarlo se mantienen el modo cocina, tu posición en la receta y la búsqueda.
-• En iPad y Mac, el editor y la vista de lectura se abren a tamaño de página.
-• La pestaña Información ahora enlaza a la web, la página de soporte y el código fuente en GitHub.
-• En el iPhone, el estado de iCloud vuelve a mostrar completos el título y el botón OK.
-• Bajo «Mis recetas» aparece ahora el número de recetas, como «12 recetas», o «3 de 12 recetas» mientras buscas o filtras.
-• El modo cocina ahora anima los pasos: un cuchillo corta, una olla hierve, una sartén chisporrotea, una cuchara remueve y el horno brilla, con pequeñas animaciones para amasar, batir, escurrir y más. Funciona con recetas en los cinco idiomas. Se desactiva en Opciones, en «Animar pasos».
-• Las animaciones de cocina ahora aparecen más grandes debajo de cada paso y se adaptan al espacio disponible, así que nada se corta en pantallas pequeñas. Un paso que solo indica una temperatura, como «Cocinar a 250 °C», muestra el horno.
-• Cuatro categorías nuevas: Ensaladas, Panes, Desayunos y Postres. La importación desde la web las elige automáticamente, por ejemplo para una ensalada de patata, una focaccia, unas tortitas o un tiramisú.
+• FavoriteRecipes ahora se siente como en casa en el Mac: una barra lateral con el número de recetas sustituye a la barra de pestañas, y Ajustes (⌘,) y Acerca de se abren en ventanas propias.
+• Nuevos menús Archivo, Visualización y Receta con atajos de teclado, por ejemplo ⌘N para una receta nueva, ⌘E para editar, ⌘K para el modo cocina y ⌘F para buscar.
+• En el Mac, las recetas pueden abrirse en su propia ventana, y el modo cocina se abre en una ventana junto a la receta.
+• Nueva vista en cuadrícula en el Mac: cambia entre el carrusel y una cuadrícula de fotos desde la barra de herramientas o el menú Visualización. El campo de búsqueda está en la barra de herramientas.
+• Arrastrar y soltar en el Mac: arrastra una receta como archivo, o suelta un enlace o un archivo de receta en la ventana para importarlo. Los botones con icono muestran descripciones, y Escape cierra las hojas.
+• En el Mac, las barras de desplazamiento siguen el ajuste del sistema y aparecen un momento al abrir una receta larga, para que veas que hay más abajo.
+• Imprime recetas con foto, ingredientes, pasos y notas, desde el menú Más de la receta o con ⌘P en el Mac.
+• Vista Rápida muestra los archivos de receta en el Finder y en la app Archivos antes de importarlos.
+• Corregido un cierre inesperado en el Mac al editar desde la receta abierta.
 • Muchas pequeñas correcciones y mejoras.
 ```
 
@@ -310,19 +301,16 @@ ricettario,ingredienti,lista,supermercato,pranzo,cena,dolci,forno,timer,scansion
 
 ### Novità di questa versione
 ```
-• Backup e ripristino: salva tutte le ricette con le foto, la lista della spesa e le tue impostazioni in un file ZIP. Durante il ripristino un'anteprima mostra le modifiche e tu decidi cosa succede alle ricette cambiate. Anche nel menu File del Mac e come azione di Comandi Rapidi.
-• La lista della spesa ora si sincronizza con iCloud tra i tuoi dispositivi.
-• Un nuovo simbolo iCloud nella barra delle ricette mostra se è tutto sincronizzato.
-• Timer e unità ora capiscono anche le ricette in spagnolo, italiano e francese, come «10 minutos», «mezz'ora» o «2 c. à s.».
-• Meglio su iPhone Duo: piegando e aprendo il dispositivo restano la modalità cucina, il punto della ricetta e la ricerca.
-• Su iPad e Mac l'editor e la vista di lettura si aprono in formato pagina.
-• La scheda Info ora rimanda al sito web, alla pagina di supporto e al codice sorgente su GitHub.
-• Su iPhone lo stato di iCloud mostra di nuovo per intero il titolo e il pulsante Fine.
-• Sotto «Le mie ricette» ora compare il numero di ricette, ad esempio «12 ricette», oppure «3 di 12 ricette» mentre cerchi o filtri.
-• La modalità cucina ora anima i passaggi: un coltello taglia, una pentola bolle, una padella sfrigola, un cucchiaio mescola e il forno si accende, con piccole animazioni per impastare, montare, scolare e altro. Funziona con ricette in tutte e cinque le lingue. Si disattiva in Opzioni, alla voce «Anima i passaggi».
-• Le animazioni di cucina ora appaiono più grandi sotto ogni passaggio e si adattano allo spazio disponibile, così sugli schermi piccoli non viene tagliato nulla. Un passaggio che indica solo una temperatura, come «Cuoci a 250 °C», mostra il forno.
-• Quattro nuove categorie: Insalate, Pane, Colazione e Dessert. L'importazione dal web le sceglie da sola, ad esempio per un'insalata di riso, una focaccia, i pancake o il tiramisù.
-• Molte piccole correzioni e migliorie.
+• FavoriteRecipes ora si sente a casa sul Mac: una barra laterale con il numero di ricette sostituisce la barra dei pannelli, e Impostazioni (⌘,) e Informazioni si aprono in finestre proprie.
+• Nuovi menu File, Vista e Ricetta con scorciatoie da tastiera, ad esempio ⌘N per una nuova ricetta, ⌘E per modificare, ⌘K per la modalità cucina e ⌘F per cercare.
+• Sul Mac le ricette possono aprirsi in una finestra propria, e la modalità cucina si apre in una finestra accanto alla ricetta.
+• Nuova vista a griglia sul Mac: passa dal carosello a una griglia di foto dalla barra strumenti o dal menu Vista. Il campo di ricerca è nella barra strumenti.
+• Trascina e rilascia sul Mac: trascina fuori una ricetta come file, oppure rilascia un link o un file ricetta nella finestra per importarlo. I pulsanti con icona mostrano suggerimenti, ed Esc chiude i fogli.
+• Sul Mac le barre di scorrimento seguono l'impostazione di sistema e compaiono per un attimo quando apri una ricetta lunga, così vedi che c'è altro più in basso.
+• Stampa le ricette con foto, ingredienti, passaggi e note, dal menu Altro della ricetta o con ⌘P sul Mac.
+• Quick Look mostra l'anteprima dei file ricetta nel Finder e nell'app File prima di importarli.
+• Risolto un arresto anomalo sul Mac durante la modifica dalla ricetta aperta.
+• Tante piccole correzioni e miglioramenti.
 ```
 
 ### URLs
@@ -392,18 +380,15 @@ ingrédients,liste,repas,dîner,pâtisserie,minuteur,scanner,importer,sauvegarde
 
 ### Nouveautés de cette version
 ```
-• Sauvegarde et restauration : enregistrez toutes les recettes avec leurs photos, la liste de courses et vos réglages dans un fichier ZIP. Lors de la restauration, un aperçu montre les changements et vous décidez du sort des recettes modifiées. Aussi dans le menu Fichier du Mac et comme action Raccourcis.
-• La liste de courses se synchronise désormais via iCloud entre vos appareils.
-• Un nouveau symbole iCloud dans la barre des recettes indique si tout est synchronisé.
-• Les minuteurs d'étape et les unités comprennent désormais les recettes en espagnol, italien et français, comme « 10 minutos », « mezz'ora » ou « 2 c. à s. ».
-• Mieux sur l'iPhone Duo : quand vous le pliez ou le dépliez, le mode cuisine, votre position dans la recette et la recherche sont conservés.
-• Sur iPad et Mac, l'éditeur et la vue de lecture s'ouvrent au format page.
-• L'onglet À propos renvoie désormais au site web, à la page d'assistance et au code source sur GitHub.
-• Sur iPhone, l'état iCloud affiche de nouveau en entier son titre et le bouton Terminé.
-• Le nombre de recettes s'affiche désormais sous « Mes recettes », par exemple « 12 recettes », ou « 3 sur 12 recettes » pendant une recherche ou un filtre.
-• Le mode cuisine anime désormais les étapes : un couteau coupe, une casserole bout, une poêle grésille, une cuillère remue et le four rougeoie, avec de petites animations pour pétrir, fouetter, égoutter et plus encore. Fonctionne avec des recettes dans les cinq langues. Désactivable dans Options, sous « Animer les étapes ».
-• Les animations de cuisine s'affichent désormais en plus grand sous chaque étape et s'adaptent à la place disponible, pour que rien ne soit coupé sur les petits écrans. Une étape qui n'indique qu'une température, comme « Faites cuire à 250 °C », affiche le four.
-• Quatre nouvelles catégories : Salades, Pains, Petit-déjeuner et Desserts. L'import depuis le web les choisit tout seul, par exemple pour une salade de pommes de terre, une focaccia, des pancakes ou un tiramisu.
+• FavoriteRecipes se sent désormais chez lui sur Mac : une barre latérale avec le nombre de recettes remplace la barre d'onglets, et Réglages (⌘,) et À propos s'ouvrent dans leurs propres fenêtres.
+• Nouveaux menus Fichier, Présentation et Recette avec raccourcis clavier, par exemple ⌘N pour une nouvelle recette, ⌘E pour modifier, ⌘K pour le mode cuisine et ⌘F pour rechercher.
+• Sur Mac, les recettes peuvent s'ouvrir dans leur propre fenêtre, et le mode cuisine s'ouvre dans une fenêtre à côté de la recette.
+• Nouvelle vue en grille sur Mac : passez du carrousel à une grille de photos depuis la barre d'outils ou le menu Présentation. Le champ de recherche se trouve dans la barre d'outils.
+• Glisser-déposer sur Mac : faites glisser une recette en tant que fichier, ou déposez un lien ou un fichier de recette dans la fenêtre pour l'importer. Les boutons à icône affichent des bulles d'aide, et Échap ferme les feuilles.
+• Sur Mac, les barres de défilement suivent le réglage du système et apparaissent un instant à l'ouverture d'une longue recette, pour montrer qu'il y a encore du contenu plus bas.
+• Imprimez vos recettes avec photo, ingrédients, étapes et notes, depuis le menu Plus de la recette ou avec ⌘P sur Mac.
+• Coup d'œil affiche un aperçu des fichiers de recette dans le Finder et l'app Fichiers avant de les importer.
+• Correction d'un plantage sur Mac lors de la modification depuis la recette ouverte.
 • De nombreuses petites corrections et améliorations.
 ```
 
