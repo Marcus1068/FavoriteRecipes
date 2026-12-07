@@ -4,7 +4,7 @@ Dark-mode screenshots in English (`en`), German (`de`), Spanish (`es`), Italian 
 
 | Folder | Device | Size (px) | Screens |
 |---|---|---|---|
-| `Mac/` | Mac (Mac Catalyst) | 2880 × 1800 | 4 |
+| `Mac/` | Mac (Mac Catalyst) | 2880 × 1800 | 5 |
 | `iPhone/` | iPhone with Dynamic Island (medium display, 6.3") | 1206 × 2622 | 5 |
 | `iPhoneLarge/` | iPhone with Dynamic Island (large display, 6.9") | 1320 × 2868 | 5 |
 | `iPad/` | iPad 13" (iPad Pro 13-inch) | 2064 × 2752 | 4 |
@@ -21,4 +21,4 @@ Dark-mode screenshots in English (`en`), German (`de`), Spanish (`es`), Italian 
 The capture scripts take every language; `LANGS="es it fr"` limits them. Do not run `capture-mac.sh` while a simulator capture runs: it quits the app with `pkill`, which also hits the app in the simulator.
 
 The app shows the sample recipes from `ShowcaseData` when it is started with `-ui-testing -ui-showcase`;
-`-ui-showcase-screen reading|cooking|shopping` opens a screen directly.
+`-ui-showcase-screen reading|cooking|shopping` opens a screen directly, and `-recipeLayout grid` shows the grid on the Mac.

@@ -13,14 +13,22 @@ for lang in $LANGS; do
   locale=$LOCALE[$lang]
   mkdir -p $OUT/$lang
   n=0
-  for screen in recipes reading cooking shopping; do
+  for screen in recipes reading cooking shopping grid; do
     n=$((n+1))
     pkill -x FavoriteRecipes; sleep 1
-    extra=(); [ $screen != recipes ] && extra=(-ui-showcase-screen $screen)
+    extra=(); window=()
+    case $screen in
+      recipes) ;;
+      # The recipes page in the grid layout.
+      grid) extra=(-recipeLayout grid) ;;
+      # Cooking mode opens in its own window (1000 pt wide) beside the recipe.
+      cooking) extra=(-ui-showcase-screen cooking); window=(1000) ;;
+      *) extra=(-ui-showcase-screen $screen) ;;
+    esac
     open -n "$APP" --args -ui-testing -ui-showcase $extra -AppleLanguages "($lang)" -AppleLocale $locale \
       -AppleInterfaceStyle Dark -ApplePersistenceIgnoreState YES
     sleep 8
-    screencapture -o -x -l $(/tmp/favoriterecipes-winid) $OUT/$lang/mac_0${n}_$screen.png
+    screencapture -o -x -l $(/tmp/favoriterecipes-winid $window) $OUT/$lang/mac_0${n}_$screen.png
   done
   pkill -x FavoriteRecipes
 done

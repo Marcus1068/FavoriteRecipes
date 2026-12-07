@@ -29,7 +29,7 @@ let platforms = [
     Platform(device: "duoinner", folder: "iPhoneDuoInner", size: CGSize(width: 2853, height: 2007),
              cornerRatio: 0.03, bezelRatio: 0.015, screens: ["recipes", "reading", "cooking", "shopping", "contextMenu"]),
     Platform(device: "mac", folder: "Mac", size: CGSize(width: 2880, height: 1800),
-             cornerRatio: 0, bezelRatio: 0, screens: ["recipes", "reading", "cooking", "shopping"]),
+             cornerRatio: 0, bezelRatio: 0, screens: ["recipes", "reading", "cooking", "shopping", "grid"]),
 ]
 
 /// Headline and subtitle per screen and language.
@@ -40,6 +40,7 @@ let captions: [String: [String: (String, String)]] = [
         "cooking": ("Kochen Schritt für Schritt", "Mit Timern direkt aus dem Rezept"),
         "shopping": ("Die Einkaufsliste schreibt sich selbst", "Zutaten mehrerer Rezepte, automatisch addiert"),
         "contextMenu": ("Alles mit einem Griff", "Favorit, Kochmodus, Einkaufsliste und mehr"),
+        "grid": ("Als Raster auf dem Mac", "Alle Rezepte auf einen Blick, mit Menüs und Tastenkürzeln"),
     ],
     "en": [
         "recipes": ("All your favorite recipes in one place", "As photo cards – on iPhone, iPad and Mac"),
@@ -47,6 +48,7 @@ let captions: [String: [String: (String, String)]] = [
         "cooking": ("Cook step by step", "With timers straight from the recipe"),
         "shopping": ("Your shopping list writes itself", "Ingredients from several recipes, added up for you"),
         "contextMenu": ("Everything at your fingertips", "Favorite, cooking mode, shopping list and more"),
+        "grid": ("A grid view on the Mac", "All your recipes at a glance, with menus and shortcuts"),
     ],
     "es": [
         "recipes": ("Todas tus recetas favoritas en un solo lugar", "Como tarjetas con foto – en iPhone, iPad y Mac"),
@@ -54,6 +56,7 @@ let captions: [String: [String: (String, String)]] = [
         "cooking": ("Cocina paso a paso", "Con temporizadores sacados de la receta"),
         "shopping": ("Tu lista de la compra se escribe sola", "Ingredientes de varias recetas, sumados por ti"),
         "contextMenu": ("Todo a mano", "Favoritas, modo cocina, lista de la compra y más"),
+        "grid": ("Vista en cuadrícula en el Mac", "Todas tus recetas de un vistazo, con menús y atajos"),
     ],
     "it": [
         "recipes": ("Tutte le tue ricette preferite in un unico posto", "Come schede con foto – su iPhone, iPad e Mac"),
@@ -61,6 +64,7 @@ let captions: [String: [String: (String, String)]] = [
         "cooking": ("Cucina passo dopo passo", "Con i timer presi direttamente dalla ricetta"),
         "shopping": ("La lista della spesa si scrive da sola", "Ingredienti di più ricette, sommati per te"),
         "contextMenu": ("Tutto a portata di mano", "Preferiti, modalità cucina, lista della spesa e altro"),
+        "grid": ("Vista a griglia sul Mac", "Tutte le ricette a colpo d'occhio, con menu e scorciatoie"),
     ],
     "fr": [
         "recipes": ("Toutes vos recettes préférées au même endroit", "En cartes illustrées – sur iPhone, iPad et Mac"),
@@ -68,6 +72,7 @@ let captions: [String: [String: (String, String)]] = [
         "cooking": ("Cuisinez étape par étape", "Avec des minuteurs tirés de la recette"),
         "shopping": ("Votre liste de courses s'écrit toute seule", "Les ingrédients de plusieurs recettes, additionnés pour vous"),
         "contextMenu": ("Tout à portée de main", "Favoris, mode cuisine, liste de courses et plus"),
+        "grid": ("Une grille sur Mac", "Toutes vos recettes d'un coup d'œil, avec menus et raccourcis"),
     ],
 ]
 
