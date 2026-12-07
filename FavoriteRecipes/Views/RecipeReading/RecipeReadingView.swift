@@ -122,7 +122,7 @@ struct RecipeReadingView: View {
             }
         }
         // Room for a whole recipe on iPad and the Mac; on iPhone it stays a full-height sheet.
-        .presentationSizing(.page)
+        .windowPagePresentationSizing()
         .sheet(isPresented: $isEditing, onDismiss: closeIfDeleted) {
             // Handed on explicitly: on the Mac this nested sheet doesn't inherit them.
             RecipeDetailView(recipe: recipe)

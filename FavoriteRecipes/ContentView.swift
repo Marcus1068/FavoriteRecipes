@@ -33,6 +33,7 @@ struct ContentView: View {
             #endif
         }
         .macSidebar()
+        .measuresSheetHeightLimit()
         .showcaseMacWindow()
         .environment(backup)
         .backupPresentations(backup)

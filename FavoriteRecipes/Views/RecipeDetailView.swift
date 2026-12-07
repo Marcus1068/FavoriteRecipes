@@ -184,7 +184,7 @@ struct RecipeDetailView: View {
             }
         }
         // Room for a whole recipe on iPad and the Mac; on iPhone it stays a full-height sheet.
-        .presentationSizing(.page)
+        .windowPagePresentationSizing()
     }
 
     // MARK: - Adding

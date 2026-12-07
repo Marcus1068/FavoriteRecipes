@@ -84,7 +84,7 @@ struct ImportRecipeView: View {
             }
         }
         // Room for a whole recipe on iPad and the Mac; on iPhone it stays a full-height sheet.
-        .presentationSizing(.page)
+        .windowPagePresentationSizing()
     }
 
     private func usePastedText() {

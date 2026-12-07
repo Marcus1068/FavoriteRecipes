@@ -218,6 +218,10 @@ struct RecipesView: View {
                 showPendingRecipe()
                 performRequestedAction()
                 if ShowcaseData.opensRecipe, let featured = regularRecipes.first {
+                    #if targetEnvironment(macCatalyst)
+                    // After the window has its final size, which the sheet's height depends on.
+                    try? await Task.sleep(for: .seconds(1))
+                    #endif
                     openedRecipe = featured
                 }
             }

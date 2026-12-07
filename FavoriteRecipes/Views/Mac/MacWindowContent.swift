@@ -13,6 +13,7 @@ struct MacWindowContent: View {
             case .cooking(let id):  MacRecipeWindow(recipeID: id, isCooking: true)
             }
         }
+        .measuresSheetHeightLimit()
         #if targetEnvironment(macCatalyst)
         .background(MacWindowSizer(size: window.size, minimumSize: window.minimumSize))
         #endif
