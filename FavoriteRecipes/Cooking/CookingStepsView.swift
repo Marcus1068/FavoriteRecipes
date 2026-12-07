@@ -5,6 +5,8 @@ struct CookingStepsView: View {
     @Bindable var model: CookingModel
     /// Called when the cook taps "Done Cooking" on the last step.
     var onFinish: () -> Void = {}
+    /// Closes the Mac cooking window from the last step; `nil` outside such a window.
+    var onClose: (() -> Void)?
 
     var body: some View {
         if model.steps.isEmpty {
@@ -35,7 +37,7 @@ struct CookingStepsView: View {
                         .controlSize(.large)
                 }
 
-                CookingStepButtons(model: model)
+                CookingStepButtons(model: model, onClose: onClose)
                     .padding()
             }
             .sensoryFeedback(.selection, trigger: model.currentStep)

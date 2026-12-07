@@ -3,6 +3,8 @@ import SwiftUI
 /// Records that a recipe was cooked, with a date and an optional note.
 struct CookLogSheet: View {
     let recipe: Recipe
+    /// Called after the cooking was saved, before the sheet closes.
+    var onSave: () -> Void = {}
 
     @Environment(\.dismiss) private var dismiss
     @State private var date = Date.now
@@ -39,6 +41,7 @@ struct CookLogSheet: View {
 
     private func save() {
         recipe.markCooked(on: date, note: note)
+        onSave()
         dismiss()
     }
 }

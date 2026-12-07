@@ -9,10 +9,14 @@ struct CookingModeView: View {
     var isInWindow = false
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dismissWindow) private var dismissWindow
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var model: CookingModel
     @State private var tab = CookingTab.ingredients
     @State private var isLogging = false
+    /// "Done Cooking" was tapped: in a Mac window, saving the log entry also closes the window.
+    @State private var isFinishing = false
+    @State private var didLog = false
 
     init(recipe: Recipe, isInWindow: Bool = false) {
         self.recipe = recipe
@@ -37,7 +41,7 @@ struct CookingModeView: View {
                         CookingIngredientsList(model: model)
                             .containerRelativeFrame(.horizontal) { width, _ in width * 0.38 }
                         Divider()
-                        CookingStepsView(model: model, onFinish: { isLogging = true })
+                        CookingStepsView(model: model, onFinish: finish, onClose: windowCloseAction)
                     }
                 } else {
                     VStack {
@@ -53,7 +57,7 @@ struct CookingModeView: View {
                         case .ingredients:
                             CookingIngredientsList(model: model)
                         case .steps:
-                            CookingStepsView(model: model, onFinish: { isLogging = true })
+                            CookingStepsView(model: model, onFinish: finish, onClose: windowCloseAction)
                         }
                     }
                 }
@@ -66,7 +70,7 @@ struct CookingModeView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(.logCooking, systemImage: "checkmark.circle") { isLogging = true }
+                    Button(.logCooking, systemImage: "checkmark.circle", action: logCooking)
                         .help(Text(.logCooking))
                 }
                 if !isInWindow {
@@ -79,11 +83,42 @@ struct CookingModeView: View {
                     }
                 }
             }
-            .sheet(isPresented: $isLogging) {
-                CookLogSheet(recipe: recipe)
+            .sheet(isPresented: $isLogging, onDismiss: closeIfFinished) {
+                CookLogSheet(recipe: recipe, onSave: { didLog = true })
             }
         }
         .keepScreenAwake()
         .tracksPresentation(isEnabled: !isInWindow)
+    }
+
+    /// Closes the Mac cooking window; `nil` when cooking mode is full screen and has its own X.
+    private var windowCloseAction: (() -> Void)? {
+        guard isInWindow else { return nil }
+        return { closeWindow() }
+    }
+
+    /// Logs the cooking from the toolbar; the window stays open to keep cooking.
+    private func logCooking() {
+        isFinishing = false
+        didLog = false
+        isLogging = true
+    }
+
+    /// "Done Cooking" on the last step logs the cooking and, once saved, closes the Mac window.
+    private func finish() {
+        isFinishing = true
+        didLog = false
+        isLogging = true
+    }
+
+    /// Cancelling the log entry keeps the window open, so cooking can go on.
+    private func closeIfFinished() {
+        if isInWindow, isFinishing, didLog {
+            closeWindow()
+        }
+    }
+
+    private func closeWindow() {
+        dismissWindow(value: MacWindow.cooking(recipe.id))
     }
 }
