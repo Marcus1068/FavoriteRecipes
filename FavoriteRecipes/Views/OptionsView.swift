@@ -46,6 +46,10 @@ struct OptionsView: View {
                     Toggle(isOn: $readsStepsAloud) {
                         Label(.readStepsAutomatically, systemImage: "speaker.wave.2")
                     }
+                    NavigationLink(value: OptionsDestination.speechVoices) {
+                        Label(.speechVoiceSettings, systemImage: "person.wave.2")
+                    }
+                    .accessibilityIdentifier("options.speechVoices")
                 } footer: {
                     Text(.readStepsAutomaticallyFooter)
                 }
@@ -133,6 +137,12 @@ struct OptionsView: View {
             #else
             .navigationTitle(.options)
             #endif
+            .navigationDestination(for: OptionsDestination.self) { destination in
+                switch destination {
+                case .speechVoices:
+                    SpeechVoiceSettingsView()
+                }
+            }
             .alert(.sampleRecipesGeneratedTitle, isPresented: $generationDone) {
                 Button(.ok, role: .cancel) {}
             } message: {

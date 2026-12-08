@@ -22,6 +22,8 @@ enum UITestSupport {
         defaults.set(false, forKey: "inspireMeIncludesFavorites")
         defaults.removeObject(forKey: CookingAnimationSettings.key)
         defaults.removeObject(forKey: CookingSpeechSettings.key)
+        defaults.removeObject(forKey: SpeechVoicePreferences.voicesKey)
+        defaults.removeObject(forKey: SpeechVoicePreferences.rateKey)
     }
 
     /// A shopping list that starts empty and is kept apart from the real one.

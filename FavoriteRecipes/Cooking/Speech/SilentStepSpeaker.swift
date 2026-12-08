@@ -2,6 +2,6 @@
 final class SilentStepSpeaker: StepSpeaking {
     var onFinish: (() -> Void)?
 
-    func speak(_ text: String, language: String?) {}
+    func speak(_ request: SpeechRequest) {}
     func stop() {}
 }

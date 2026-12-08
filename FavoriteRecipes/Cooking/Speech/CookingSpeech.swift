@@ -11,9 +11,17 @@ final class CookingSpeech {
     /// The language the recipe is written in, so an Italian recipe gets an Italian voice.
     let language: String?
     @ObservationIgnored private let speaker: any StepSpeaking
+    @ObservationIgnored private let preferences: SpeechVoicePreferences
+    @ObservationIgnored private let installedVoices: () -> [SpeechVoiceOption]
 
-    init(steps: [String], speaker: (any StepSpeaking)? = nil) {
+    init(
+        steps: [String], speaker: (any StepSpeaking)? = nil,
+        preferences: SpeechVoicePreferences = SpeechVoicePreferences(),
+        installedVoices: @escaping () -> [SpeechVoiceOption] = SpeechVoiceOption.installed
+    ) {
         language = SpeechText.language(of: steps)
+        self.preferences = preferences
+        self.installedVoices = installedVoices
         // Created here, because default argument values are not main actor isolated.
         self.speaker = speaker ?? (UITestSupport.isActive ? SilentStepSpeaker() : SystemStepSpeaker())
         self.speaker.onFinish = { [weak self] in self?.isSpeaking = false }
@@ -32,7 +40,8 @@ final class CookingSpeech {
         let text = SpeechText.spoken(step, language: language)
         guard !text.isEmpty else { return }
         isSpeaking = true
-        speaker.speak(text, language: language)
+        // Read when speaking, so a voice or rate changed in Options applies to the next step.
+        speaker.speak(preferences.request(for: text, language: language, installed: installedVoices()))
     }
 
     func stop() {

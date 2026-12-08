@@ -14,11 +14,14 @@ final class SystemStepSpeaker: NSObject, StepSpeaking {
         synthesizer.delegate = self
     }
 
-    func speak(_ text: String, language: String?) {
+    func speak(_ request: SpeechRequest) {
         synthesizer.stopSpeaking(at: .immediate)
         activateAudioSession()
-        let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: language)
+        let utterance = AVSpeechUtterance(string: request.text)
+        // The chosen voice, or the system voice for the recipe's language.
+        utterance.voice = request.voiceIdentifier.flatMap(AVSpeechSynthesisVoice.init(identifier:))
+            ?? AVSpeechSynthesisVoice(language: request.language)
+        utterance.rate = Float(request.rate)
         current = ObjectIdentifier(utterance)
         synthesizer.speak(utterance)
     }
