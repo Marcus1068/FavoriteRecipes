@@ -30,6 +30,11 @@ enum UITestSupport {
         return ShoppingStore(defaults: defaults)
     }
 
+    /// Fixed foods instead of Apple Intelligence, so the photo flow works on every simulator.
+    static func makeGroceryRecognizer() -> any GroceryRecognizing {
+        FixedGroceryRecognizer()
+    }
+
     /// No iCloud in UI tests: the symbol shows "off", or "up to date" for App Store screenshots.
     static func makeCloudSyncMonitor() -> CloudSyncMonitor {
         ShowcaseData.isActive

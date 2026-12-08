@@ -14,23 +14,26 @@ import UIKit
 #if !targetEnvironment(macCatalyst)
 
 struct CameraPickerView: View {
+    /// Offers the square crop after taking the photo, as for recipe photos.
+    var allowsEditing = true
     let onCapture: (Data) -> Void
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        _CameraController(onCapture: onCapture, dismiss: dismiss)
+        _CameraController(allowsEditing: allowsEditing, onCapture: onCapture, dismiss: dismiss)
             .ignoresSafeArea()
     }
 }
 
 private struct _CameraController: UIViewControllerRepresentable {
+    let allowsEditing: Bool
     let onCapture: (Data) -> Void
     let dismiss: DismissAction
 
     func makeUIViewController(context: Context) -> UIImagePickerController {
         let picker = UIImagePickerController()
         picker.sourceType = .camera
-        picker.allowsEditing = true
+        picker.allowsEditing = allowsEditing
         picker.delegate = context.coordinator
         return picker
     }

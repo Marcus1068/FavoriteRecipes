@@ -5,6 +5,7 @@ struct ShoppingListView: View {
     @Environment(ShoppingStore.self) private var store
     @State private var showClearConfirmation = false
     @State private var remindersOutcome: RemindersOutcome?
+    @State private var photoShopping = PhotoShoppingFlow()
     @Environment(\.openURL) private var openURL
 
     /// Replaceable so tests can run without the Reminders app.
@@ -48,6 +49,11 @@ struct ShoppingListView: View {
             }
             .navigationTitle(.shoppingListTitle)
             .toolbar {
+                if PhotoShopping.makeRecognizer() != nil {
+                    ToolbarItem(placement: .primaryAction) {
+                        PhotoShoppingMenu(flow: photoShopping)
+                    }
+                }
                 if !store.isEmpty {
                     ToolbarItem(placement: .primaryAction) {
                         Menu {
@@ -78,6 +84,7 @@ struct ShoppingListView: View {
                     }
                 }
             }
+            .photoShopping(photoShopping, recognizer: PhotoShopping.makeRecognizer())
             .alert(
                 Text(remindersOutcome?.message ?? .remindersAdded),
                 isPresented: Binding(get: { remindersOutcome != nil }, set: { if !$0 { remindersOutcome = nil } }),
