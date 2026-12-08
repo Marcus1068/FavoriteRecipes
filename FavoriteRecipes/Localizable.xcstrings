@@ -10381,6 +10381,41 @@
         }
       }
     },
+    "shoppingListEmptyMessagePhoto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füge die Zutaten eines Rezepts im Kochmodus oder im Rezeptmenü hinzu, oder fotografiere die Lebensmittel auf deinem Tisch."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add the ingredients of a recipe from cooking mode or the recipe menu, or take a photo of the food on your table."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade los ingredientes de una receta desde el modo cocina o el menú de la receta, o haz una foto de los alimentos de tu mesa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoutez les ingrédients d’une recette depuis le mode cuisine ou le menu de la recette, ou photographiez les aliments sur votre table."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi gli ingredienti di una ricetta dalla modalità cucina o dal menu della ricetta, oppure fotografa gli alimenti sulla tua tavola."
+          }
+        }
+      }
+    },
     "shoppingListEmptyTitle" : {
       "extractionState" : "manual",
       "localizations" : {

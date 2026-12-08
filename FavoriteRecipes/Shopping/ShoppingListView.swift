@@ -18,7 +18,16 @@ struct ShoppingListView: View {
                     ContentUnavailableView {
                         Label(.shoppingListEmptyTitle, systemImage: "cart")
                     } description: {
-                        Text(.shoppingListEmptyMessage)
+                        if offersPhotoShopping {
+                            Text(.shoppingListEmptyMessagePhoto)
+                        } else {
+                            Text(.shoppingListEmptyMessage)
+                        }
+                    } actions: {
+                        if offersPhotoShopping {
+                            PhotoShoppingMenu(flow: photoShopping)
+                                .buttonStyle(.borderedProminent)
+                        }
                     }
                 } else {
                     List {
@@ -49,7 +58,7 @@ struct ShoppingListView: View {
             }
             .navigationTitle(.shoppingListTitle)
             .toolbar {
-                if PhotoShopping.makeRecognizer() != nil {
+                if offersPhotoShopping {
                     ToolbarItem(placement: .primaryAction) {
                         PhotoShoppingMenu(flow: photoShopping)
                     }
@@ -99,6 +108,11 @@ struct ShoppingListView: View {
                 }
             }
         }
+    }
+
+    /// True where foods can be recognized in a photo (iOS 27 with Apple Intelligence).
+    private var offersPhotoShopping: Bool {
+        PhotoShopping.makeRecognizer() != nil
     }
 
     private func sendToReminders() {
