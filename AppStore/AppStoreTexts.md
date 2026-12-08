@@ -38,7 +38,7 @@ BROWSE
 
 COOK
 • Cooking mode shows one step at a time in large type and keeps the screen on.
-• Hands busy? Cooking mode reads each step aloud, in a voice that matches the recipe's language.
+• Hands busy? Cooking mode reads each step aloud, in a voice that matches the recipe's language. Pick your favorite voice for each language and the speaking rate.
 • Small animations show what each step is about: chopping, boiling, frying, stirring, baking and more.
 • Times in a step become timers, with a Live Activity on the Lock Screen and in the Dynamic Island.
 • Scale servings, switch between metric and imperial units, and note when you cooked a dish.
@@ -131,7 +131,7 @@ STÖBERN
 
 KOCHEN
 • Der Kochmodus zeigt einen Schritt nach dem anderen in großer Schrift und hält den Bildschirm an.
-• Hände voll? Der Kochmodus liest jeden Schritt vor, mit einer Stimme in der Sprache des Rezepts.
+• Hände voll? Der Kochmodus liest jeden Schritt vor, mit einer Stimme in der Sprache des Rezepts. Lieblingsstimme für jede Sprache und Sprechtempo wählst du selbst.
 • Kleine Animationen zeigen, worum es im Schritt geht: Schneiden, Kochen, Braten, Rühren, Backen und mehr.
 • Zeitangaben werden zu Timern, mit Live Activity auf dem Sperrbildschirm und in der Dynamic Island.
 • Portionen umrechnen, zwischen metrischen und imperialen Einheiten wechseln und festhalten, wann du ein Gericht gekocht hast.
@@ -224,7 +224,7 @@ EXPLORA
 
 COCINA
 • El modo cocina muestra un paso cada vez en letra grande y mantiene la pantalla encendida.
-• ¿Tienes las manos ocupadas? El modo cocina lee cada paso en voz alta, con una voz en el idioma de la receta.
+• ¿Tienes las manos ocupadas? El modo cocina lee cada paso en voz alta, con una voz en el idioma de la receta. Elige tu voz favorita para cada idioma y la velocidad de lectura.
 • Pequeñas animaciones muestran de qué trata cada paso: cortar, hervir, freír, remover, hornear y más.
 • Los tiempos de un paso se convierten en temporizadores, con una Actividad en Directo en la pantalla bloqueada y en la Dynamic Island.
 • Ajusta las raciones, cambia entre unidades métricas e imperiales y anota cuándo cocinaste un plato.
@@ -317,7 +317,7 @@ SFOGLIA
 
 CUCINA
 • La modalità cucina mostra un passaggio alla volta a caratteri grandi e tiene lo schermo acceso.
-• Mani occupate? La modalità cucina legge ogni passaggio ad alta voce, con una voce nella lingua della ricetta.
+• Mani occupate? La modalità cucina legge ogni passaggio ad alta voce, con una voce nella lingua della ricetta. Scegli la tua voce preferita per ogni lingua e la velocità di lettura.
 • Piccole animazioni mostrano di cosa tratta ogni passaggio: tagliare, bollire, friggere, mescolare, infornare e altro.
 • I tempi di un passaggio diventano timer, con un'attività in tempo reale sulla schermata di blocco e nella Dynamic Island.
 • Adatta le porzioni, passa tra unità metriche e imperiali e annota quando hai cucinato un piatto.
@@ -410,7 +410,7 @@ PARCOURIR
 
 CUISINER
 • Le mode cuisine affiche une étape à la fois en grands caractères et garde l'écran allumé.
-• Les mains prises ? Le mode cuisine lit chaque étape à voix haute, avec une voix dans la langue de la recette.
+• Les mains prises ? Le mode cuisine lit chaque étape à voix haute, avec une voix dans la langue de la recette. Choisissez votre voix préférée pour chaque langue et le débit de parole.
 • De petites animations montrent de quoi parle chaque étape : couper, bouillir, frire, remuer, enfourner et plus encore.
 • Les durées d'une étape deviennent des minuteurs, avec une activité en direct sur l'écran verrouillé et dans la Dynamic Island.
 • Adaptez les portions, passez des unités métriques aux unités impériales et notez quand vous avez cuisiné un plat.
