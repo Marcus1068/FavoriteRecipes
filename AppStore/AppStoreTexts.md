@@ -71,6 +71,7 @@ cookbook,ingredients,shopping list,grocery,meal,dinner,baking,kitchen,timer,scan
 
 ### What's New in This Version
 ```
+• New: photograph a table with food and add what's on it to the shopping list. Apple Intelligence recognizes the food on your device, and you check the list before anything is added. Requires iOS 27 and Apple Intelligence.
 • FavoriteRecipes now feels at home on the Mac: a sidebar with your recipe count replaces the tab bar, and Settings (⌘,) and About open in their own windows.
 • New File, View and Recipe menus with keyboard shortcuts, for example ⌘N for a new recipe, ⌘E to edit, ⌘K for cooking mode and ⌘F to search.
 • On the Mac, recipes can open in their own window, and cooking mode opens in a window beside the recipe.
@@ -160,6 +161,7 @@ kochbuch,zutaten,einkaufsliste,einkaufen,essen,gericht,abendessen,backen,küche,
 
 ### Neuerungen dieser Version
 ```
+• Neu: Fotografiere einen Tisch mit Lebensmitteln und übernimm, was darauf liegt, in die Einkaufsliste. Apple Intelligence erkennt die Lebensmittel direkt auf dem Gerät, und du prüfst die Liste, bevor etwas übernommen wird. Erfordert iOS 27 und Apple Intelligence.
 • FavoriteRecipes fühlt sich jetzt auf dem Mac zu Hause: Eine Seitenleiste mit der Anzahl deiner Rezepte ersetzt die Tab-Leiste, Einstellungen (⌘,) und „Über“ öffnen sich in eigenen Fenstern.
 • Neue Menüs Ablage, Darstellung und Rezept mit Tastenkürzeln, etwa ⌘N für ein neues Rezept, ⌘E zum Bearbeiten, ⌘K für den Kochmodus und ⌘F zum Suchen.
 • Auf dem Mac öffnen sich Rezepte auf Wunsch in einem eigenen Fenster, der Kochmodus in einem Fenster neben dem Rezept.
@@ -249,6 +251,7 @@ recetario,ingredientes,lista,supermercado,comida,cena,repostería,horno,temporiz
 
 ### Novedades de esta versión
 ```
+• Nuevo: haz una foto de una mesa con alimentos y añade lo que hay en ella a la lista de la compra. Apple Intelligence reconoce los alimentos en tu dispositivo y tú revisas la lista antes de añadir nada. Requiere iOS 27 y Apple Intelligence.
 • FavoriteRecipes ahora se siente como en casa en el Mac: una barra lateral con el número de recetas sustituye a la barra de pestañas, y Ajustes (⌘,) y Acerca de se abren en ventanas propias.
 • Nuevos menús Archivo, Visualización y Receta con atajos de teclado, por ejemplo ⌘N para una receta nueva, ⌘E para editar, ⌘K para el modo cocina y ⌘F para buscar.
 • En el Mac, las recetas pueden abrirse en su propia ventana, y el modo cocina se abre en una ventana junto a la receta.
@@ -338,6 +341,7 @@ ricettario,ingredienti,lista,supermercato,pranzo,cena,dolci,forno,timer,scansion
 
 ### Novità di questa versione
 ```
+• Novità: fotografa una tavola con degli alimenti e aggiungi ciò che c'è sopra alla lista della spesa. Apple Intelligence riconosce gli alimenti sul dispositivo e tu controlli l'elenco prima che venga aggiunto qualcosa. Richiede iOS 27 e Apple Intelligence.
 • FavoriteRecipes ora si sente a casa sul Mac: una barra laterale con il numero di ricette sostituisce la barra dei pannelli, e Impostazioni (⌘,) e Informazioni si aprono in finestre proprie.
 • Nuovi menu File, Vista e Ricetta con scorciatoie da tastiera, ad esempio ⌘N per una nuova ricetta, ⌘E per modificare, ⌘K per la modalità cucina e ⌘F per cercare.
 • Sul Mac le ricette possono aprirsi in una finestra propria, e la modalità cucina si apre in una finestra accanto alla ricetta.
@@ -427,6 +431,7 @@ ingrédients,liste,repas,dîner,pâtisserie,minuteur,scanner,importer,sauvegarde
 
 ### Nouveautés de cette version
 ```
+• Nouveau : photographiez une table avec des aliments et ajoutez ce qui s'y trouve à la liste de courses. Apple Intelligence reconnaît les aliments sur votre appareil, et vous vérifiez la liste avant tout ajout. Nécessite iOS 27 et Apple Intelligence.
 • FavoriteRecipes se sent désormais chez lui sur Mac : une barre latérale avec le nombre de recettes remplace la barre d'onglets, et Réglages (⌘,) et À propos s'ouvrent dans leurs propres fenêtres.
 • Nouveaux menus Fichier, Présentation et Recette avec raccourcis clavier, par exemple ⌘N pour une nouvelle recette, ⌘E pour modifier, ⌘K pour le mode cuisine et ⌘F pour rechercher.
 • Sur Mac, les recettes peuvent s'ouvrir dans leur propre fenêtre, et le mode cuisine s'ouvre dans une fenêtre à côté de la recette.
