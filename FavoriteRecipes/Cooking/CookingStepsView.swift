@@ -3,6 +3,7 @@ import SwiftUI
 /// One preparation step at a time in large type, with previous/next buttons.
 struct CookingStepsView: View {
     @Bindable var model: CookingModel
+    let speech: CookingSpeech
     /// Called when the cook taps "Done Cooking" on the last step.
     var onFinish: () -> Void = {}
     /// Closes the Mac cooking window from the last step; `nil` outside such a window.
@@ -37,7 +38,7 @@ struct CookingStepsView: View {
                         .controlSize(.large)
                 }
 
-                CookingStepButtons(model: model, onClose: onClose)
+                CookingStepButtons(model: model, speech: speech, onClose: onClose)
                     .padding()
             }
             .sensoryFeedback(.selection, trigger: model.currentStep)

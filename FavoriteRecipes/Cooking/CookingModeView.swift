@@ -12,6 +12,8 @@ struct CookingModeView: View {
     @Environment(\.dismissWindow) private var dismissWindow
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var model: CookingModel
+    @State private var speech: CookingSpeech
+    @AppStorage(CookingSpeechSettings.key) private var readsStepsAloud = CookingSpeechSettings.defaultValue
     @State private var tab = CookingTab.ingredients
     @State private var isLogging = false
     /// "Done Cooking" was tapped: in a Mac window, saving the log entry also closes the window.
@@ -27,6 +29,7 @@ struct CookingModeView: View {
             model.currentStep = max(model.steps.count - 1, 0)
         }
         _model = State(initialValue: model)
+        _speech = State(initialValue: CookingSpeech(steps: model.steps))
         // Recipes without ingredients text go straight to the steps.
         let hasIngredients = !CookingParser.ingredients(from: recipe.ingredientsText).isEmpty
         _tab = State(initialValue: hasIngredients ? .ingredients : .steps)
@@ -41,7 +44,7 @@ struct CookingModeView: View {
                         CookingIngredientsList(model: model)
                             .containerRelativeFrame(.horizontal) { width, _ in width * 0.38 }
                         Divider()
-                        CookingStepsView(model: model, onFinish: finish, onClose: windowCloseAction)
+                        CookingStepsView(model: model, speech: speech, onFinish: finish, onClose: windowCloseAction)
                     }
                 } else {
                     VStack {
@@ -57,14 +60,18 @@ struct CookingModeView: View {
                         case .ingredients:
                             CookingIngredientsList(model: model)
                         case .steps:
-                            CookingStepsView(model: model, onFinish: finish, onClose: windowCloseAction)
+                            CookingStepsView(model: model, speech: speech, onFinish: finish, onClose: windowCloseAction)
                         }
                     }
                 }
             }
             // Stepping through the steps side by side (unfolded Duo, iPad) means the steps are what
             // matters, so folding to one column shows them instead of the ingredients.
-            .onChange(of: model.currentStep) { tab = .steps }
+            .onChange(of: model.currentStep) { _, step in
+                tab = .steps
+                guard model.steps.indices.contains(step) else { return }
+                speech.stepChanged(to: model.steps[step], readsAutomatically: readsStepsAloud)
+            }
             .flashesScrollBarsOnMac()
             .navigationTitle(recipe.displayName)
             .navigationBarTitleDisplayMode(.inline)
@@ -87,6 +94,7 @@ struct CookingModeView: View {
                 CookLogSheet(recipe: recipe, onSave: { didLog = true })
             }
         }
+        .onDisappear { speech.stop() }
         .keepScreenAwake()
         .tracksPresentation(isEnabled: !isInWindow)
     }

@@ -13,6 +13,7 @@ struct OptionsView: View {
     @State private var generationDone      = false
     @AppStorage("inspireMeIncludesFavorites") private var inspireIncludesFavorites = false
     @AppStorage(CookingAnimationSettings.key) private var cookingAnimations = CookingAnimationSettings.defaultValue
+    @AppStorage(CookingSpeechSettings.key) private var readsStepsAloud = CookingSpeechSettings.defaultValue
 
     var body: some View {
         let categoryCounts = recipes.reduce(into: [RecipeCategory: Int]()) { $0[$1.category, default: 0] += 1 }
@@ -39,6 +40,14 @@ struct OptionsView: View {
                     Label(.cookingMode, systemImage: "frying.pan")
                 } footer: {
                     Text(.cookingAnimationsFooter)
+                }
+
+                Section {
+                    Toggle(isOn: $readsStepsAloud) {
+                        Label(.readStepsAutomatically, systemImage: "speaker.wave.2")
+                    }
+                } footer: {
+                    Text(.readStepsAutomaticallyFooter)
                 }
 
                 // MARK: Introduction

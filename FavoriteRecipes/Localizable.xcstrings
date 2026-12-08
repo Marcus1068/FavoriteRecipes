@@ -8332,6 +8332,114 @@
         }
       }
     },
+    "readStepAloud" : {
+      "comment" : "Cooking mode: speaker button that reads the shown step aloud.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read Step Aloud"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schritt vorlesen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer el paso en voz alta"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leggi il passaggio ad alta voce"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire l’étape à voix haute"
+          }
+        }
+      }
+    },
+    "readStepsAutomatically" : {
+      "comment" : "Options and cooking mode speaker menu: switch that reads each step aloud as soon as it is shown.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read Steps Automatically"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schritte automatisch vorlesen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer los pasos automáticamente"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leggi i passaggi automaticamente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire les étapes automatiquement"
+          }
+        }
+      }
+    },
+    "readStepsAutomaticallyFooter" : {
+      "comment" : "Options: footer under the switch that reads cooking steps aloud.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reads each step aloud in cooking mode as soon as you go to it. The speaker button reads a step at any time; hold it to turn this on or off."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liest im Kochmodus jeden Schritt vor, sobald du zu ihm wechselst. Die Lautsprecher-Taste liest einen Schritt jederzeit vor; halte sie gedrückt, um das ein- oder auszuschalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee en voz alta cada paso del modo cocina en cuanto llegas a él. El botón del altavoz lee un paso en cualquier momento; mantenlo pulsado para activarlo o desactivarlo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legge ad alta voce ogni passaggio della modalità cucina appena ci arrivi. Il pulsante dell’altoparlante legge un passaggio in qualsiasi momento; tienilo premuto per attivarlo o disattivarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lit chaque étape du mode cuisine à voix haute dès que vous y arrivez. Le bouton haut-parleur lit une étape à tout moment ; maintenez-le enfoncé pour activer ou désactiver cette option."
+          }
+        }
+      }
+    },
     "Recipe" : {
       "localizations" : {
         "de" : {
@@ -11077,6 +11185,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Passaggio %1$lld di %2$lld"
+          }
+        }
+      }
+    },
+    "stopReading" : {
+      "comment" : "Cooking mode: speaker button while a step is being read; stops reading.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop Reading"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorlesen beenden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dejar de leer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interrompi la lettura"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter la lecture"
           }
         }
       }
