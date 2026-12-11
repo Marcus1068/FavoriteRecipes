@@ -1,6 +1,6 @@
 # App Store texts
 
-Texts for App Store Connect. All five languages are up to date for version 1.1.11. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
+Texts for App Store Connect. All five languages are up to date for version 1.1.12. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
 
 ---
 
@@ -72,6 +72,7 @@ cookbook,ingredients,shopping list,grocery,meal,dinner,baking,kitchen,timer,scan
 
 ### What's New in This Version
 ```
+• New: type your own items into the shopping list, for example "2 lemons". Amounts add up with the same ingredient from your recipes, and your items are gathered under My Items, where you can swipe them away one by one or all at once.
 • New: cooking mode reads the steps aloud. Tap the speaker button to hear the current step, or turn on "Read Steps Automatically" to hear each step as soon as you go to it. The voice matches the recipe's language, and everything happens on your device.
 • New: choose the voice for each language and the speaking rate in Options › Voice and Speed, and play a sample to try them. Enhanced and premium voices you download in Settings show up there too.
 • New: photograph a table with food and add what's on it to the shopping list. Apple Intelligence recognizes the food on your device, and you check the list before anything is added. Requires iOS 27 and Apple Intelligence.
@@ -165,6 +166,7 @@ kochbuch,zutaten,einkaufsliste,einkaufen,essen,gericht,abendessen,backen,küche,
 
 ### Neuerungen dieser Version
 ```
+• Neu: Trage eigene Einträge in die Einkaufsliste ein, etwa „2 Zitronen“. Mengen werden mit derselben Zutat aus deinen Rezepten zusammengerechnet, und deine Einträge stehen gesammelt unter „Eigene Einträge“, wo du sie einzeln oder alle auf einmal wegwischst.
 • Neu: Der Kochmodus liest die Schritte vor. Tippe auf die Lautsprecher-Taste, um den aktuellen Schritt zu hören, oder schalte „Schritte automatisch vorlesen“ ein, dann wird jeder Schritt vorgelesen, sobald du zu ihm wechselst. Die Stimme passt zur Sprache des Rezepts, und alles läuft auf dem Gerät.
 • Neu: Unter Optionen › Stimme und Tempo wählst du die Stimme für jede Sprache und das Sprechtempo und hörst dir gleich eine Probe an. Erweiterte und Premium-Stimmen, die du in den Einstellungen lädst, erscheinen dort ebenfalls.
 • Neu: Fotografiere einen Tisch mit Lebensmitteln und übernimm, was darauf liegt, in die Einkaufsliste. Apple Intelligence erkennt die Lebensmittel direkt auf dem Gerät, und du prüfst die Liste, bevor etwas übernommen wird. Erfordert iOS 27 und Apple Intelligence.
@@ -258,6 +260,7 @@ recetario,ingredientes,lista,supermercado,comida,cena,repostería,horno,temporiz
 
 ### Novedades de esta versión
 ```
+• Nuevo: añade tus propios artículos a la lista de la compra, por ejemplo «2 limones». Las cantidades se suman a las del mismo ingrediente de tus recetas, y tus artículos se reúnen en Mis artículos, donde puedes deslizarlos para quitarlos uno a uno o todos a la vez.
 • Nuevo: el modo cocina lee los pasos en voz alta. Toca el botón del altavoz para escuchar el paso actual, o activa «Leer los pasos automáticamente» para escuchar cada paso en cuanto llegas a él. La voz se adapta al idioma de la receta y todo funciona en tu dispositivo.
 • Nuevo: en Opciones › Voz y velocidad eliges la voz de cada idioma y la velocidad de lectura, y puedes escuchar una muestra. Las voces mejoradas y premium que descargues en Ajustes también aparecen ahí.
 • Nuevo: haz una foto de una mesa con alimentos y añade lo que hay en ella a la lista de la compra. Apple Intelligence reconoce los alimentos en tu dispositivo y tú revisas la lista antes de añadir nada. Requiere iOS 27 y Apple Intelligence.
@@ -351,6 +354,7 @@ ricettario,ingredienti,lista,supermercato,pranzo,cena,dolci,forno,timer,scansion
 
 ### Novità di questa versione
 ```
+• Novità: aggiungi articoli tuoi alla lista della spesa, ad esempio «2 limoni». Le quantità si sommano a quelle dello stesso ingrediente delle tue ricette, e i tuoi articoli sono raccolti in I miei articoli, dove puoi rimuoverli con uno scorrimento uno alla volta o tutti insieme.
 • Novità: la modalità cucina legge i passaggi ad alta voce. Tocca il pulsante dell'altoparlante per ascoltare il passaggio attuale, oppure attiva «Leggi i passaggi automaticamente» per ascoltare ogni passaggio appena ci arrivi. La voce segue la lingua della ricetta e tutto avviene sul dispositivo.
 • Novità: in Opzioni › Voce e velocità scegli la voce per ogni lingua e la velocità di lettura, e puoi ascoltare subito un esempio. Anche le voci migliorate e premium scaricate in Impostazioni compaiono lì.
 • Novità: fotografa una tavola con degli alimenti e aggiungi ciò che c'è sopra alla lista della spesa. Apple Intelligence riconosce gli alimenti sul dispositivo e tu controlli l'elenco prima che venga aggiunto qualcosa. Richiede iOS 27 e Apple Intelligence.
@@ -444,6 +448,7 @@ ingrédients,liste,repas,dîner,pâtisserie,minuteur,scanner,importer,sauvegarde
 
 ### Nouveautés de cette version
 ```
+• Nouveau : ajoutez vos propres articles à la liste de courses, par exemple « 2 citrons ». Les quantités s'additionnent à celles du même ingrédient de vos recettes, et vos articles sont regroupés dans Mes articles, où vous pouvez les retirer d'un balayage un par un ou tous à la fois.
 • Nouveau : le mode cuisine lit les étapes à voix haute. Touchez le bouton haut-parleur pour écouter l'étape en cours, ou activez « Lire les étapes automatiquement » pour entendre chaque étape dès que vous y arrivez. La voix suit la langue de la recette, et tout se passe sur votre appareil.
 • Nouveau : dans Options › Voix et débit, choisissez la voix de chaque langue et le débit de parole, et écoutez un extrait pour les essayer. Les voix améliorées et premium téléchargées dans Réglages y apparaissent aussi.
 • Nouveau : photographiez une table avec des aliments et ajoutez ce qui s'y trouve à la liste de courses. Apple Intelligence reconnaît les aliments sur votre appareil, et vous vérifiez la liste avant tout ajout. Nécessite iOS 27 et Apple Intelligence.
