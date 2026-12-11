@@ -6,7 +6,12 @@ struct ShoppingRecipeRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(recipe.title)
+            if recipe.isManual {
+                // Named in the current language, whichever language it was created in.
+                Text(.shoppingOwnItems)
+            } else {
+                Text(recipe.title)
+            }
             if let servings = recipe.servings {
                 Text(.shoppingForServings(servings))
                     .font(.subheadline)

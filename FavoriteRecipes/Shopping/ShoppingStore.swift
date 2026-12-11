@@ -86,6 +86,46 @@ final class ShoppingStore {
         save()
     }
 
+    /// Adds an item typed in by hand, such as "Milk" or "2 l milk". It is read like an ingredient,
+    /// so its amount is added up with the same ingredient from recipes.
+    func addManualItem(_ text: String) {
+        let line = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !line.isEmpty else { return }
+        let ingredient = IngredientParser.parse(line)
+        if let index = recipes.firstIndex(where: \.isManual) {
+            recipes[index].ingredients.append(ingredient)
+        } else {
+            var manual = ShoppingRecipe.manual()
+            manual.ingredients = [ingredient]
+            recipes.append(manual)
+        }
+        // Typing an item in shows it at once, so there is no "added" notice.
+        save()
+    }
+
+    /// Whether the item comes only from items typed in by hand, so it can be removed on its own.
+    func isManualOnly(_ item: ShoppingItem) -> Bool {
+        var fromManual = false
+        for recipe in recipes {
+            let contains = recipe.ingredients.contains { ShoppingListBuilder.groupKey(for: $0) == item.id }
+            guard contains else { continue }
+            if !recipe.isManual { return false }
+            fromManual = true
+        }
+        return fromManual
+    }
+
+    /// Removes an item typed in by hand; ingredients from recipes stay.
+    func removeManualItem(_ item: ShoppingItem) {
+        guard let index = recipes.firstIndex(where: \.isManual) else { return }
+        recipes[index].ingredients.removeAll { ShoppingListBuilder.groupKey(for: $0) == item.id }
+        if recipes[index].ingredients.isEmpty {
+            recipes.remove(at: index)
+        }
+        pruneChecked()
+        save()
+    }
+
     func remove(_ recipe: ShoppingRecipe) {
         recipes.removeAll { $0.id == recipe.id }
         pruneChecked()

@@ -6,6 +6,8 @@ struct ShoppingListView: View {
     @State private var showClearConfirmation = false
     @State private var remindersOutcome: RemindersOutcome?
     @State private var photoShopping = PhotoShoppingFlow()
+    /// "Add Item" on the empty list shows the list with its input row.
+    @State private var isAddingFirstItem = false
     @Environment(\.openURL) private var openURL
 
     /// Replaceable so tests can run without the Reminders app.
@@ -14,7 +16,7 @@ struct ShoppingListView: View {
     var body: some View {
         NavigationStack {
             Group {
-                if store.isEmpty {
+                if store.isEmpty && !isAddingFirstItem {
                     ContentUnavailableView {
                         Label(.shoppingListEmptyTitle, systemImage: "cart")
                     } description: {
@@ -24,34 +26,52 @@ struct ShoppingListView: View {
                             Text(.shoppingListEmptyMessage)
                         }
                     } actions: {
+                        Button(.shoppingAddItem, systemImage: "plus") { isAddingFirstItem = true }
+                            .buttonStyle(.borderedProminent)
+                            .accessibilityIdentifier("shopping.addItem")
                         if offersPhotoShopping {
                             PhotoShoppingMenu(flow: photoShopping)
-                                .buttonStyle(.borderedProminent)
+                                .buttonStyle(.bordered)
                         }
                     }
                 } else {
                     List {
                         Section {
+                            ShoppingAddItemField(onAdd: store.addManualItem, focusesOnAppear: isAddingFirstItem)
                             ForEach(store.items) { item in
                                 ShoppingItemRow(item: item, isChecked: store.isChecked(item)) {
                                     store.toggle(item)
+                                }
+                                .swipeActions {
+                                    // Only items typed in by hand can go on their own; the others belong to a recipe.
+                                    if store.isManualOnly(item) {
+                                        Button(.shoppingRemoveItem, systemImage: "trash", role: .destructive) {
+                                            store.removeManualItem(item)
+                                        }
+                                    }
                                 }
                             }
                         } header: {
                             Text(.shoppingItems)
                         }
 
-                        Section {
-                            ForEach(store.recipes) { recipe in
-                                ShoppingRecipeRow(recipe: recipe)
-                                    .swipeActions {
-                                        Button(.shoppingRemoveRecipe, systemImage: "trash", role: .destructive) {
-                                            store.remove(recipe)
+                        if !store.recipes.isEmpty {
+                            Section {
+                                ForEach(store.recipes) { recipe in
+                                    ShoppingRecipeRow(recipe: recipe)
+                                        .swipeActions {
+                                            Button(
+                                                recipe.isManual ? LocalizedStringResource.shoppingRemoveOwnItems
+                                                    : .shoppingRemoveRecipe,
+                                                systemImage: "trash", role: .destructive
+                                            ) {
+                                                store.remove(recipe)
+                                            }
                                         }
-                                    }
+                                }
+                            } header: {
+                                Text(.shoppingRecipes)
                             }
-                        } header: {
-                            Text(.shoppingRecipes)
                         }
                     }
                 }
@@ -94,6 +114,7 @@ struct ShoppingListView: View {
                 }
             }
             .photoShopping(photoShopping, recognizer: PhotoShopping.makeRecognizer())
+            .onDisappear { isAddingFirstItem = false }
             .alert(
                 Text(remindersOutcome?.message ?? .remindersAdded),
                 isPresented: Binding(get: { remindersOutcome != nil }, set: { if !$0 { remindersOutcome = nil } }),
