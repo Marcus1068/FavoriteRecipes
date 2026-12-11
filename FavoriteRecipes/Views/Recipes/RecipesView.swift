@@ -37,11 +37,6 @@ struct RecipesView: View {
 
     var regularRecipes: [Recipe] { filter.regular(in: allRecipes) }
 
-    /// Recipes Inspire Me may pick from; favorites only if enabled in Options.
-    var inspirationCandidates: [Recipe] {
-        inspireIncludesFavorites ? regularRecipes + favoriteRecipes : regularRecipes
-    }
-
     /// The grid instead of the favorites strip and carousel (Mac only).
     private var isShowingGrid: Bool {
         RecipeLayout.effective(storedLayout) == .grid
@@ -250,13 +245,14 @@ struct RecipesView: View {
         newRecipe = Recipe()
     }
 
-    /// Scrolls the carousel to the recipe, or opens it if it isn't in the carousel
-    /// (a favorite, or hidden by the current filter or search).
+    /// Scrolls the carousel to the recipe, or opens it if it is already the centre card or isn't in
+    /// the carousel (a favorite, or hidden by the current filter or search). Opening the centre card
+    /// matters with a single recipe: Inspire Me can only pick that one, and must still respond.
     private func show(_ recipe: Recipe) {
         if dynamicTypeSize.isAccessibilitySize || isShowingGrid {
             // The list and the grid have no carousel position to scroll to.
             openedRecipe = recipe
-        } else if let index = regularRecipes.firstIndex(where: { $0.id == recipe.id }) {
+        } else if let index = regularRecipes.firstIndex(where: { $0.id == recipe.id }), index != currentIndex {
             withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.50, dampingFraction: 0.62)) {
                 currentIndex = index
             }
@@ -310,5 +306,13 @@ struct RecipesView: View {
         guard let draft = importedDraft else { return }
         importedDraft = nil
         newRecipe = draft
+    }
+}
+
+extension RecipesView {
+    /// Recipes Inspire Me may pick from; favorites only if enabled in Options or if there is nothing else.
+    var inspirationCandidates: [Recipe] {
+        InspirationPicker.candidates(regular: regularRecipes, favorites: favoriteRecipes,
+                                     includesFavorites: inspireIncludesFavorites)
     }
 }

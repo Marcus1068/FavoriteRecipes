@@ -19,6 +19,15 @@ struct InspirationPickerTests {
         #expect(InspirationPicker.pick(from: [Int](), avoiding: nil) == nil)
     }
 
+    @Test func candidatesLeaveOutFavoritesUnlessIncluded() {
+        #expect(InspirationPicker.candidates(regular: [1, 2], favorites: [3], includesFavorites: false) == [1, 2])
+        #expect(InspirationPicker.candidates(regular: [1, 2], favorites: [3], includesFavorites: true) == [1, 2, 3])
+    }
+
+    @Test func candidatesFallBackToFavoritesWhenThereIsNothingElse() {
+        #expect(InspirationPicker.candidates(regular: [Int](), favorites: [3, 4], includesFavorites: false) == [3, 4])
+    }
+
     @Test func eventuallyPicksEveryAlternative() {
         var generator = SeededGenerator(seed: 1)
         var seen = Set<Int>()

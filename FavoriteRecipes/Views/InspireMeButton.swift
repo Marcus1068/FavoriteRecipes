@@ -52,6 +52,8 @@ struct InspireMeButton: View {
         .scaleEffect(isSpinning && !reduceMotion ? 0.94 : 1.0)
         .animation(.spring(response: 0.2), value: isSpinning)
         .sensoryFeedback(.selection, trigger: isSpinning) { _, spinning in spinning }
-        .disabled(candidates.count <= 1)
+        // With one recipe the pick is that recipe, which then opens. Disabling the button there
+        // left it looking active but doing nothing (App Review: "unresponsive").
+        .disabled(candidates.isEmpty)
     }
 }
