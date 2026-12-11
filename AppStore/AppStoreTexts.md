@@ -18,7 +18,7 @@ Collect recipes, cook & shop
 
 ### Promotional Text
 ```
-Your personal cookbook: import recipes from any website, cook step by step with timers and shop with one list. New: steps read aloud in the voice you choose.
+Your cookbook: import recipes from the web, cook step by step with timers, shop with one list. New: steps read aloud in a voice you choose, and your own list items.
 ```
 
 ### Description
@@ -114,7 +114,7 @@ Rezepte sammeln und kochen
 
 ### Werbetext
 ```
-Dein persönliches Kochbuch: Rezepte aus dem Web importieren, Schritt für Schritt mit Timern kochen und mit einer Liste einkaufen. Neu: Vorlesen in deiner Wunschstimme.
+Dein Kochbuch: Rezepte aus dem Web holen, Schritt für Schritt mit Timern kochen, mit einer Liste einkaufen. Neu: Vorlesen in deiner Wunschstimme und eigene Einträge.
 ```
 
 ### Beschreibung
@@ -210,7 +210,7 @@ Recetas, cocina y compra
 
 ### Texto promocional
 ```
-Tu recetario personal: importa recetas de cualquier web, cocina paso a paso con temporizadores y compra con una sola lista. Nuevo: pasos leídos con la voz que elijas.
+Tu recetario: importa recetas de la web, cocina paso a paso con temporizadores y compra con una lista. Nuevo: pasos leídos con la voz que elijas y tus propios artículos.
 ```
 
 ### Descripción
@@ -306,7 +306,7 @@ Ricette, cucina e spesa
 
 ### Testo promozionale
 ```
-Il tuo ricettario personale: importa ricette da qualsiasi sito, cucina passo dopo passo con i timer e fai la spesa con un'unica lista. Novità: lettura con voce a scelta.
+Il tuo ricettario: importa ricette dal web, cucina passo passo con i timer e fai la spesa con una lista. Novità: lettura con voce a scelta e articoli tuoi nella lista.
 ```
 
 ### Descrizione
@@ -402,7 +402,7 @@ Recettes, cuisine et courses
 
 ### Texte promotionnel
 ```
-Votre livre de recettes : importez de tout site, cuisinez pas à pas avec des minuteurs et faites vos courses avec une seule liste. Nouveau : lecture à la voix choisie.
+Votre livre de recettes : importez du web, cuisinez pas à pas avec minuteurs, faites vos courses sur une liste. Nouveau : lecture à la voix choisie et vos articles.
 ```
 
 ### Description
