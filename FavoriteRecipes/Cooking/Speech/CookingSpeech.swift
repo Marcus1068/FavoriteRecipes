@@ -12,12 +12,12 @@ final class CookingSpeech {
     let language: String?
     @ObservationIgnored private let speaker: any StepSpeaking
     @ObservationIgnored private let preferences: SpeechVoicePreferences
-    @ObservationIgnored private let installedVoices: () -> [SpeechVoiceOption]
+    @ObservationIgnored private let installedVoices: @MainActor () -> [SpeechVoiceOption]
 
     init(
         steps: [String], speaker: (any StepSpeaking)? = nil,
         preferences: SpeechVoicePreferences = SpeechVoicePreferences(),
-        installedVoices: @escaping () -> [SpeechVoiceOption] = SpeechVoiceOption.installed
+        installedVoices: @escaping @MainActor () -> [SpeechVoiceOption] = SpeechVoiceOption.installed
     ) {
         language = SpeechText.language(of: steps)
         self.preferences = preferences

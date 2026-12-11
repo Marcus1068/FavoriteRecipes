@@ -3,7 +3,7 @@ import Testing
 
 /// Cooking mode picks an animation from what a step says, in all five languages.
 struct CookingActionClassifierTests {
-    struct Example: Sendable, CustomTestStringConvertible {
+    nonisolated struct Example: Sendable, CustomTestStringConvertible {
         let step: String
         let expected: CookingAction?
 

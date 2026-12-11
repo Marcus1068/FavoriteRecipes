@@ -68,10 +68,11 @@ extension BackupTesting {
         return (try await BackupImportPlanner.plan(reader: reader, container: container), reader)
     }
 
-    func restore(_ url: URL, into container: ModelContainer, options: BackupImportOptions = .init(),
+    // Optional, because a default argument value is not main actor isolated.
+    func restore(_ url: URL, into container: ModelContainer, options: BackupImportOptions? = nil,
                  shopping: ShoppingStore? = nil, defaults: UserDefaults? = nil) async throws -> BackupImportSummary {
         let (plan, reader) = try await self.plan(url, into: container)
-        return try await BackupImporter.restore(plan, options: options, reader: reader, container: container,
+        return try await BackupImporter.restore(plan, options: options ?? .init(), reader: reader, container: container,
                                                 shopping: shopping ?? makeShopping(),
                                                 defaults: defaults ?? makeDefaults())
     }

@@ -54,10 +54,24 @@ struct RecipeReadingContentTests {
         #expect(!content.isEmpty)
     }
 
-    @Test(arguments: [\Recipe.servings, \Recipe.prepMinutes, \Recipe.cookMinutes])
-    func anyKnownServingsOrTimeShowsTheFacts(fact: ReferenceWritableKeyPath<Recipe, Int?>) {
+    @Test(arguments: ReadingFact.allCases)
+    func anyKnownServingsOrTimeShowsTheFacts(fact: ReadingFact) {
         let recipe = Recipe(name: "Stew")
-        recipe[keyPath: fact] = 4
+        fact.set(4, on: recipe)
         #expect(RecipeReadingContent(recipe: recipe).hasFacts)
+    }
+}
+
+/// The facts a recipe can show. Test arguments must be `Sendable`, which key paths into the
+/// main-actor `Recipe` are not.
+nonisolated enum ReadingFact: CaseIterable, Sendable {
+    case servings, prepMinutes, cookMinutes
+
+    @MainActor func set(_ value: Int, on recipe: Recipe) {
+        switch self {
+        case .servings:    recipe.servings = value
+        case .prepMinutes: recipe.prepMinutes = value
+        case .cookMinutes: recipe.cookMinutes = value
+        }
     }
 }

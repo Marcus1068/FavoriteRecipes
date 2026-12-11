@@ -88,7 +88,7 @@ struct RecipePrintDocument {
     }
 
     /// Makes text safe to place in HTML; line breaks stay line breaks.
-    static func escape(_ text: String) -> String {
+    nonisolated static func escape(_ text: String) -> String {
         text.replacing("&", with: "&amp;")
             .replacing("<", with: "&lt;")
             .replacing(">", with: "&gt;")
