@@ -18,7 +18,7 @@ Collect recipes, cook & shop
 
 ### Promotional Text
 ```
-Your cookbook: import recipes from the web, cook step by step with timers, shop with one list. New: steps read aloud in a voice you choose, and your own list items.
+Your cookbook: import recipes from the web, cook step by step with timers. New: steps read aloud in a voice you choose, your own list items and food added from a photo.
 ```
 
 ### Description
@@ -114,7 +114,7 @@ Rezepte sammeln und kochen
 
 ### Werbetext
 ```
-Dein Kochbuch: Rezepte aus dem Web holen, Schritt für Schritt mit Timern kochen, mit einer Liste einkaufen. Neu: Vorlesen in deiner Wunschstimme und eigene Einträge.
+Dein Kochbuch: Rezepte aus dem Web holen, Schritt für Schritt mit Timern kochen. Neu: Vorlesen in deiner Wunschstimme, eigene Einträge und Lebensmittel per Foto.
 ```
 
 ### Beschreibung
@@ -210,7 +210,7 @@ Recetas, cocina y compra
 
 ### Texto promocional
 ```
-Tu recetario: importa recetas de la web, cocina paso a paso con temporizadores y compra con una lista. Nuevo: pasos leídos con la voz que elijas y tus propios artículos.
+Tu recetario: importa recetas de la web y cocina paso a paso con temporizadores. Nuevo: lectura con la voz que elijas, tus propios artículos y alimentos desde una foto.
 ```
 
 ### Descripción
@@ -306,7 +306,7 @@ Ricette, cucina e spesa
 
 ### Testo promozionale
 ```
-Il tuo ricettario: importa ricette dal web, cucina passo passo con i timer e fai la spesa con una lista. Novità: lettura con voce a scelta e articoli tuoi nella lista.
+Il tuo ricettario: importa ricette dal web e cucina passo passo con i timer. Novità: lettura con voce a scelta, articoli tuoi e alimenti aggiunti da una foto.
 ```
 
 ### Descrizione
@@ -402,7 +402,7 @@ Recettes, cuisine et courses
 
 ### Texte promotionnel
 ```
-Votre livre de recettes : importez du web, cuisinez pas à pas avec minuteurs, faites vos courses sur une liste. Nouveau : lecture à la voix choisie et vos articles.
+Votre livre de recettes : importez du web, cuisinez pas à pas avec minuteurs. Nouveau : lecture à la voix choisie, vos propres articles et aliments ajoutés par photo.
 ```
 
 ### Description
