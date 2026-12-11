@@ -69,7 +69,7 @@ PRIVATE AND SAFE
 
 ### Keywords
 ```
-cookbook,ingredients,shopping list,grocery,meal,dinner,baking,kitchen,timer,scan,import,backup,food
+cookbook,ingredients,shopping list,grocery,dinner,baking,kitchen,timer,scan,import,read aloud,food
 ```
 
 ### What's New in This Version
@@ -165,7 +165,7 @@ PRIVAT UND SICHER
 
 ### Schlüsselwörter
 ```
-kochbuch,zutaten,einkaufsliste,einkaufen,essen,gericht,abendessen,backen,küche,timer,scannen,backup
+kochbuch,zutaten,einkaufsliste,einkaufen,essen,stimme,abendessen,backen,küche,timer,scannen,vorlesen
 ```
 
 ### Neuerungen dieser Version
@@ -261,7 +261,7 @@ PRIVADA Y SEGURA
 
 ### Palabras clave
 ```
-recetario,ingredientes,lista,supermercado,comida,cena,repostería,horno,temporizador,escanear,menú
+recetario,ingredientes,lista,supermercado,comida,cena,repostería,voz,temporizador,escanear,menú
 ```
 
 ### Novedades de esta versión
@@ -357,7 +357,7 @@ PRIVATA E SICURA
 
 ### Parole chiave
 ```
-ricettario,ingredienti,lista,supermercato,pranzo,cena,dolci,forno,timer,scansione,backup,menu,cibo
+ricettario,ingredienti,lista,supermercato,pranzo,cena,dolci,forno,timer,scansione,voce,menu,cibo
 ```
 
 ### Novità di questa versione
@@ -453,7 +453,7 @@ PRIVÉE ET SÛRE
 
 ### Mots-clés
 ```
-ingrédients,liste,repas,dîner,pâtisserie,minuteur,scanner,importer,sauvegarde,menu,épicerie,plat
+ingrédients,liste,repas,dîner,pâtisserie,minuteur,scanner,importer,voix,menu,épicerie,plat
 ```
 
 ### Nouveautés de cette version
