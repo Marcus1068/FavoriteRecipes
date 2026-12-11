@@ -46,6 +46,7 @@ COOK
 SHOP
 • Put several recipes on one shopping list. Matching ingredients are added up.
 • Type in your own items too, such as "2 lemons". They add up with your recipes.
+• Photograph the food on your table and add it to the list. Apple Intelligence recognizes it on your device (iOS 27).
 • The list syncs through iCloud to all your devices, or goes to Reminders.
 
 ON ALL YOUR DEVICES
@@ -141,6 +142,7 @@ KOCHEN
 EINKAUFEN
 • Mehrere Rezepte auf eine Einkaufsliste setzen. Gleiche Zutaten werden addiert.
 • Eigene Einträge dazuschreiben, etwa „2 Zitronen“. Sie werden mit deinen Rezepten zusammengerechnet.
+• Lebensmittel auf dem Tisch fotografieren und in die Liste übernehmen. Apple Intelligence erkennt sie auf dem Gerät (iOS 27).
 • Die Liste synchronisiert über iCloud auf alle deine Geräte oder geht an die Erinnerungen.
 
 AUF ALLEN GERÄTEN
@@ -236,6 +238,7 @@ COCINA
 COMPRA
 • Pon varias recetas en una sola lista de la compra. Los ingredientes iguales se suman.
 • Añade también tus propios artículos, como «2 limones». Se suman a los de tus recetas.
+• Haz una foto de los alimentos de tu mesa y añádelos a la lista. Apple Intelligence los reconoce en tu dispositivo (iOS 27).
 • La lista se sincroniza con iCloud en todos tus dispositivos o se envía a Recordatorios.
 
 EN TODOS TUS DISPOSITIVOS
@@ -331,6 +334,7 @@ CUCINA
 FAI LA SPESA
 • Metti più ricette in un'unica lista della spesa. Gli ingredienti uguali vengono sommati.
 • Aggiungi anche articoli tuoi, come «2 limoni». Si sommano a quelli delle tue ricette.
+• Fotografa gli alimenti sulla tavola e aggiungili alla lista. Apple Intelligence li riconosce sul dispositivo (iOS 27).
 • La lista si sincronizza con iCloud su tutti i tuoi dispositivi o finisce in Promemoria.
 
 SU TUTTI I TUOI DISPOSITIVI
@@ -426,6 +430,7 @@ CUISINER
 FAIRE LES COURSES
 • Mettez plusieurs recettes sur une seule liste de courses. Les ingrédients identiques sont additionnés.
 • Ajoutez aussi vos propres articles, comme « 2 citrons ». Ils s'additionnent à ceux de vos recettes.
+• Photographiez les aliments sur votre table et ajoutez-les à la liste. Apple Intelligence les reconnaît sur votre appareil (iOS 27).
 • La liste se synchronise via iCloud sur tous vos appareils ou part dans Rappels.
 
 SUR TOUS VOS APPAREILS
