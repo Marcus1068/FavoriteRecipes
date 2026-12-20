@@ -59,7 +59,9 @@ struct RecipesView: View {
             // .background{} keeps the dynamic image purely decorative —
             // it does not participate in layout — and the VStack receives the
             // exact safe-area–bounded content height from NavigationStack.
-            RecipesPageLayout {
+            // The favorites strip shows only above the carousel.
+            RecipesPageLayout(showsFavorites: !favorites.isEmpty
+                              && !dynamicTypeSize.isAccessibilitySize && !isShowingGrid) {
                 // Category filter — fixed height ~50 pt
                 CategoryFilterView(selected: $filter.category)
                     .padding(.vertical, 10)

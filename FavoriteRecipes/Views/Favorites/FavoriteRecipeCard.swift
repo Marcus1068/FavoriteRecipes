@@ -10,7 +10,11 @@ struct FavoriteRecipeCard: View {
     @State private var recipeToCook: Recipe?
 
     @ScaledMetric(relativeTo: .largeTitle) private var placeholderIconSize = 36
-    @ScaledMetric private var side: CGFloat = 112
+    @ScaledMetric private var regularSide = RecipesPageMetrics.favoriteSide
+    @ScaledMetric private var compactSide = RecipesPageMetrics.compactFavoriteSide
+    /// Smaller tiles where the page is short (the folded iPhone Duo), so Inspire Me stays on screen.
+    @Environment(\.isRecipesPageCompact) private var isCompact
+    private var side: CGFloat { isCompact ? compactSide : regularSide }
 
     var body: some View {
         Button { recipeToRead = recipe } label: {

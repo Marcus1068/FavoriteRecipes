@@ -8,15 +8,24 @@ import SwiftUI
 /// containers rebuilt the cards and closed whatever they presented (cooking mode, reading view).
 struct RecipesPageLayout<Content: View>: View {
     @Environment(TimerCenter.self) private var timerCenter
+    /// Whether the favorites strip is on the page; it needs room of its own.
+    let showsFavorites: Bool
     @ViewBuilder let content: Content
     @State private var visibleHeight: CGFloat = 0
+    /// 1 at the default text size; the chips, labels and Inspire Me grow with Dynamic Type.
+    @ScaledMetric private var textScale: CGFloat = 1
+
+    private var metrics: RecipesPageMetrics {
+        RecipesPageMetrics(showsFavorites: showsFavorites, timerCount: timerCenter.timers.count,
+                           textScale: textScale)
+    }
+
+    /// Too short for the regular sizes (the folded iPhone Duo): the cards and tiles get smaller.
+    private var isCompact: Bool { metrics.isCompact(visibleHeight: visibleHeight) }
 
     /// Below this height the page is laid out at this height and scrolls: room for the chips,
     /// favorites, the smallest carousel and Inspire Me, plus the running timers above them.
-    private var minimumHeight: CGFloat {
-        let timers = timerCenter.timers.count
-        return 600 + (timers > 0 ? 32 + CGFloat(timers) * 72 : 0)
-    }
+    private var minimumHeight: CGFloat { metrics.minimumHeight(compact: isCompact) }
 
     private var isShort: Bool { visibleHeight < minimumHeight }
 
@@ -24,6 +33,7 @@ struct RecipesPageLayout<Content: View>: View {
         ScrollView {
             VStack(spacing: 0) { content }
                 .frame(height: visibleHeight > 0 ? max(visibleHeight, minimumHeight) : nil)
+                .environment(\.isRecipesPageCompact, isCompact)
         }
         .scrollDisabled(!isShort)
         .scrollIndicatorsHiddenOnTouch()

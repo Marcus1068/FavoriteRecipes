@@ -9,11 +9,13 @@ struct RecipeCarouselSection: View {
     let onPick: (Recipe) -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.isRecipesPageCompact) private var isCompact
 
     var body: some View {
         CarouselView(recipes: recipes, currentIndex: $currentIndex)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .frame(minHeight: 220)
+            .frame(minHeight: isCompact ? RecipesPageMetrics.compactCarouselMinimum
+                                        : RecipesPageMetrics.carouselMinimum)
             // Arrow-key navigation via UIKit pressesBegan.
             // See KeyboardNavigationHandler.swift for the rationale
             // behind this approach vs onKeyPress / keyboardShortcut.
