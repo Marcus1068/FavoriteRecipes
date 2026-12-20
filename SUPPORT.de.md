@@ -76,10 +76,27 @@ Der Bildschirm bleibt nur an, solange der Kochmodus offen ist. Starte den Kochmo
 **Mengen werden nicht umgerechnet oder skaliert.**
 Die App erkennt Menge und Einheit am Anfang einer Zutatenzeile, zum Beispiel „200 g Mehl“ oder „1 ½ EL Öl“. Zeilen wie „Salz nach Geschmack“ bleiben unverändert.
 
+**Wie finde ich Rezepte, die ich mit dem kochen kann, was ich da habe?**
+Tippe auf die Kühlschrank-Taste in der Symbolleiste der Rezepte-Seite, um **Was kann ich kochen?** zu öffnen, und trage ein, was du zu Hause hast: Zutaten eintippen (mehrere durch Kommas getrennt) oder unter iOS 27 mit Apple Intelligence aus einem Foto hinzufügen. Die App zeigt zuerst deine Rezepte, bei denen am wenigsten fehlt; Salz, Pfeffer, Öl und Wasser zählen immer als vorhanden. Wische über ein Rezept oder drücke länger darauf und wähle **Fehlendes auf die Einkaufsliste**, um den Rest auf deine Liste zu setzen.
+
 ### Einkaufsliste
 
 **Das Übertragen in Erinnerungen funktioniert nicht.**
 Die App braucht vollen Zugriff auf Erinnerungen, um eine eigene Liste anzulegen. Hast du den Zugriff verweigert, bietet die App an, die Einstellungen zu öffnen; du kannst ihn auch unter **Einstellungen → Apps → FavoriteRecipes → Erinnerungen** erlauben. Deine anderen Erinnerungen liest die App nicht.
+
+**Wie schalte ich das Ordnen nach Bereichen aus?**
+Öffne das Menü **…** der Einkaufsliste und schalte **Nach Bereichen ordnen** aus.
+
+**Warum steht ein Eintrag im falschen Bereich?**
+Die App ordnet die Einträge mit eingebauten Wortlisten direkt auf deinem Gerät zu. Was sie nicht erkennt, landet unter **Sonstiges**; stört dich die Einteilung, schalte **Nach Bereichen ordnen** aus.
+
+### Widgets
+
+**Wie füge ich die Widgets hinzu?**
+Lege den Finger auf den Home-Bildschirm, tippe auf **Bearbeiten → Widget hinzufügen** und wähle **FavoriteRecipes**. Es gibt zwei Widgets in je drei Größen: **Rezept des Tages** und **Einkaufsliste**. Widgets gibt es auf iPhone und iPad.
+
+**Warum erscheint ein im Widget abgehakter Eintrag erst später in der App?**
+Das Widget kann nicht selbst synchronisieren. Die App übernimmt deine Haken, sobald du sie das nächste Mal öffnest, und synchronisiert sie dann über iCloud auf deine anderen Geräte.
 
 ### Daten
 

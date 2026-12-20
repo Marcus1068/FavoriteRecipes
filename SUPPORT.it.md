@@ -76,10 +76,27 @@ Lo schermo resta acceso solo mentre la modalità cucina è aperta. Avvia la moda
 **Le quantità non vengono convertite o adattate.**
 L'app riconosce quantità e unità all'inizio di una riga di ingrediente, per esempio «200 g farina». Righe come «sale q.b.» restano invariate.
 
+**Come trovo le ricette che posso cucinare con quello che ho?**
+Tocca il pulsante del frigorifero nella barra degli strumenti della pagina Ricette per aprire **Cosa posso cucinare?** e indica cosa hai in casa: scrivi gli ingredienti (più di uno separati da virgole) o, su iOS 27 con Apple Intelligence, aggiungili da una foto. L'app mostra prima le tue ricette a cui mancano meno ingredienti; sale, pepe, olio e acqua contano sempre come presenti. Scorri su una ricetta o tienila premuta e scegli **Aggiungi ciò che manca alla lista** per mettere il resto nella tua lista.
+
 ### Lista della spesa
 
 **L'invio della lista a Promemoria non funziona.**
 L'app ha bisogno dell'accesso completo a Promemoria per creare un proprio elenco. Se hai negato l'accesso, l'app propone di aprire Impostazioni; puoi anche consentirlo in **Impostazioni → App → FavoriteRecipes → Promemoria**. L'app non legge gli altri promemoria.
+
+**Come disattivo il raggruppamento per reparto?**
+Apri il menu **…** della lista della spesa e disattiva **Raggruppa per reparto**.
+
+**Perché un articolo è nel reparto sbagliato?**
+L'app assegna gli articoli ai reparti con elenchi di parole integrati, direttamente sul tuo dispositivo. Ciò che non riconosce finisce in **Altro**; se il raggruppamento ti disturba, disattiva **Raggruppa per reparto**.
+
+### Widget
+
+**Come aggiungo i widget?**
+Tieni premuto sulla schermata Home, tocca **Modifica → Aggiungi widget** e scegli **FavoriteRecipes**. Ci sono due widget, ognuno in tre dimensioni: **Ricetta del giorno** e **Lista della spesa**. I widget sono disponibili su iPhone e iPad.
+
+**Perché un articolo spuntato nel widget compare nell'app solo più tardi?**
+Il widget non può sincronizzarsi da solo. L'app riprende le tue spunte la prossima volta che la apri e poi le sincronizza con gli altri dispositivi tramite iCloud.
 
 ### Dati
 

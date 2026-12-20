@@ -7208,6 +7208,78 @@
         }
       }
     },
+    "onboardingPantryMessage" : {
+      "comment" : "Introduction: description of a feature.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the fridge and list what you have at home, or take a photo. You see the recipes that need the fewest extras."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe auf den Kühlschrank und gib ein, was du zu Hause hast, oder mach ein Foto. Du siehst die Rezepte, für die am wenigsten fehlt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca la nevera y anota lo que tienes en casa, o haz una foto. Verás las recetas a las que les falta menos."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca il frigorifero e scrivi cosa hai in casa, oppure scatta una foto. Vedrai le ricette a cui manca meno."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touche le réfrigérateur et indique ce que tu as chez toi, ou prends une photo. Tu vois les recettes auxquelles il manque le moins."
+          }
+        }
+      }
+    },
+    "onboardingPantryTitle" : {
+      "comment" : "Introduction: title of a feature.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What Can I Cook?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was kann ich kochen?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué puedo cocinar?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cosa posso cucinare?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Que puis-je cuisiner ?"
+          }
+        }
+      }
+    },
     "onboardingScanMessage" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7274,6 +7346,78 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scansiona ricette"
+          }
+        }
+      }
+    },
+    "onboardingShoppingMessage" : {
+      "comment" : "Introduction: description of a feature.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The shopping list groups ingredients by aisle, from fruit and vegetables to drinks. Type in your own items too; they are marked in orange."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Einkaufsliste ordnet die Zutaten nach Bereichen, von Obst und Gemüse bis zu Getränken. Eigene Einträge tippst du dazu, sie sind orange markiert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La lista de la compra agrupa los ingredientes por secciones, de frutas y verduras a bebidas. Añade también tus propios artículos; se marcan en naranja."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La lista della spesa raggruppa gli ingredienti per reparto, da frutta e verdura alle bevande. Aggiungi anche articoli tuoi: sono segnati in arancione."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La liste de courses regroupe les ingrédients par rayon, des fruits et légumes aux boissons. Ajoute aussi tes propres articles : ils sont marqués en orange."
+          }
+        }
+      }
+    },
+    "onboardingShoppingTitle" : {
+      "comment" : "Introduction: title of a feature.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shop by Aisle"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einkaufen nach Bereichen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compra por secciones"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spesa per reparti"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Courses par rayon"
           }
         }
       }
@@ -7414,6 +7558,78 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Importa dal web"
+          }
+        }
+      }
+    },
+    "onboardingWidgetsMessage" : {
+      "comment" : "Introduction: description of a feature.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put the recipe of the day or your shopping list on the Home Screen, and tick off items right there."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lege das Rezept des Tages oder die Einkaufsliste auf den Home-Bildschirm und hake Einträge direkt dort ab."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pon la receta del día o tu lista de la compra en la pantalla de inicio y marca los artículos allí mismo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metti la ricetta del giorno o la lista della spesa nella schermata Home e spunta gli articoli direttamente lì."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Place la recette du jour ou ta liste de courses sur l'écran d'accueil et coche les articles directement."
+          }
+        }
+      }
+    },
+    "onboardingWidgetsTitle" : {
+      "comment" : "Introduction: title of a feature.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widgets"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widgets"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widgets"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widgets"
           }
         }
       }

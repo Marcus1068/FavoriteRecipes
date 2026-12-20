@@ -76,10 +76,27 @@ L'écran ne reste allumé que tant que le mode cuisine est ouvert. Lancez le mod
 **Les quantités ne sont pas converties ni adaptées.**
 L'app reconnaît la quantité et l'unité au début d'une ligne d'ingrédient, par exemple « 200 g farine ». Les lignes comme « sel selon le goût » restent inchangées.
 
+**Comment trouver des recettes à cuisiner avec ce que j'ai ?**
+Touchez le bouton du réfrigérateur dans la barre d'outils de la page Recettes pour ouvrir **Que puis-je cuisiner ?** et indiquez ce que vous avez chez vous : tapez des ingrédients (plusieurs séparés par des virgules) ou, sous iOS 27 avec Apple Intelligence, ajoutez-les depuis une photo. L'app affiche d'abord vos recettes où il manque le moins d'ingrédients ; le sel, le poivre, l'huile et l'eau comptent toujours comme disponibles. Balayez une recette ou maintenez le doigt dessus et choisissez **Ajouter le manquant à la liste** pour mettre le reste sur votre liste.
+
 ### Liste de courses
 
 **L'envoi de la liste dans Rappels ne fonctionne pas.**
 L'app a besoin d'un accès complet à Rappels pour créer sa propre liste. Si vous avez refusé l'accès, l'app propose d'ouvrir Réglages ; vous pouvez aussi l'autoriser dans **Réglages → Apps → FavoriteRecipes → Rappels**. L'app ne lit pas vos autres rappels.
+
+**Comment désactiver le classement par rayon ?**
+Ouvrez le menu **…** de la liste de courses et désactivez **Grouper par rayon**.
+
+**Pourquoi un article est-il dans le mauvais rayon ?**
+L'app classe les articles par rayon à l'aide de listes de mots intégrées, directement sur votre appareil. Ce qu'elle ne reconnaît pas va dans **Autres** ; si le classement vous gêne, désactivez **Grouper par rayon**.
+
+### Widgets
+
+**Comment ajouter les widgets ?**
+Maintenez le doigt sur l'écran d'accueil, touchez **Modifier → Ajouter un widget** et choisissez **FavoriteRecipes**. Il y a deux widgets, chacun en trois tailles : **Recette du jour** et **Liste de courses**. Les widgets sont disponibles sur iPhone et iPad.
+
+**Pourquoi un article coché dans le widget n'apparaît-il que plus tard dans l'app ?**
+Le widget ne peut pas se synchroniser seul. L'app reprend vos coches la prochaine fois que vous l'ouvrez, puis les synchronise sur vos autres appareils via iCloud.
 
 ### Données
 

@@ -15,7 +15,9 @@ Die App gibt es auf **Deutsch, Englisch, Spanisch, Italienisch und Französisch*
 - [Rezepte durchstöbern](#rezepte-durchstöbern)
 - [Rezepte bearbeiten](#rezepte-bearbeiten)
 - [Kochen](#kochen)
+- [Was kann ich kochen?](#was-kann-ich-kochen)
 - [Einkaufen](#einkaufen)
+- [Widgets](#widgets)
 - [Optionen und Statistik](#optionen-und-statistik)
 - [Siri, Kurzbefehle und Spotlight](#siri-kurzbefehle-und-spotlight)
 - [iPad und Mac](#ipad-und-mac)
@@ -40,7 +42,7 @@ Die App hat vier Tabs:
 | **Optionen** | Einstellungen für „Inspirier mich“, die Einführung, Statistik und Datenverwaltung |
 | **Info** | Version und eine kurze Beschreibung der App |
 
-Beim ersten Start stellt eine kurze Einführung die wichtigsten Funktionen vor. Du kannst sie in den Optionen jederzeit wieder aufrufen.
+Beim ersten Start stellt eine kurze Einführung die wichtigsten Funktionen vor, darunter „Was kann ich kochen?“, Einkaufen nach Bereichen und die Widgets. Du kannst sie in den Optionen jederzeit wieder aufrufen.
 
 ---
 
@@ -103,7 +105,7 @@ Favoriten erscheinen in einer eigenen Leiste über dem Karussell und sind so imm
 Kategorien: Fleisch · Nudeln · Fisch · Vegetarisch · Vegan · Salat · Suppe · Brot · Frühstück · Kuchen · Kekse · Desserts · Getränke.
 
 ### Inspirier mich
-Keine Idee? **Inspirier mich** wählt ein zufälliges Rezept. In den Optionen legst du fest, ob Favoriten dabei sein sollen.
+Keine Idee? **Inspirier mich** wählt ein zufälliges Rezept. Das klappt auch mit nur einem Rezept oder wenn du nur Favoriten hast. In den Optionen legst du fest, ob Favoriten dabei sein sollen.
 
 ---
 
@@ -138,6 +140,16 @@ Nach dem Kochen trägst du das Datum mit einer Notiz ein, etwa „nächstes Mal 
 
 ---
 
+## Was kann ich kochen?
+
+Tippe auf den Kühlschrank-Button in der Symbolleiste der Rezepte, um **Was kann ich kochen?** zu öffnen:
+- Unter **Das habe ich** trägst du ein, was du zu Hause hast: Zutaten eintippen (mehrere auf einmal, durch Kommas getrennt) oder **Aus Foto hinzufügen** nutzen (Lebensmittelerkennung mit Apple Intelligence auf dem Gerät, iOS 27). Die Liste bleibt für das nächste Mal erhalten.
+- Die App zeigt deine eigenen Rezepte mit diesen Zutaten, die mit den wenigsten fehlenden Zutaten zuerst: „Noch nötig: Burrata und Basilikum“ oder „Alles da“.
+- Salz, Pfeffer, Öl und Wasser zählen immer als vorhanden.
+- Tippe auf ein Rezept, um es zu öffnen. Wischen oder langes Drücken bietet **Fehlendes auf die Einkaufsliste**.
+
+---
+
 ## Einkaufen
 
 Setze Rezepte über das Kartenmenü oder die Leseansicht auf die Einkaufsliste. Die Liste:
@@ -147,7 +159,29 @@ Setze Rezepte über das Kartenmenü oder die Leseansicht auf die Einkaufsliste. 
 - lässt dich Einträge beim Einkaufen abhaken;
 - bleibt über iCloud auf allen Geräten gleich, auch die abgehakten Einträge.
 
+### Eigene Einträge
+Tippe Einträge ein, die in keinem Rezept stehen. Sie sind mit einem orangefarbenen Kästchen und einem kleinen Stift markiert, VoiceOver liest sie als „Eigener Eintrag“. Der Eintrag **Eigene Einträge** unter den Rezepten trägt denselben Stift.
+
+### Aus Foto hinzufügen
+Mit iOS 27 und Apple Intelligence erkennt **Aus Foto hinzufügen** Lebensmittel auf einem Foto aus der Mediathek oder der Kamera, direkt auf dem Gerät. Du prüfst die vorgeschlagenen Einträge und Mengen; nur angehakte Einträge werden übernommen.
+
+### Nach Bereichen
+Die Liste ist in zehn Bereiche gegliedert, in der Reihenfolge, in der man durch einen Laden geht, jeder mit eigenem Symbol:
+
+Obst & Gemüse · Brot & Backwaren · Milchprodukte & Eier · Fleisch & Fisch · Vorrat · Backzutaten · Gewürze · Tiefkühl · Getränke · Sonstiges
+
+Die Einträge werden auf dem Gerät mit eingebauten Wortlisten in allen fünf Sprachen zugeordnet, die zusammengesetzte Wörter und Mehrzahl verstehen („Kirschtomaten“ landet bei Obst & Gemüse, „Tomatenmark“ beim Vorrat). Alles mit „TK“ oder „Tiefkühl“ landet immer bei Tiefkühl, Unbekanntes bei Sonstiges. Die Gliederung ist standardmäßig an; ausschalten lässt sie sich mit **Nach Bereichen ordnen** im Mehr-Menü (…) der Liste.
+
+### Liste teilen
 Teile die Liste als Text oder übertrage sie in eine Liste der **Erinnerungen**. Wurde der Zugriff auf Erinnerungen verweigert, bietet die App an, die Einstellungen zu öffnen.
+
+---
+
+## Widgets
+
+Auf iPhone und iPad gibt es zwei Home-Bildschirm-Widgets in klein, mittel und groß:
+- **Rezept des Tages**: jeden Tag ein anderes deiner Rezepte, Rezepte mit Foto zuerst; das Foto füllt das Widget. Ein Tipp öffnet das Rezept in der App.
+- **Einkaufsliste**: die Einträge, die noch fehlen, nach Bereichen sortiert, wenn die Gliederung an ist. Hake Einträge direkt im Widget ab; die App übernimmt die Haken beim nächsten Öffnen und synchronisiert sie über iCloud. Ein Tipp auf das Widget öffnet die Einkaufsliste.
 
 ---
 
@@ -177,6 +211,8 @@ Zu jedem Satz gibt es eine zweite Variante (zum Beispiel „Was soll ich mit Fav
 - Tastaturkurzbefehle: **⌘N** neues Rezept, **⌘I** importieren und die **Pfeiltasten**, um durch das Karussell und die Schritte im Kochmodus zu blättern.
 - Auf dem Mac behält das Fenster Größe und Position zwischen den Starts.
 - Die Layouts passen sich großen Bildschirmen, Split View und schmalen Fenstern an, auch Geräten mit seitlicher Statusspalte.
+- Auf dem Außenbildschirm des zugeklappten iPhone Duo werden die Favoriten-Kacheln und die Karussellkarte kleiner, sodass **Inspirier mich** vollständig sichtbar bleibt.
+- Die Mac-App hat keine Widgets.
 
 ---
 
@@ -195,6 +231,7 @@ Zu jedem Satz gibt es eine zweite Variante (zum Beispiel „Was soll ich mit Fav
 
 - Rezepte liegen in deiner privaten iCloud-Datenbank (CloudKit), die Einkaufsliste im iCloud-Schlüsselwertspeicher der App. Ohne iCloud bleibt beides auf dem Gerät.
 - Texterkennung und Apple Intelligence laufen vollständig auf dem Gerät.
+- Die Daten für die Widgets (Rezepttitel, kleine Fotos und die Einkaufsliste) sind eine lokale Kopie in der App Group der App, die nur ihre eigenen Widgets lesen. Dafür verlässt nichts das Gerät.
 - Die App enthält keine Analyse, kein Tracking und keinen Code von Drittanbietern.
 - Zugriff auf Kamera, Erinnerungen und Mitteilungen wird erst angefragt, wenn du die jeweilige Funktion nutzt. Fotos wählst du über die Fotoauswahl des Systems, die keinen Zugriff auf deine Mediathek braucht.
 
@@ -261,7 +298,10 @@ FavoriteRecipes/                 App-Target
 ├── Exchange/                    Dateiformat .favoriterecipe
 ├── Ingredients/                 Zutaten-Parser, Einheiten, Skalierung und Umrechnung
 ├── Cooking/                     Kochmodus, Schritt-Timer, TimerCenter
-├── Shopping/                    Einkaufsliste und Export in Erinnerungen
+├── Pantry/                      Was kann ich kochen?
+├── Shopping/                    Einkaufsliste, Bereiche (Aisles/) und Export in Erinnerungen
+├── PhotoShopping/               Aus Foto hinzufügen: Lebensmittelerkennung für die Einkaufsliste
+├── Widgets/                     Schreibt die Widget-Daten und übernimmt Haken aus dem Widget
 ├── Assistant/                   Apple Intelligence auf dem Gerät (Foundation Models)
 ├── AppIntents/                  Siri, Kurzbefehle und Spotlight
 ├── Navigation/                  AppNavigation: zentraler Einstieg für Links, Kurzbefehle und Intents
@@ -272,8 +312,8 @@ FavoriteRecipes/                 App-Target
 ├── InfoPlist.xcstrings          Berechtigungstexte und Namen
 └── AppShortcuts.xcstrings       Siri-Sätze
 FavoriteRecipesShare/            Teilen-Erweiterung: schickt Links aus anderen Apps an den Web-Import
-FavoriteRecipesWidgets/          Live Activity für laufende Timer
-Shared/                          TimerActivityAttributes, von App und Widget genutzt
+FavoriteRecipesWidgets/          Widgets „Rezept des Tages“ und „Einkaufsliste“, Timer-Live-Activity
+Shared/                          Von App und Widgets gemeinsam genutzte Daten (Timer-Attribute, Widget-Snapshot, Links)
 FavoriteRecipesTests/            Unit-Tests
 FavoriteRecipesUITests/          UI-Tests, inklusive Barrierefreiheits-Audits
 ```
@@ -285,6 +325,7 @@ FavoriteRecipesUITests/          UI-Tests, inklusive Barrierefreiheits-Audits
 - **SwiftData** mit einem einzigen `@Model`, `Recipe`, synchronisiert über den CloudKit-Container `iCloud.de.marcus-deuss.FavoriteRecipes`. Wegen CloudKit haben alle Model-Properties Standardwerte oder sind optional.
 - **Beobachtbarer Zustand**: app-weite Modelle (`AppNavigation`, `ShoppingStore`, `TimerCenter`, `UndoDeleteModel`) sind `@Observable`-Klassen, die über das Environment weitergegeben werden.
 - **Navigation**: Deep Links, Tastaturkurzbefehle, App Intents und die Teilen-Erweiterung laufen alle über `AppNavigation.request(_:)`.
+- **Widgets**: Die App schreibt einen kleinen Snapshot (Rezepttitel, kleine Fotos, Einkaufsliste) in die App Group `group.de.marcus-deuss.FavoriteRecipes`; die Widgets lesen ihn nur. Haken aus dem Einkaufslisten-Widget übernimmt die App beim nächsten Start. Ein Tipp auf ein Widget öffnet `favoriterecipes://recipe/<id>` oder `favoriterecipes://shopping`, was über `AppNavigation` läuft.
 - **Concurrency**: Main-Actor als Standard-Isolation, mit Approachable Concurrency.
 - **Lokalisierung** über String-Kataloge mit Symbol-Keys, z. B. `Text(.myRecipes)`.
 - **Keine Abhängigkeiten von Drittanbietern**: nur SwiftUI und Apple-Frameworks.

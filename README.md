@@ -15,7 +15,9 @@ The app is available in **English, German, Spanish, Italian and French**. It is 
 - [Browsing your recipes](#browsing-your-recipes)
 - [Editing a recipe](#editing-a-recipe)
 - [Cooking](#cooking)
+- [What Can I Cook?](#what-can-i-cook)
 - [Shopping](#shopping)
+- [Widgets](#widgets)
 - [Options and statistics](#options-and-statistics)
 - [Siri, Shortcuts and Spotlight](#siri-shortcuts-and-spotlight)
 - [iPad and Mac](#ipad-and-mac)
@@ -40,7 +42,7 @@ The app has four tabs:
 | **Options** | Inspire Me settings, the introduction, statistics and data management |
 | **About** | Version and a short description of the app |
 
-On first launch, a short introduction presents the main features. You can show it again at any time from Options.
+On first launch, a short introduction presents the main features, including What Can I Cook?, shopping by aisle and the widgets. You can show it again at any time from Options.
 
 ---
 
@@ -103,7 +105,7 @@ Favorite recipes appear in their own strip above the carousel, so they are alway
 Categories: Meat · Noodles · Fish · Vegetarian · Vegan · Salad · Soup · Bread · Breakfast · Cake · Cookies · Desserts · Drinks.
 
 ### Inspire Me
-Can't decide? **Inspire Me** picks a random recipe. In Options you can choose whether favorites are included.
+Can't decide? **Inspire Me** picks a random recipe. It also works with a single recipe or when you only have favorites. In Options you can choose whether favorites are included.
 
 ---
 
@@ -138,6 +140,16 @@ After cooking, log the date with a note, such as "less salt next time". The hist
 
 ---
 
+## What Can I Cook?
+
+Tap the fridge button in the Recipes toolbar to open **What Can I Cook?**:
+- Under **At Home**, list what you have: type ingredients (several at once, separated by commas) or use **Add from Photo** (food recognition with Apple Intelligence on the device, iOS 27). The list is kept for next time.
+- The app shows your own recipes that use these ingredients, those with the fewest missing ingredients first: "Still needed: burrata and basil" or "You have everything".
+- Salt, pepper, oil and water always count as there.
+- Tap a recipe to open it. Swipe or long-press it for **Add Missing to Shopping List**.
+
+---
+
 ## Shopping
 
 Add recipes to the shopping list from the card menu or the reading view. The list then:
@@ -147,7 +159,29 @@ Add recipes to the shopping list from the card menu or the reading view. The lis
 - lets you tick off items while shopping;
 - stays in sync across your devices through iCloud, including ticked items.
 
+### Your own items
+Type in items that aren't in any recipe. They are marked with an orange checkbox and a small pencil, and VoiceOver reads them as "My Item". The **My Items** entry under Recipes carries the same pencil.
+
+### Add from Photo
+With iOS 27 and Apple Intelligence, **Add from Photo** recognizes foods in a photo from the library or the camera, on the device. You check the proposed items and counts; only ticked items are added.
+
+### By aisle
+The list is grouped into ten aisles, in the order you walk through a shop, each with its own symbol:
+
+Fruit & Vegetables · Bakery · Dairy & Eggs · Meat & Fish · Pantry · Baking · Spices · Frozen · Drinks · Other
+
+Items are sorted on the device with built-in word lists in all five languages, which understand compound words and plurals ("cherry tomatoes" goes to Fruit & Vegetables, "tomato paste" to Pantry). Anything marked "frozen" always goes to Frozen, anything unknown to Other. Grouping is on by default; turn it off with **Group by Aisle** in the list's More (…) menu.
+
+### Sharing the list
 Share the list as text, or send it to a list in **Reminders**. If Reminders access was denied, the app offers to open Settings.
+
+---
+
+## Widgets
+
+On iPhone and iPad, two Home Screen widgets are available in small, medium and large:
+- **Recipe of the Day**: a different one of your recipes every day, recipes with a photo first; the photo fills the widget. Tap it to open the recipe in the app.
+- **Shopping List**: the items still to buy, in aisle order when grouping is on. Tick items off right in the widget; the app takes the ticks over the next time it opens and syncs them through iCloud. Tap the widget to open the shopping list.
 
 ---
 
@@ -177,6 +211,8 @@ Each phrase has a second variant (for example "What should I cook with FavoriteR
 - Keyboard shortcuts: **⌘N** new recipe, **⌘I** import, and the **arrow keys** to move through the carousel and the steps in cooking mode.
 - On the Mac, the window keeps its size and position between launches.
 - Layouts adapt to large screens, split view and narrow windows, including devices with a side status column.
+- On the outer screen of the folded iPhone Duo, the favorites tiles and the carousel card get smaller, so **Inspire Me** stays fully visible.
+- The Mac app has no widgets.
 
 ---
 
@@ -195,6 +231,7 @@ Each phrase has a second variant (for example "What should I cook with FavoriteR
 
 - Recipes are stored in your private iCloud database (CloudKit), the shopping list in the app's iCloud key-value storage. Without iCloud, both stay on the device.
 - Text recognition and Apple Intelligence run entirely on the device.
+- Widget data (recipe titles, small photos and the shopping list) is a local copy in the app's App Group, shared only with the app's own widgets. Nothing leaves the device for this.
 - The app has no analytics, no tracking and no third-party code.
 - Camera, Reminders and notification access is requested only when you use the feature that needs it. Photos are chosen with the system picker, which needs no access to your library.
 
@@ -261,7 +298,10 @@ FavoriteRecipes/                 App target
 ├── Exchange/                    .favoriterecipe file format
 ├── Ingredients/                 Ingredient parsing, units, scaling and conversion
 ├── Cooking/                     Cooking mode, step timers, TimerCenter
-├── Shopping/                    Shopping list and Reminders export
+├── Pantry/                      What Can I Cook?
+├── Shopping/                    Shopping list, aisles (Aisles/) and Reminders export
+├── PhotoShopping/               Add from Photo: food recognition for the shopping list
+├── Widgets/                     Writes the widget data and takes over ticks made in the widget
 ├── Assistant/                   On-device Apple Intelligence (Foundation Models)
 ├── AppIntents/                  Siri, Shortcuts and Spotlight
 ├── Navigation/                  AppNavigation: single entry point for links, shortcuts and intents
@@ -272,8 +312,8 @@ FavoriteRecipes/                 App target
 ├── InfoPlist.xcstrings          Permission texts and names
 └── AppShortcuts.xcstrings       Siri phrases
 FavoriteRecipesShare/            Share extension: sends links from other apps to the web import
-FavoriteRecipesWidgets/          Live Activity for running timers
-Shared/                          TimerActivityAttributes, used by the app and the widget
+FavoriteRecipesWidgets/          Recipe of the Day and Shopping List widgets, timer Live Activity
+Shared/                          Data shared by app and widgets (timer attributes, widget snapshot, links)
 FavoriteRecipesTests/            Unit tests
 FavoriteRecipesUITests/          UI tests, including accessibility audits
 ```
@@ -285,6 +325,7 @@ FavoriteRecipesUITests/          UI tests, including accessibility audits
 - **SwiftData** with a single `@Model`, `Recipe`, synced through the CloudKit container `iCloud.de.marcus-deuss.FavoriteRecipes`. Because of CloudKit, all model properties have defaults or are optional.
 - **Observable state**: app-wide models (`AppNavigation`, `ShoppingStore`, `TimerCenter`, `UndoDeleteModel`) are `@Observable` classes injected through the environment.
 - **Navigation**: deep links, keyboard shortcuts, App Intents and the share extension all go through `AppNavigation.request(_:)`.
+- **Widgets**: the app writes a small snapshot (recipe titles, small photos, shopping list) into the App Group `group.de.marcus-deuss.FavoriteRecipes`; the widgets only read it. Ticks made in the Shopping List widget are taken over by the app on its next launch. Widget taps open `favoriterecipes://recipe/<id>` or `favoriterecipes://shopping`, which go through `AppNavigation`.
 - **Concurrency**: main-actor default isolation with approachable concurrency.
 - **Localization** through string catalogs with symbol keys, e.g. `Text(.myRecipes)`.
 - **No third-party dependencies**: SwiftUI and Apple frameworks only.

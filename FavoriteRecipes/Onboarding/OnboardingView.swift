@@ -33,6 +33,21 @@ struct OnboardingView: View {
                     title: .onboardingInspireTitle,
                     message: .onboardingInspireMessage
                 )
+                OnboardingFeatureRow(
+                    systemImage: "refrigerator",
+                    title: .onboardingPantryTitle,
+                    message: .onboardingPantryMessage
+                )
+                OnboardingFeatureRow(
+                    systemImage: "cart",
+                    title: .onboardingShoppingTitle,
+                    message: .onboardingShoppingMessage
+                )
+                OnboardingFeatureRow(
+                    systemImage: "apps.iphone",
+                    title: .onboardingWidgetsTitle,
+                    message: .onboardingWidgetsMessage
+                )
             }
             .padding()
         }
@@ -51,4 +66,5 @@ struct OnboardingView: View {
 
 #Preview {
     OnboardingView()
+        .environment(AppNavigation())
 }

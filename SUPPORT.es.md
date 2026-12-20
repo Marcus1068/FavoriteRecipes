@@ -76,10 +76,27 @@ La pantalla solo se mantiene encendida mientras el modo cocina está abierto. In
 **Las cantidades no se convierten ni se ajustan.**
 La app reconoce la cantidad y la unidad al principio de una línea de ingrediente, por ejemplo «200 g harina». Las líneas como «sal al gusto» se mantienen sin cambios.
 
+**¿Cómo encuentro recetas que puedo cocinar con lo que tengo?**
+Toca el botón de la nevera en la barra de herramientas de la página Recetas para abrir **¿Qué puedo cocinar?** y apunta lo que tienes en casa: escribe ingredientes (varios separados por comas) o, en iOS 27 con Apple Intelligence, añádelos desde una foto. La app muestra primero tus recetas a las que les faltan menos ingredientes; la sal, la pimienta, el aceite y el agua siempre cuentan como disponibles. Desliza una receta o mantenla pulsada y elige **Añadir lo que falta a la lista** para poner el resto en tu lista.
+
 ### Lista de la compra
 
 **No funciona enviar la lista a Recordatorios.**
 La app necesita acceso completo a Recordatorios para crear su propia lista. Si denegaste el acceso, la app te ofrece abrir Ajustes; también puedes permitirlo en **Ajustes → Apps → FavoriteRecipes → Recordatorios**. La app no lee tus demás recordatorios.
+
+**¿Cómo desactivo la agrupación por sección?**
+Abre el menú **…** de la lista de la compra y desactiva **Agrupar por sección**.
+
+**¿Por qué un artículo está en la sección equivocada?**
+La app asigna los artículos a secciones con listas de palabras integradas, directamente en tu dispositivo. Lo que no reconoce va a **Otros**; si la agrupación te molesta, desactiva **Agrupar por sección**.
+
+### Widgets
+
+**¿Cómo añado los widgets?**
+Mantén pulsada la pantalla de inicio, toca **Editar → Añadir widget** y elige **FavoriteRecipes**. Hay dos widgets, cada uno en tres tamaños: **Receta del día** y **Lista de la compra**. Los widgets están disponibles en iPhone y iPad.
+
+**¿Por qué un artículo marcado en el widget aparece más tarde en la app?**
+El widget no puede sincronizar por sí solo. La app recoge tus marcas la próxima vez que la abres y luego las sincroniza con tus otros dispositivos a través de iCloud.
 
 ### Datos
 

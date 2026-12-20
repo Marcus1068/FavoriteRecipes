@@ -1,6 +1,6 @@
 # App Store texts
 
-Texts for App Store Connect. All five languages are up to date for version 1.1.13. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
+Texts for App Store Connect. All five languages are up to date for version 1.1.15. Each field is in a code block so it can be copied as is. Limits are checked: name and subtitle 30, promotional text 170, keywords 100, description and What's New 4,000 characters.
 
 ---
 
@@ -18,7 +18,7 @@ Collect recipes, cook & shop
 
 ### Promotional Text
 ```
-Your cookbook: import recipes from the web, cook step by step with timers. New: steps read aloud in a voice you choose, your own list items and food added from a photo.
+Your cookbook: import recipes from the web, cook step by step with timers. New: What Can I Cook?, a shopping list sorted by aisle and Home Screen widgets.
 ```
 
 ### Description
@@ -35,6 +35,7 @@ BROWSE
 • Swipe through large photo cards and see a whole recipe at a glance.
 • Keep favorites close. Search, filter by category (from breakfast and salad to desserts), rating and tag, and sort the way you like.
 • Can't decide? "Inspire Me" picks a dish for you.
+• "What Can I Cook?" shows which of your recipes you can make with what you have at home, fewest missing ingredients first.
 
 COOK
 • Cooking mode shows one step at a time in large type and keeps the screen on.
@@ -45,12 +46,14 @@ COOK
 
 SHOP
 • Put several recipes on one shopping list. Matching ingredients are added up.
-• Type in your own items too, such as "2 lemons". They add up with your recipes.
+• The list is sorted by supermarket aisle, from fruit and vegetables to drinks.
+• Type in your own items too, such as "2 lemons". They add up with your recipes and are marked in orange.
 • Photograph the food on your table and add it to the list. Apple Intelligence recognizes it on your device (iOS 27).
 • The list syncs through iCloud to all your devices, or goes to Reminders.
 
 ON ALL YOUR DEVICES
 • iCloud sync across iPhone, iPad and Mac, with the sync status in the toolbar.
+• Home Screen widgets on iPhone and iPad: Recipe of the Day, and your shopping list to tick off right in the widget.
 • Made for iPhone Duo, with keyboard shortcuts on iPad and Mac.
 • Siri, Shortcuts and Spotlight.
 • In English, German, Spanish, Italian and French.
@@ -74,6 +77,11 @@ cookbook,ingredients,shopping list,grocery,dinner,baking,kitchen,timer,scan,impo
 
 ### What's New in This Version
 ```
+• New: "What Can I Cook?" Tap the fridge button on the Recipes page and list what you have at home, typed in or added from a photo. You see which of your recipes use it, those with the fewest missing ingredients first, and can add what's missing to the shopping list.
+• New: the shopping list is grouped by aisle, from Fruit & Vegetables to Drinks, in the order you walk through a shop. Items are recognized on your device. Turn it off with "Group by Aisle" in the list's More menu.
+• New: items you typed in yourself are marked with an orange checkbox and a small pencil.
+• New: two Home Screen widgets for iPhone and iPad. "Recipe of the Day" shows a different one of your recipes every day, and "Shopping List" shows what's left to buy. Tick items off right in the widget.
+• On the folded iPhone Duo, the Recipes page now fits the outer screen, so "Inspire Me" is fully visible.
 • New: type your own items into the shopping list, for example "2 lemons". Amounts add up with the same ingredient from your recipes, and your items are gathered under My Items, where you can swipe them away one by one or all at once.
 • New: cooking mode reads the steps aloud. Tap the speaker button to hear the current step, or turn on "Read Steps Automatically" to hear each step as soon as you go to it. The voice matches the recipe's language, and everything happens on your device.
 • New: choose the voice for each language and the speaking rate in Options › Voice and Speed, and play a sample to try them. Enhanced and premium voices you download in Settings show up there too.
@@ -114,7 +122,7 @@ Rezepte sammeln und kochen
 
 ### Werbetext
 ```
-Dein Kochbuch: Rezepte aus dem Web holen, Schritt für Schritt mit Timern kochen. Neu: Vorlesen in deiner Wunschstimme, eigene Einträge und Lebensmittel per Foto.
+Dein Kochbuch: Rezepte aus dem Web holen, Schritt für Schritt mit Timern kochen. Neu: „Was kann ich kochen?“, Einkaufsliste nach Bereichen und Widgets.
 ```
 
 ### Beschreibung
@@ -131,6 +139,7 @@ STÖBERN
 • Durch große Fotokarten wischen und jedes Rezept auf einen Blick sehen.
 • Favoriten griffbereit haben, suchen, nach Kategorie (von Frühstück und Salat bis Dessert), Bewertung und Tag filtern und sortieren.
 • Keine Idee? „Inspirier mich“ wählt ein Gericht für dich.
+• „Was kann ich kochen?“ zeigt, welche deiner Rezepte mit dem gehen, was du zu Hause hast, die mit den wenigsten fehlenden Zutaten zuerst.
 
 KOCHEN
 • Der Kochmodus zeigt einen Schritt nach dem anderen in großer Schrift und hält den Bildschirm an.
@@ -141,12 +150,14 @@ KOCHEN
 
 EINKAUFEN
 • Mehrere Rezepte auf eine Einkaufsliste setzen. Gleiche Zutaten werden addiert.
-• Eigene Einträge dazuschreiben, etwa „2 Zitronen“. Sie werden mit deinen Rezepten zusammengerechnet.
+• Die Liste ist nach Bereichen im Supermarkt geordnet, von Obst & Gemüse bis Getränke.
+• Eigene Einträge dazuschreiben, etwa „2 Zitronen“. Sie werden mit deinen Rezepten zusammengerechnet und orange markiert.
 • Lebensmittel auf dem Tisch fotografieren und in die Liste übernehmen. Apple Intelligence erkennt sie auf dem Gerät (iOS 27).
 • Die Liste synchronisiert über iCloud auf alle deine Geräte oder geht an die Erinnerungen.
 
 AUF ALLEN GERÄTEN
 • iCloud-Sync zwischen iPhone, iPad und Mac, mit Sync-Status in der Symbolleiste.
+• Widgets für den Home-Bildschirm auf iPhone und iPad: Rezept des Tages und deine Einkaufsliste zum Abhaken direkt im Widget.
 • Gemacht für das iPhone Duo, mit Tastaturkurzbefehlen auf iPad und Mac.
 • Siri, Kurzbefehle und Spotlight.
 • Auf Deutsch, Englisch, Spanisch, Italienisch und Französisch.
@@ -170,6 +181,11 @@ kochbuch,zutaten,einkaufsliste,einkaufen,essen,stimme,abendessen,backen,küche,t
 
 ### Neuerungen dieser Version
 ```
+• Neu: „Was kann ich kochen?“ Tippe auf der Seite „Rezepte“ auf die Kühlschrank-Taste und liste auf, was du zu Hause hast, getippt oder per Foto. Du siehst, welche deiner Rezepte das verwenden, die mit den wenigsten fehlenden Zutaten zuerst, und setzt Fehlendes auf die Einkaufsliste.
+• Neu: Die Einkaufsliste ist nach Bereichen geordnet, von Obst & Gemüse bis Getränke, in der Reihenfolge, in der du durch den Laden gehst. Die Zuordnung passiert auf dem Gerät. Ausschalten kannst du sie mit „Nach Bereichen ordnen“ im Mehr-Menü der Liste.
+• Neu: Einträge, die du selbst getippt hast, sind mit einem orangen Kästchen und einem kleinen Stift markiert.
+• Neu: Zwei Widgets für den Home-Bildschirm auf iPhone und iPad. „Rezept des Tages“ zeigt jeden Tag ein anderes deiner Rezepte, „Einkaufsliste“ zeigt, was noch fehlt. Hake Einträge direkt im Widget ab.
+• Auf dem zugeklappten iPhone Duo passt die Seite „Rezepte“ jetzt auf den Außenbildschirm, sodass „Inspirier mich“ ganz zu sehen ist.
 • Neu: Trage eigene Einträge in die Einkaufsliste ein, etwa „2 Zitronen“. Mengen werden mit derselben Zutat aus deinen Rezepten zusammengerechnet, und deine Einträge stehen gesammelt unter „Eigene Einträge“, wo du sie einzeln oder alle auf einmal wegwischst.
 • Neu: Der Kochmodus liest die Schritte vor. Tippe auf die Lautsprecher-Taste, um den aktuellen Schritt zu hören, oder schalte „Schritte automatisch vorlesen“ ein, dann wird jeder Schritt vorgelesen, sobald du zu ihm wechselst. Die Stimme passt zur Sprache des Rezepts, und alles läuft auf dem Gerät.
 • Neu: Unter Optionen › Stimme und Tempo wählst du die Stimme für jede Sprache und das Sprechtempo und hörst dir gleich eine Probe an. Erweiterte und Premium-Stimmen, die du in den Einstellungen lädst, erscheinen dort ebenfalls.
@@ -210,7 +226,7 @@ Recetas, cocina y compra
 
 ### Texto promocional
 ```
-Tu recetario: importa recetas de la web y cocina paso a paso con temporizadores. Nuevo: lectura con la voz que elijas, tus propios artículos y alimentos desde una foto.
+Tu recetario: importa recetas de la web y cocina paso a paso con temporizadores. Nuevo: ¿Qué puedo cocinar?, la lista por secciones y widgets.
 ```
 
 ### Descripción
@@ -227,6 +243,7 @@ EXPLORA
 • Desliza entre grandes tarjetas con foto y ve una receta completa de un vistazo.
 • Ten tus favoritas a mano. Busca, filtra por categoría (del desayuno y las ensaladas a los postres), valoración y etiqueta, y ordena como prefieras.
 • ¿No sabes qué cocinar? «Inspírame» elige un plato por ti.
+• «¿Qué puedo cocinar?» te muestra qué recetas puedes hacer con lo que tienes en casa, primero las que necesitan menos ingredientes que te faltan.
 
 COCINA
 • El modo cocina muestra un paso cada vez en letra grande y mantiene la pantalla encendida.
@@ -237,12 +254,14 @@ COCINA
 
 COMPRA
 • Pon varias recetas en una sola lista de la compra. Los ingredientes iguales se suman.
-• Añade también tus propios artículos, como «2 limones». Se suman a los de tus recetas.
+• La lista se ordena por secciones del supermercado, de frutas y verduras a bebidas.
+• Añade también tus propios artículos, como «2 limones». Se suman a los de tus recetas y se marcan en naranja.
 • Haz una foto de los alimentos de tu mesa y añádelos a la lista. Apple Intelligence los reconoce en tu dispositivo (iOS 27).
 • La lista se sincroniza con iCloud en todos tus dispositivos o se envía a Recordatorios.
 
 EN TODOS TUS DISPOSITIVOS
 • Sincronización con iCloud entre iPhone, iPad y Mac, con el estado en la barra de herramientas.
+• Widgets para la pantalla de inicio en iPhone y iPad: Receta del día y tu lista de la compra para marcar directamente en el widget.
 • Hecha para el iPhone Duo, con atajos de teclado en iPad y Mac.
 • Siri, Atajos y Spotlight.
 • En español, inglés, alemán, italiano y francés.
@@ -266,6 +285,11 @@ recetario,ingredientes,lista,supermercado,comida,cena,repostería,voz,temporizad
 
 ### Novedades de esta versión
 ```
+• Nuevo: «¿Qué puedo cocinar?». Toca el botón de la nevera en la página Recetas y apunta lo que tienes en casa, escribiéndolo o desde una foto. Verás qué recetas tuyas lo usan, primero las que necesitan menos ingredientes que te faltan, y puedes añadir lo que falta a la lista de la compra.
+• Nuevo: la lista de la compra se agrupa por secciones, de Frutas y verduras a Bebidas, en el orden en que recorres la tienda. Los artículos se reconocen en tu dispositivo. Desactívalo con «Agrupar por sección» en el menú Más de la lista.
+• Nuevo: los artículos que escribes tú se marcan con una casilla naranja y un pequeño lápiz.
+• Nuevo: dos widgets para la pantalla de inicio en iPhone y iPad. «Receta del día» muestra cada día una de tus recetas y «Lista de la compra» muestra lo que aún falta. Marca artículos directamente en el widget.
+• En el iPhone Duo plegado, la página Recetas ahora cabe en la pantalla exterior y «Inspírame» se ve entero.
 • Nuevo: añade tus propios artículos a la lista de la compra, por ejemplo «2 limones». Las cantidades se suman a las del mismo ingrediente de tus recetas, y tus artículos se reúnen en Mis artículos, donde puedes deslizarlos para quitarlos uno a uno o todos a la vez.
 • Nuevo: el modo cocina lee los pasos en voz alta. Toca el botón del altavoz para escuchar el paso actual, o activa «Leer los pasos automáticamente» para escuchar cada paso en cuanto llegas a él. La voz se adapta al idioma de la receta y todo funciona en tu dispositivo.
 • Nuevo: en Opciones › Voz y velocidad eliges la voz de cada idioma y la velocidad de lectura, y puedes escuchar una muestra. Las voces mejoradas y premium que descargues en Ajustes también aparecen ahí.
@@ -306,7 +330,7 @@ Ricette, cucina e spesa
 
 ### Testo promozionale
 ```
-Il tuo ricettario: importa ricette dal web e cucina passo passo con i timer. Novità: lettura con voce a scelta, articoli tuoi e alimenti aggiunti da una foto.
+Il tuo ricettario: importa ricette dal web e cucina passo passo con i timer. Novità: Cosa posso cucinare?, lista della spesa per reparto e widget.
 ```
 
 ### Descrizione
@@ -323,6 +347,7 @@ SFOGLIA
 • Scorri grandi schede con foto e vedi un'intera ricetta a colpo d'occhio.
 • Tieni a portata di mano le preferite. Cerca, filtra per categoria (dalla colazione e le insalate ai dessert), valutazione ed etichetta e ordina come preferisci.
 • Non sai cosa cucinare? «Ispirami» sceglie un piatto per te.
+• «Cosa posso cucinare?» ti mostra quali ricette puoi preparare con ciò che hai in casa, prima quelle a cui mancano meno ingredienti.
 
 CUCINA
 • La modalità cucina mostra un passaggio alla volta a caratteri grandi e tiene lo schermo acceso.
@@ -333,12 +358,14 @@ CUCINA
 
 FAI LA SPESA
 • Metti più ricette in un'unica lista della spesa. Gli ingredienti uguali vengono sommati.
-• Aggiungi anche articoli tuoi, come «2 limoni». Si sommano a quelli delle tue ricette.
+• La lista è ordinata per reparto del supermercato, dalla frutta e verdura alle bevande.
+• Aggiungi anche articoli tuoi, come «2 limoni». Si sommano a quelli delle tue ricette e sono segnati in arancione.
 • Fotografa gli alimenti sulla tavola e aggiungili alla lista. Apple Intelligence li riconosce sul dispositivo (iOS 27).
 • La lista si sincronizza con iCloud su tutti i tuoi dispositivi o finisce in Promemoria.
 
 SU TUTTI I TUOI DISPOSITIVI
 • Sincronizzazione iCloud tra iPhone, iPad e Mac, con lo stato nella barra degli strumenti.
+• Widget per la schermata Home su iPhone e iPad: Ricetta del giorno e la tua lista della spesa da spuntare direttamente nel widget.
 • Pensata per iPhone Duo, con abbreviazioni da tastiera su iPad e Mac.
 • Siri, Comandi Rapidi e Spotlight.
 • In italiano, inglese, tedesco, spagnolo e francese.
@@ -362,6 +389,11 @@ ricettario,ingredienti,lista,supermercato,pranzo,cena,dolci,forno,timer,scansion
 
 ### Novità di questa versione
 ```
+• Novità: «Cosa posso cucinare?». Tocca il pulsante del frigorifero nella pagina Ricette ed elenca ciò che hai in casa, scrivendolo o da una foto. Vedi quali tue ricette lo usano, prima quelle a cui mancano meno ingredienti, e puoi aggiungere ciò che manca alla lista della spesa.
+• Novità: la lista della spesa è raggruppata per reparto, da Frutta e verdura a Bevande, nell'ordine in cui giri il negozio. Gli articoli vengono riconosciuti sul dispositivo. Puoi disattivarlo con «Raggruppa per reparto» nel menu Altro della lista.
+• Novità: gli articoli che scrivi tu sono segnati con una casella arancione e una piccola matita.
+• Novità: due widget per la schermata Home su iPhone e iPad. «Ricetta del giorno» mostra ogni giorno una delle tue ricette e «Lista della spesa» mostra cosa resta da comprare. Spunta gli articoli direttamente nel widget.
+• Su iPhone Duo chiuso, la pagina Ricette ora entra nello schermo esterno e «Ispirami» si vede per intero.
 • Novità: aggiungi articoli tuoi alla lista della spesa, ad esempio «2 limoni». Le quantità si sommano a quelle dello stesso ingrediente delle tue ricette, e i tuoi articoli sono raccolti in I miei articoli, dove puoi rimuoverli con uno scorrimento uno alla volta o tutti insieme.
 • Novità: la modalità cucina legge i passaggi ad alta voce. Tocca il pulsante dell'altoparlante per ascoltare il passaggio attuale, oppure attiva «Leggi i passaggi automaticamente» per ascoltare ogni passaggio appena ci arrivi. La voce segue la lingua della ricetta e tutto avviene sul dispositivo.
 • Novità: in Opzioni › Voce e velocità scegli la voce per ogni lingua e la velocità di lettura, e puoi ascoltare subito un esempio. Anche le voci migliorate e premium scaricate in Impostazioni compaiono lì.
@@ -402,7 +434,7 @@ Recettes, cuisine et courses
 
 ### Texte promotionnel
 ```
-Votre livre de recettes : importez du web, cuisinez pas à pas avec minuteurs. Nouveau : lecture à la voix choisie, vos propres articles et aliments ajoutés par photo.
+Votre livre de recettes : importez du web, cuisinez pas à pas avec minuteurs. Nouveau : Que puis-je cuisiner ?, liste de courses par rayon et widgets.
 ```
 
 ### Description
@@ -419,6 +451,7 @@ PARCOURIR
 • Faites défiler de grandes cartes avec photo et voyez une recette entière d'un coup d'œil.
 • Gardez vos favorites à portée de main. Cherchez, filtrez par catégorie (du petit-déjeuner et des salades aux desserts), note et étiquette, et triez comme vous le souhaitez.
 • Pas d'idée ? « Inspirez-moi » choisit un plat pour vous.
+• « Que puis-je cuisiner ? » montre quelles recettes vous pouvez faire avec ce que vous avez chez vous, celles où il manque le moins d'ingrédients en premier.
 
 CUISINER
 • Le mode cuisine affiche une étape à la fois en grands caractères et garde l'écran allumé.
@@ -429,12 +462,14 @@ CUISINER
 
 FAIRE LES COURSES
 • Mettez plusieurs recettes sur une seule liste de courses. Les ingrédients identiques sont additionnés.
-• Ajoutez aussi vos propres articles, comme « 2 citrons ». Ils s'additionnent à ceux de vos recettes.
+• La liste est triée par rayon du supermarché, des fruits et légumes aux boissons.
+• Ajoutez aussi vos propres articles, comme « 2 citrons ». Ils s'additionnent à ceux de vos recettes et sont marqués en orange.
 • Photographiez les aliments sur votre table et ajoutez-les à la liste. Apple Intelligence les reconnaît sur votre appareil (iOS 27).
 • La liste se synchronise via iCloud sur tous vos appareils ou part dans Rappels.
 
 SUR TOUS VOS APPAREILS
 • Synchronisation iCloud entre iPhone, iPad et Mac, avec l'état dans la barre d'outils.
+• Widgets pour l'écran d'accueil sur iPhone et iPad : Recette du jour, et votre liste de courses à cocher directement dans le widget.
 • Conçue pour l'iPhone Duo, avec des raccourcis clavier sur iPad et Mac.
 • Siri, Raccourcis et Spotlight.
 • En français, anglais, allemand, espagnol et italien.
@@ -458,6 +493,11 @@ ingrédients,liste,repas,dîner,pâtisserie,minuteur,scanner,importer,voix,menu,
 
 ### Nouveautés de cette version
 ```
+• Nouveau : « Que puis-je cuisiner ? ». Touchez le bouton du réfrigérateur sur la page Recettes et notez ce que vous avez chez vous, en le tapant ou depuis une photo. Vous voyez lesquelles de vos recettes l'utilisent, celles où il manque le moins d'ingrédients en premier, et pouvez ajouter le manquant à la liste de courses.
+• Nouveau : la liste de courses est regroupée par rayon, de Fruits et légumes à Boissons, dans l'ordre où vous parcourez le magasin. Les articles sont reconnus sur votre appareil. Désactivez-le avec « Grouper par rayon » dans le menu Plus de la liste.
+• Nouveau : les articles que vous tapez vous-même sont marqués d'une case orange et d'un petit crayon.
+• Nouveau : deux widgets pour l'écran d'accueil sur iPhone et iPad. « Recette du jour » montre chaque jour une autre de vos recettes, et « Liste de courses » ce qu'il reste à acheter. Cochez les articles directement dans le widget.
+• Sur l'iPhone Duo plié, la page Recettes tient désormais sur l'écran extérieur, et « Inspirez-moi » est entièrement visible.
 • Nouveau : ajoutez vos propres articles à la liste de courses, par exemple « 2 citrons ». Les quantités s'additionnent à celles du même ingrédient de vos recettes, et vos articles sont regroupés dans Mes articles, où vous pouvez les retirer d'un balayage un par un ou tous à la fois.
 • Nouveau : le mode cuisine lit les étapes à voix haute. Touchez le bouton haut-parleur pour écouter l'étape en cours, ou activez « Lire les étapes automatiquement » pour entendre chaque étape dès que vous y arrivez. La voix suit la langue de la recette, et tout se passe sur votre appareil.
 • Nouveau : dans Options › Voix et débit, choisissez la voix de chaque langue et le débit de parole, et écoutez un extrait pour les essayer. Les voix améliorées et premium téléchargées dans Réglages y apparaissent aussi.
@@ -513,6 +553,7 @@ iPhone and iPad:
 4. From a card's menu, add the recipe to the shopping list, then open the Shopping tab. "Add to Reminders" asks for Reminders access.
 5. The reading view's More menu prints the recipe or shares it as a file.
 6. Options: back up all data to a ZIP file and restore it.
+7. Recipes tab: the fridge button opens "What Can I Cook?"; type a few ingredients (e.g. "tomatoes, pasta") to see matching recipes. Widgets (iPhone and iPad): add "Recipe of the Day" or "Shopping List" from the Home Screen widget gallery.
 Mac:
 The same features with a sidebar instead of tabs; Options are in Settings (Command-comma). The File, View and Recipe menus list every action with its shortcut, e.g. New Recipe (Command-N), Print (Command-P), Cooking Mode (Command-K). Cooking mode opens in its own window. The toolbar switches between carousel and grid. Recipe files show a Quick Look preview in the Finder.
 
@@ -522,7 +563,7 @@ No third-party services, SDKs, analytics, advertising or sign-in providers. Only
 - Foundation Models (Apple Intelligence, on-device): optional tidying of recipe text and suggestions.
 - Vision (on-device): text recognition in photos of printed recipes.
 - EventKit: Reminders, only when the user asks.
-- ActivityKit, App Intents, Spotlight, WebKit (printing), Quick Look, Share extension.
+- ActivityKit, WidgetKit, App Intents, Spotlight, WebKit (printing), Quick Look, Share extension.
 For an import, the app loads only the web page the user chose. No data goes to the developer or anyone else.
 
 5. REGIONAL DIFFERENCES
@@ -563,6 +604,7 @@ iPhone und iPad:
 4. Über das Menü einer Rezeptkarte das Rezept zur Einkaufsliste hinzufügen und dann den Tab „Einkauf“ öffnen. „Zu Erinnerungen hinzufügen“ fragt nach dem Zugriff auf Erinnerungen.
 5. Im Mehr-Menü der Leseansicht das Rezept drucken oder als Rezeptdatei teilen.
 6. Optional: In den Optionen alle Daten als ZIP-Datei sichern und wiederherstellen.
+7. Tab „Rezepte“: Die Kühlschrank-Taste öffnet „Was kann ich kochen?“. Ein paar Zutaten eintippen (etwa „Tomaten, Nudeln“), um passende Rezepte zu sehen. Widgets (iPhone und iPad): „Rezept des Tages“ oder „Einkaufsliste“ aus der Widget-Galerie des Home-Bildschirms hinzufügen.
 Mac:
 Dieselben Funktionen, mit einer Seitenleiste (Rezepte, Einkauf) statt Tabs. Die Optionen stehen in den Einstellungen (Befehl-Komma). Die Menüs Ablage, Darstellung und Rezept zeigen jede Aktion mit ihrem Tastenkürzel, etwa Neues Rezept (Befehl-N), Web-Import (Befehl-I), Drucken (Befehl-P) und Kochmodus (Befehl-K). Der Kochmodus öffnet sich in einem eigenen Fenster. Das Menü Darstellung oder die Symbolleiste wechselt zwischen Karussell und Raster. Rezeptdateien zeigen im Finder eine Quick-Look-Vorschau.
 
@@ -573,6 +615,7 @@ Die App nutzt keine Dienste oder SDKs von Drittanbietern, keine Analyse, keine W
 - Vision (auf dem Gerät): erkennt Text in Fotos gedruckter Rezepte.
 - EventKit: überträgt Einkaufsartikel in Erinnerungen, nur wenn der Nutzer es möchte.
 - ActivityKit, App Intents, Spotlight: Live Activities für Timer, Kurzbefehle und Suche.
+- WidgetKit: Widgets „Rezept des Tages“ und „Einkaufsliste“. Die Daten dafür bleiben auf dem Gerät.
 - WebKit und UIKit-Druck: setzen ein Rezept auf dem Gerät für den Druck.
 - Quick Look und eine Teilen-Erweiterung: Vorschau von Rezeptdateien und Import von Rezepten, die aus Safari geteilt werden.
 Beim Import lädt die App nur die Webseite, deren Link der Nutzer eingegeben hat, für dessen persönlichen Gebrauch. Es werden keine Daten an den Entwickler oder an andere gesendet.

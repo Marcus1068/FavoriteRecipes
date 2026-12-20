@@ -76,10 +76,27 @@ The screen stays awake only while cooking mode is open. Start cooking mode from 
 **Amounts are not converted or scaled.**
 The app recognizes an amount and unit at the start of an ingredient line, for example "200 g flour" or "1 ½ cups milk". Lines such as "salt to taste" are kept unchanged.
 
+**How do I find recipes I can cook with what I have?**
+Tap the fridge button in the toolbar of the Recipes page to open **What Can I Cook?** and list what you have at home: type ingredients (separate several with commas) or, on iOS 27 with Apple Intelligence, add them from a photo. The app shows your recipes with the fewest missing ingredients first; salt, pepper, oil and water always count as there. Swipe or long-press a recipe and choose **Add Missing to Shopping List** to put the rest on your list.
+
 ### Shopping list
 
 **Sending the list to Reminders doesn't work.**
 The app needs full access to Reminders to create its own list. If you denied access, the app offers to open Settings; you can also allow it in **Settings → Apps → FavoriteRecipes → Reminders**. The app does not read your other reminders.
+
+**How do I turn off grouping by aisle?**
+Open the **More** (…) menu of the shopping list and switch off **Group by Aisle**.
+
+**Why is an item in the wrong aisle?**
+The app sorts items into aisles with built-in word lists, right on your device. Items it doesn't recognize go to **Other**; if the grouping gets in the way, switch off **Group by Aisle**.
+
+### Widgets
+
+**How do I add the widgets?**
+Touch and hold the Home Screen, tap **Edit → Add Widget**, and choose **FavoriteRecipes**. There are two widgets in three sizes each: **Recipe of the Day** and **Shopping List**. Widgets are available on iPhone and iPad.
+
+**Why does an item ticked in the widget show up in the app only later?**
+The widget can't sync on its own. The app takes your ticks over the next time you open it and then syncs them to your other devices through iCloud.
 
 ### Data
 
