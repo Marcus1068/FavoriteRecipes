@@ -10666,6 +10666,42 @@
         }
       }
     },
+    "shoppingOwnItem" : {
+      "comment" : "Shopping list, VoiceOver: added after an item that was typed in by hand, e.g. \"2 lemons, My Item\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My Item"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigener Eintrag"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mi artículo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il mio articolo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mon article"
+          }
+        }
+      }
+    },
     "shoppingOwnItems" : {
       "comment" : "Shopping list: the entry in the recipes section that holds the items typed in by hand.",
       "extractionState" : "manual",

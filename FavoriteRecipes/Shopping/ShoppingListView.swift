@@ -39,7 +39,8 @@ struct ShoppingListView: View {
                         Section {
                             ShoppingAddItemField(onAdd: store.addManualItem, focusesOnAppear: isAddingFirstItem)
                             ForEach(store.items) { item in
-                                ShoppingItemRow(item: item, isChecked: store.isChecked(item)) {
+                                ShoppingItemRow(item: item, isChecked: store.isChecked(item),
+                                                isOwnItem: store.isManualOnly(item)) {
                                     store.toggle(item)
                                 }
                                 .swipeActions {
