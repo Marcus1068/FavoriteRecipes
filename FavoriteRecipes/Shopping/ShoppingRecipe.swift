@@ -35,8 +35,14 @@ struct ShoppingRecipe: Codable, Equatable, Identifiable {
 }
 
 /// One line of the merged shopping list.
-struct ShoppingItem: Equatable, Identifiable {
+nonisolated struct ShoppingItem: Equatable, Identifiable {
     /// Identifies the ingredient across recipes (name and kind of unit).
     var id: String
     var text: String
+
+    /// The ingredient's name as the list compares it: lowercased, without accents and notes.
+    var name: String {
+        guard let separator = id.lastIndex(of: "|") else { return id }
+        return String(id[..<separator])
+    }
 }

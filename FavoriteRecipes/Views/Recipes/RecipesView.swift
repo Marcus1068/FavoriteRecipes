@@ -168,6 +168,11 @@ struct RecipesView: View {
                     }
                 }
                 ToolbarItem(placement: .primaryAction) {
+                    WhatCanICookButton { id in
+                        openedRecipe = allRecipes.first { $0.id == id }
+                    }
+                }
+                ToolbarItem(placement: .primaryAction) {
                     Menu {
                         Button(.newRecipeMenu, systemImage: "square.and.pencil", action: addNewRecipe)
                             .accessibilityIdentifier("newRecipeButton")
@@ -282,19 +287,6 @@ struct RecipesView: View {
         }
     }
 
-    /// Opens a shared recipe file as a draft to review before it is added.
-    private func openRecipeFile(_ url: URL) {
-        do {
-            newRecipe = try RecipeFile.read(from: url).makeDraft()
-        } catch let error as RecipeFile.ReadError {
-            fileError = error
-            showFileError = true
-        } catch {
-            fileError = .unreadable
-            showFileError = true
-        }
-    }
-
     private func showPendingRecipe() {
         guard navigation.canPresent else { return }
         guard let id = navigation.consumePendingRecipe(),
@@ -312,6 +304,19 @@ struct RecipesView: View {
 }
 
 extension RecipesView {
+    /// Opens a shared recipe file as a draft to review before it is added.
+    private func openRecipeFile(_ url: URL) {
+        do {
+            newRecipe = try RecipeFile.read(from: url).makeDraft()
+        } catch let error as RecipeFile.ReadError {
+            fileError = error
+            showFileError = true
+        } catch {
+            fileError = .unreadable
+            showFileError = true
+        }
+    }
+
     /// Recipes Inspire Me may pick from; favorites only if enabled in Options or if there is nothing else.
     var inspirationCandidates: [Recipe] {
         InspirationPicker.candidates(regular: regularRecipes, favorites: favoriteRecipes,

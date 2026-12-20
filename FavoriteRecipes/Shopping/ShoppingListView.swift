@@ -9,6 +9,8 @@ struct ShoppingListView: View {
     /// "Add Item" on the empty list shows the list with its input row.
     @State private var isAddingFirstItem = false
     @Environment(\.openURL) private var openURL
+    /// Groups the items by supermarket aisle instead of listing them in the order they were added.
+    @AppStorage("shoppingGroupsByAisle") private var groupsByAisle = true
 
     /// Replaceable so tests can run without the Reminders app.
     var reminders: any RemindersExporting = RemindersExporter()
@@ -38,22 +40,25 @@ struct ShoppingListView: View {
                     List {
                         Section {
                             ShoppingAddItemField(onAdd: store.addManualItem, focusesOnAppear: isAddingFirstItem)
-                            ForEach(store.items) { item in
-                                ShoppingItemRow(item: item, isChecked: store.isChecked(item),
-                                                isOwnItem: store.isManualOnly(item)) {
-                                    store.toggle(item)
-                                }
-                                .swipeActions {
-                                    // Only items typed in by hand can go on their own; the others belong to a recipe.
-                                    if store.isManualOnly(item) {
-                                        Button(.shoppingRemoveItem, systemImage: "trash", role: .destructive) {
-                                            store.removeManualItem(item)
-                                        }
-                                    }
+                            if !groupsByAisle {
+                                ForEach(store.items) { item in
+                                    ShoppingItemEntry(item: item)
                                 }
                             }
                         } header: {
                             Text(.shoppingItems)
+                        }
+
+                        if groupsByAisle {
+                            ForEach(ShoppingAisleSection.sections(for: store.items)) { section in
+                                Section {
+                                    ForEach(section.items) { item in
+                                        ShoppingItemEntry(item: item)
+                                    }
+                                } header: {
+                                    ShoppingAisleHeader(aisle: section.aisle)
+                                }
+                            }
                         }
 
                         if !store.recipes.isEmpty {
@@ -92,6 +97,11 @@ struct ShoppingListView: View {
                             }
                             Button(.shoppingSendToReminders, systemImage: "checklist", action: sendToReminders)
                                 .accessibilityIdentifier("shopping.reminders")
+                            Divider()
+                            Toggle(isOn: $groupsByAisle) {
+                                Label(.shoppingGroupByAisle, systemImage: "square.grid.3x2")
+                            }
+                            .accessibilityIdentifier("shopping.groupByAisle")
                             Divider()
                             Button(.shoppingClearChecked, systemImage: "checkmark.circle", action: store.clearChecked)
                                 .accessibilityIdentifier("shopping.clearChecked")

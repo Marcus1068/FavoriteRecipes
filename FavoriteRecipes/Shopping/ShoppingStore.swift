@@ -132,6 +132,19 @@ final class ShoppingStore {
         save()
     }
 
+    /// Ticks and unticks items by id, such as the ticks from the shopping list widget.
+    /// Ids of items that are no longer on the list are left out.
+    func applyTicks(_ ticks: [String: Bool]) {
+        let current = Set(items.map(\.id))
+        var checked = checkedIDs
+        for (id, isChecked) in ticks where current.contains(id) {
+            if isChecked { checked.insert(id) } else { checked.remove(id) }
+        }
+        guard checked != checkedIDs else { return }
+        checkedIDs = checked
+        save()
+    }
+
     func toggle(_ item: ShoppingItem) {
         if !checkedIDs.insert(item.id).inserted {
             checkedIDs.remove(item.id)

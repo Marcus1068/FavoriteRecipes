@@ -54,12 +54,25 @@ struct ContentView: View {
             showOnboardingIfNeeded()
             timerCenter.cleanUpLeftoverActivities()
         }
+        .widgetSync()
         .onOpenURL { url in
-            if let address = ImportLink.recipeAddress(in: url) {
+            if let link = WidgetLink(url) {
+                open(link)
+            } else if let address = ImportLink.recipeAddress(in: url) {
                 navigation.request(.importRecipe(address: address))
             } else if url.isFileURL, url.pathExtension.lowercased() == "favoriterecipe" {
                 navigation.request(.openRecipeFile(url))
             }
+        }
+    }
+
+    /// Opens what a widget was tapped for.
+    private func open(_ link: WidgetLink) {
+        switch link {
+        case .recipe(let id):
+            navigation.showRecipe(id: id)
+        case .shoppingList:
+            navigation.selectedTab = .shopping
         }
     }
 
